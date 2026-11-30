@@ -3581,6 +3581,11 @@ img.u-pull-left {
     margin-left: 0;
 }
 
+.folio-more {
+    margin-top: var(--vspace-1);
+    margin-bottom: 0;
+}
+
 .folio-list__item {
     margin-bottom: var(--vspace-1);
     position: relative;

@@ -31,7 +31,7 @@
      * ------------------------------------------------------------- */
     const FLOW = {
         start:    { choices: ['website', 'shop', 'app', 'existing', 'price', 'talk', 'other'] },
-        website:  { contact: 'Web stranica', links: ['web-development.html', 'pricing.html#estimate', 'price-calculator.html'], choices: ['talk'] },
+        website:  { contact: 'Web stranica', links: ['web-development.html', 'pricing.html#estimate', 'demos.html'], choices: ['talk'] },
         shop:     { contact: 'Web trgovina', links: ['web-development.html', 'reviv-plus-details.html', 'blog-online-shop-launch.html'], choices: ['talk'] },
         app:      { choices: ['mobile', 'webapp', 'unsure'] },
         mobile:   { contact: 'Mobilna aplikacija', links: ['mobile-apps.html', 'apex-performance-details.html', 'topple-details.html'], choices: ['talk'] },
@@ -75,7 +75,7 @@
                 talk: 'Rado! Rezervirajte besplatne konzultacije od 30 minuta (online) ili nam pošaljite upit.'
             },
             link: {
-                'web-development.html': 'Izrada web stranica', 'pricing.html#estimate': 'Okvirni izračun cijene', 'price-calculator.html': 'Demo: kalkulator cijene',
+                'web-development.html': 'Izrada web stranica', 'pricing.html#estimate': 'Okvirni izračun cijene', 'price-calculator.html': 'Demo: kalkulator cijene', 'demos.html': 'Demo primjeri stranica',
                 'reviv-plus-details.html': 'Primjer: ReViv Plus', 'blog-online-shop-launch.html': 'Članak: prije prve prodaje',
                 'mobile-apps.html': 'Mobilne aplikacije', 'apex-performance-details.html': 'Primjer: Apex Performance Fit', 'topple-details.html': 'Primjer: Topple',
                 'custom-software.html': 'Softver po mjeri', 'blog-mvp-first-version.html': 'Članak: manja prva verzija', 'blog-project-brief.html': 'Članak: kako pripremiti upit',
@@ -112,7 +112,7 @@
                 talk: 'Gladly! Book a free 30-minute consultation (online) or send us an enquiry.'
             },
             link: {
-                'web-development.html': 'Website development', 'pricing.html#estimate': 'Quick price estimate', 'price-calculator.html': 'Demo: price calculator',
+                'web-development.html': 'Website development', 'pricing.html#estimate': 'Quick price estimate', 'price-calculator.html': 'Demo: price calculator', 'demos.html': 'Demo websites',
                 'reviv-plus-details.html': 'Example: ReViv Plus', 'blog-online-shop-launch.html': 'Article: before the first sale',
                 'mobile-apps.html': 'Mobile apps', 'apex-performance-details.html': 'Example: Apex Performance Fit', 'topple-details.html': 'Example: Topple',
                 'custom-software.html': 'Custom software', 'blog-mvp-first-version.html': 'Article: a smaller first version', 'blog-project-brief.html': 'Article: preparing an enquiry',
@@ -149,7 +149,7 @@
                 talk: 'Volentieri! Prenota una consulenza gratuita di 30 minuti (online) o mandaci una richiesta.'
             },
             link: {
-                'web-development.html': 'Realizzazione siti web', 'pricing.html#estimate': 'Stima rapida del prezzo', 'price-calculator.html': 'Demo: calcolatore dei prezzi',
+                'web-development.html': 'Realizzazione siti web', 'pricing.html#estimate': 'Stima rapida del prezzo', 'price-calculator.html': 'Demo: calcolatore dei prezzi', 'demos.html': 'Siti demo',
                 'reviv-plus-details.html': 'Esempio: ReViv Plus', 'blog-online-shop-launch.html': 'Articolo: prima della prima vendita',
                 'mobile-apps.html': 'App mobile', 'apex-performance-details.html': 'Esempio: Apex Performance Fit', 'topple-details.html': 'Esempio: Topple',
                 'custom-software.html': 'Software su misura', 'blog-mvp-first-version.html': 'Articolo: una prima versione più piccola', 'blog-project-brief.html': 'Articolo: preparare una richiesta',
@@ -186,7 +186,7 @@
                 talk: 'Gern! Buchen Sie eine kostenlose Beratung von 30 Minuten (online) oder schicken Sie uns eine Anfrage.'
             },
             link: {
-                'web-development.html': 'Website-Erstellung', 'pricing.html#estimate': 'Schnelle Kostenschätzung', 'price-calculator.html': 'Demo: Preisrechner',
+                'web-development.html': 'Website-Erstellung', 'pricing.html#estimate': 'Schnelle Kostenschätzung', 'price-calculator.html': 'Demo: Preisrechner', 'demos.html': 'Demo-Websites',
                 'reviv-plus-details.html': 'Beispiel: ReViv Plus', 'blog-online-shop-launch.html': 'Artikel: vor dem ersten Verkauf',
                 'mobile-apps.html': 'Mobile Apps', 'apex-performance-details.html': 'Beispiel: Apex Performance Fit', 'topple-details.html': 'Beispiel: Topple',
                 'custom-software.html': 'Individuelle Software', 'blog-mvp-first-version.html': 'Artikel: eine kleinere erste Version', 'blog-project-brief.html': 'Artikel: Anfrage vorbereiten',

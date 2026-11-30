@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html class="no-js" lang="hr"
+      data-title-hr="Demo primjeri web stranica - RDD Software"
+      data-title-en="Website demos - RDD Software"
+      data-title-it="Demo di siti web - RDD Software"
+      data-title-de="Website-Demos - RDD Software"
+      data-description-hr="Isprobajte demo web stranice: apartman s kalendarom i cijenom, tvrtka za čišćenje i kalkulator cijene. Sve radi kao na pravoj stranici."
+      data-description-en="Try our demo websites: a holiday apartment with a calendar and prices, a cleaning company and a price calculator. Everything works as on a real site."
+      data-description-it="Prova i nostri siti demo: appartamento con calendario e prezzi, impresa di pulizie e calcolatore prezzi. Tutto funziona come su un sito vero."
+      data-description-de="Testen Sie unsere Demo-Websites: Ferienwohnung mit Kalender und Preisen, Reinigungsfirma und Preisrechner. Alles funktioniert wie auf einer echten Website.">
+<head>
+
+    <!--- basic page needs
+    ================================================== -->
+    <meta charset="utf-8">
+    <title>Demo primjeri web stranica - RDD Software</title>
+
+    <!-- mobile specific metas
+    ================================================== -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Open Graph (for Facebook, LinkedIn, etc.) -->
+    <meta property="og:image" content="https://rdd.software/images/about-photo.jpg"/>
+    <meta property="og:type" content="website"/>
+
+    <!-- CSS
+    ================================================== -->
+    <link rel="preload" href="css/fonts/public-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="css/fonts/dm-serif-display-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/styles.css?v=5">
+    <link rel="stylesheet" href="css/i18n.css?v=8">
+    <link rel="stylesheet" href="css/theme.css?v=13">
+    <link rel="stylesheet" href="css/consent.css?v=2">
+    <link rel="stylesheet" href="css/guide.css?v=1">
+    <link rel="stylesheet" href="css/cta.css">
+    <link rel="stylesheet" href="css/home.css?v=3">
+    <link rel="stylesheet" href="css/pages.css?v=9">
+
+    <!-- structured data for search engines, one per language -->
+    <script type="application/ld+json" data-lang="hr">
+    {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "Demo primjeri web stranica",
+        "description": "Isprobajte demo web stranice: apartman s kalendarom i cijenom, tvrtka za čišćenje i kalkulator cijene. Sve radi kao na pravoj stranici.",
+        "url": "https://rdd.software/demos.html",
+        "inLanguage": "hr",
+        "publisher": {
+            "@id": "https://rdd.software/#business",
+            "@type": "ProfessionalService",
+            "name": "RDD Software",
+            "url": "https://rdd.software/"
+        },
+        "mainEntity": {
+            "@type": "ItemList",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "Apartman Lumen: apartman na moru",
+                    "url": "https://rdd.software/demo/apartments/?lang=hr"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "Sjaj Plus: tvrtka za čišćenje",
+                    "url": "https://rdd.software/demo/cleaning/?lang=hr"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 3,
+                    "name": "Kalkulator cijene za vašu stranicu",
+                    "url": "https://rdd.software/price-calculator.html#calc"
+                }
+            ]
+        }
+    }
+    </script>
+    <script type="application/ld+json" data-lang="en">
+    {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "Website demos",
+        "description": "Try our demo websites: a holiday apartment with a calendar and prices, a cleaning company and a price calculator. Everything works as on a real site.",
+        "url": "https://rdd.software/en/demos.html",
+        "inLanguage": "en",
+        "publisher": {
+            "@id": "https://rdd.software/#business",
+            "@type": "ProfessionalService",
+            "name": "RDD Software",
+            "url": "https://rdd.software/"
+        },
+        "mainEntity": {
+            "@type": "ItemList",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "Apartman Lumen: a seaside apartment",
+                    "url": "https://rdd.software/demo/apartments/?lang=en"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "Sjaj Plus: a cleaning company",
+                    "url": "https://rdd.software/demo/cleaning/?lang=en"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 3,
+                    "name": "A price calculator for your website",
+                    "url": "https://rdd.software/en/price-calculator.html#calc"
+                }
+            ]
+        }
+    }
+    </script>
+    <script type="application/ld+json" data-lang="it">
+    {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "Demo di siti web",
+        "description": "Prova i nostri siti demo: appartamento con calendario e prezzi, impresa di pulizie e calcolatore prezzi. Tutto funziona come su un sito vero.",
+        "url": "https://rdd.software/it/demos.html",
+        "inLanguage": "it",
+        "publisher": {
+            "@id": "https://rdd.software/#business",
+            "@type": "ProfessionalService",
+            "name": "RDD Software",
+            "url": "https://rdd.software/"
+        },
+        "mainEntity": {
+            "@type": "ItemList",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "Apartman Lumen: appartamento sul mare",
+                    "url": "https://rdd.software/demo/apartments/?lang=it"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "Sjaj Plus: impresa di pulizie",
+                    "url": "https://rdd.software/demo/cleaning/?lang=it"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 3,
+                    "name": "Un calcolatore prezzi per il tuo sito",
+                    "url": "https://rdd.software/it/price-calculator.html#calc"
+                }
+            ]
+        }
+    }
+    </script>
+    <script type="application/ld+json" data-lang="de">
+    {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "Website-Demos",
+        "description": "Testen Sie unsere Demo-Websites: Ferienwohnung mit Kalender und Preisen, Reinigungsfirma und Preisrechner. Alles funktioniert wie auf einer echten Website.",
+        "url": "https://rdd.software/de/demos.html",
+        "inLanguage": "de",
+        "publisher": {
+            "@id": "https://rdd.software/#business",
+            "@type": "ProfessionalService",
+            "name": "RDD Software",
+            "url": "https://rdd.software/"
+        },
+        "mainEntity": {
+            "@type": "ItemList",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "Apartman Lumen: Ferienwohnung am Meer",
+                    "url": "https://rdd.software/demo/apartments/?lang=de"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "Sjaj Plus: eine Reinigungsfirma",
+                    "url": "https://rdd.software/demo/cleaning/?lang=en"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 3,
+                    "name": "Ein Preisrechner für Ihre Website",
+                    "url": "https://rdd.software/de/price-calculator.html#calc"
+                }
+            ]
+        }
+    }
+    </script>
+
+    <!-- language (hr / en / it / de) - runs before render so only one language is shown
+    ================================================== -->
+    <script src="js/i18n.js?v=2"></script>
+    <!-- light / dark theme - runs before render so the page does not flash -->
+    <script src="js/theme.js"></script>
+
+    <!-- favicons
+    ================================================== -->
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="manifest" href="site.webmanifest">
+</head>
+
+<body id="top">
+
+
+
+
+<!-- # page wrap
+================================================== -->
+<div class="s-pagewrap">
+
+    <div class="circles">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+
+    <!-- ## site header
+    ================================================== -->
+    <header class="s-header">
+
+        <div class="header-mobile">
+            <span class="mobile-home-link"><a href="index.html">RDD.</a></span>
+            <div class="lang-menu">
+                <button type="button" class="lang-menu__toggle" aria-haspopup="true" aria-expanded="false"
+                        aria-label="Jezik: HR" data-aria-label-hr="Jezik: HR" data-aria-label-en="Language: EN" data-aria-label-it="Lingua: IT" data-aria-label-de="Sprache: DE"><span data-lang="hr">HR</span><span data-lang="en">EN</span><span data-lang="it">IT</span><span data-lang="de">DE</span><svg class="lang-menu__chevron" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <div class="lang-switch" role="group" aria-label="Jezik" data-aria-label-hr="Jezik" data-aria-label-en="Language" data-aria-label-it="Lingua" data-aria-label-de="Sprache">
+                    <button type="button" class="lang-switch__btn" data-set-lang="hr"><span class="lang-switch__code">HR</span><span class="lang-switch__name">Hrvatski</span></button>
+                    <span class="lang-switch__sep">/</span>
+                    <button type="button" class="lang-switch__btn" data-set-lang="en"><span class="lang-switch__code">EN</span><span class="lang-switch__name">English</span></button>
+                    <span class="lang-switch__sep">/</span>
+                    <button type="button" class="lang-switch__btn" data-set-lang="it"><span class="lang-switch__code">IT</span><span class="lang-switch__name">Italiano</span></button>
+                    <span class="lang-switch__sep">/</span>
+                    <button type="button" class="lang-switch__btn" data-set-lang="de"><span class="lang-switch__code">DE</span><span class="lang-switch__name">Deutsch</span></button>
+                </div>
+            </div>
+            <button type="button" class="theme-toggle" data-toggle-theme aria-pressed="false"
+                    aria-label="Tamna ili svijetla tema" data-aria-label-hr="Tamna ili svijetla tema" data-aria-label-en="Dark or light theme" data-aria-label-it="Tema scuro o chiaro" data-aria-label-de="Dunkles oder helles Design" title="Tamna ili svijetla tema" data-title-hr="Tamna ili svijetla tema" data-title-en="Dark or light theme" data-title-it="Tema scuro o chiaro" data-title-de="Dunkles oder helles Design">
+                <svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+                <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.6A8.5 8.5 0 0 1 9.4 3.8a8.5 8.5 0 1 0 10.8 10.8z"/></svg>
+            </button>
+            <a class="mobile-menu-toggle" href="#0"><span>Menu</span></a>
+        </div>
+
+        <div class="row wide main-nav-wrap">
+            <nav class="column lg-12 main-nav">
+                <ul>
+                    <li><a href="index.html" class="home-link">RDD.</a></li>
+                    <li><a href="index.html#about"><span data-lang="hr">O nama</span><span data-lang="en">About</span><span data-lang="it">Chi siamo</span><span data-lang="de">Über uns</span></a></li>
+                    <li><a href="index.html#works"><span data-lang="hr">Projekti</span><span data-lang="en">Works</span><span data-lang="it">Progetti</span><span data-lang="de">Projekte</span></a></li>
+                    <li><a href="pricing.html"><span data-lang="hr">Cjenik</span><span data-lang="en">Pricing</span><span data-lang="it">Prezzi</span><span data-lang="de">Preise</span></a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="index.html#contact"><span data-lang="hr">Kontakt</span><span data-lang="en">Say Hello</span><span data-lang="it">Contatti</span><span data-lang="de">Kontakt</span></a></li>
+                    <li class="lang-switch-item">
+                        <div class="lang-switch" role="group" aria-label="Jezik" data-aria-label-hr="Jezik" data-aria-label-en="Language" data-aria-label-it="Lingua" data-aria-label-de="Sprache">
+                            <button type="button" class="lang-switch__btn" data-set-lang="hr"><span class="lang-switch__code">HR</span><span class="lang-switch__name">Hrvatski</span></button>
+                            <span class="lang-switch__sep">/</span>
+                            <button type="button" class="lang-switch__btn" data-set-lang="en"><span class="lang-switch__code">EN</span><span class="lang-switch__name">English</span></button>
+                            <span class="lang-switch__sep">/</span>
+                            <button type="button" class="lang-switch__btn" data-set-lang="it"><span class="lang-switch__code">IT</span><span class="lang-switch__name">Italiano</span></button>
+                            <span class="lang-switch__sep">/</span>
+                            <button type="button" class="lang-switch__btn" data-set-lang="de"><span class="lang-switch__code">DE</span><span class="lang-switch__name">Deutsch</span></button>
+                        </div>
+                    </li>
+                    <li class="theme-toggle-item">
+                        <button type="button" class="theme-toggle" data-toggle-theme aria-pressed="false"
+                                aria-label="Tamna ili svijetla tema" data-aria-label-hr="Tamna ili svijetla tema" data-aria-label-en="Dark or light theme" data-aria-label-it="Tema scuro o chiaro" data-aria-label-de="Dunkles oder helles Design" title="Tamna ili svijetla tema" data-title-hr="Tamna ili svijetla tema" data-title-en="Dark or light theme" data-title-it="Tema scuro o chiaro" data-title-de="Dunkles oder helles Design">
+                            <svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+                            <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.6A8.5 8.5 0 0 1 9.4 3.8a8.5 8.5 0 1 0 10.8 10.8z"/></svg>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+    </header> <!-- end s-header -->
+
+
+    <!-- ## main content
+    ==================================================- -->
+    <main class="s-content">
+
+        <!-- ### intro
+        ================================================== -->
+        <section class="s-intro">
+
+            <div class="row intro-content" style="min-height: 0;">
+
+                <div class="column">
+                    <div class="text-pretitle with-line">
+                        <span data-lang="hr">Demo primjeri</span><span data-lang="en">Demos</span><span data-lang="it">Demo</span><span data-lang="de">Demos</span>
+                    </div>
+
+                    <h1 class="text-huge-title" data-lang="hr">
+                        Isprobajte <br>
+                        prije nego <br>
+                        naručite. <br>
+                    </h1>
+                    <h1 class="text-huge-title" data-lang="en">
+                        Try it <br>
+                        before you <br>
+                        order. <br>
+                    </h1>
+                    <h1 class="text-huge-title" data-lang="it">
+                        Provalo <br>
+                        prima di <br>
+                        ordinare. <br>
+                    </h1>
+                    <h1 class="text-huge-title" data-lang="de">
+                        Erst testen, <br>
+                        dann <br>
+                        bestellen. <br>
+                    </h1>
+                </div>
+
+            </div>
+
+        </section> <!-- end s-intro -->
+
+
+        <!-- ### demos
+        ================================================== -->
+        <section class="s-page target-section">
+
+            <div class="row">
+                <div class="column lg-12">
+
+                    <div class="page-body" data-lang="hr">
+                        <p class="page-lead">Ovo su web stranice koje smo izradili za izmišljene tvrtke, da vidite kako bi stranica radila za vaš posao prije nego što se odlučite. Sve radi kao na pravoj stranici: kalkulatori računaju, kalendar se može birati, obrasci se ispunjavaju. Jedino upiti nikamo ne odlaze.</p>
+
+                        <h2 id="apartments">Apartman Lumen: apartman na moru</h2>
+                        <p>Za iznajmljivače apartmana i kuća za odmor. Gost odabere datume u kalendaru, odmah vidi cijenu po sezoni i broju gostiju i pošalje upit izravno vlasniku, bez provizije. Na hrvatskom, njemačkom, talijanskom i engleskom.</p>
+                        <figure class="article-figure">
+                            <a href="demo/apartments/?lang=hr"><img src="images/demo/apartments-hr.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Demo stranica Apartman Lumen s kalendarom i cijenom po noćenju"></a>
+                        </figure>
+                        <div class="intro-cta">
+                            <a href="demo/apartments/?lang=hr" class="btn btn--primary" data-cta="demos-apartments">Otvori demo</a>
+                            <a href="apartment-websites.html" class="btn btn--stroke">Web stranice za apartmane</a>
+                        </div>
+
+                        <h2 id="cleaning">Sjaj Plus: tvrtka za čišćenje</h2>
+                        <p>Za tvrtke za čišćenje i slične usluge. Usluge s cijenama po m², kalkulator koji upis sam prenese u kontakt obrazac te poziv i WhatsApp jednim dodirom na mobitelu. Na hrvatskom, engleskom i talijanskom.</p>
+                        <figure class="article-figure">
+                            <a href="demo/cleaning/?lang=hr"><img src="images/demo/cleaning-hr.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Demo stranica tvrtke za čišćenje Sjaj Plus"></a>
+                        </figure>
+                        <div class="intro-cta">
+                            <a href="demo/cleaning/?lang=hr" class="btn btn--primary" data-cta="demos-cleaning">Otvori demo</a>
+                            <a href="cleaning-websites.html" class="btn btn--stroke">Web stranice za tvrtke za čišćenje</a>
+                        </div>
+
+                        <h2 id="calculator">Kalkulator cijene za vašu stranicu</h2>
+                        <p>Za svaku djelatnost u kojoj kupci prvo pitaju koliko košta: čišćenje, selidbe, prijevoz, obrti. Kalkulator se ugrađuje u postojeću ili novu stranicu, a cijene i stavke određujete vi.</p>
+                        <figure class="article-figure">
+                            <a href="price-calculator.html#calc"><img src="images/demo/calculator-hr.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Demo kalkulatora cijene čišćenja"></a>
+                        </figure>
+                        <div class="intro-cta">
+                            <a href="price-calculator.html#calc" class="btn btn--primary" data-cta="demos-calculator">Otvori demo</a>
+                            <a href="web-development.html" class="btn btn--stroke">Izrada web stranica</a>
+                        </div>
+
+                        <p class="page-note">Tvrtke, cijene i kontakti u demo primjerima su izmišljeni.</p>
+
+                        <h2>Želite primjer za svoju djelatnost?</h2>
+                        <p>Javite nam čime se bavite i što bi stranica trebala raditi: računati cijenu, primati rezervacije, prikazati ponudu na više jezika. U prvom besplatnom razgovoru od 30 minuta pokažemo kako bi to izgledalo i koliko bi koštalo.</p>
+                        <div class="intro-cta">
+                            <a href="index.html#contact" class="btn btn--primary">Zatražite ponudu</a>
+                            <a href="index.html#booking" class="btn btn--stroke">Rezervirajte razgovor</a>
+                        </div>
+
+                        <h2>Stvarni projekti</h2>
+                        <p>Demo primjeri pokazuju ideju. Ono što smo izradili za stvarne klijente, od platformi za sveučilišta do web trgovina i mobilnih aplikacija, nalazi se među <a href="index.html#works">našim projektima</a>.</p>
+                    </div>
+
+                    <div class="page-body" data-lang="en">
+                        <p class="page-lead">These are websites we built for made-up businesses, so you can see how a site would work for yours before you decide. Everything works as on a real website: calculators calculate, the calendar can be clicked, forms fill in. Only the enquiries go nowhere.</p>
+
+                        <h2 id="apartments">Apartman Lumen: a seaside apartment</h2>
+                        <p>For holiday apartment and house owners. Guests pick dates in the calendar, see the price for the season and number of guests straight away and send the enquiry directly to the host, with no commission. In Croatian, German, Italian and English.</p>
+                        <figure class="article-figure">
+                            <a href="demo/apartments/?lang=en"><img src="images/demo/apartments-en.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Apartman Lumen demo website with a calendar and price per night"></a>
+                        </figure>
+                        <div class="intro-cta">
+                            <a href="demo/apartments/?lang=en" class="btn btn--primary" data-cta="demos-apartments">Open the demo</a>
+                            <a href="apartment-websites.html" class="btn btn--stroke">Websites for holiday apartments</a>
+                        </div>
+
+                        <h2 id="cleaning">Sjaj Plus: a cleaning company</h2>
+                        <p>For cleaning companies and similar services. Services with prices per m², a calculator that carries the details into the contact form, and one-tap call and WhatsApp on phones. In Croatian, English and Italian.</p>
+                        <figure class="article-figure">
+                            <a href="demo/cleaning/?lang=en"><img src="images/demo/cleaning-en.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Sjaj Plus cleaning company demo website"></a>
+                        </figure>
+                        <div class="intro-cta">
+                            <a href="demo/cleaning/?lang=en" class="btn btn--primary" data-cta="demos-cleaning">Open the demo</a>
+                            <a href="cleaning-websites.html" class="btn btn--stroke">Websites for cleaning companies</a>
+                        </div>
+
+                        <h2 id="calculator">A price calculator for your website</h2>
+                        <p>For any business where customers first ask what it costs: cleaning, removals, transport, trades. The calculator goes into your existing or new website, and you set the prices and items.</p>
+                        <figure class="article-figure">
+                            <a href="price-calculator.html#calc"><img src="images/demo/calculator-en.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Cleaning price calculator demo"></a>
+                        </figure>
+                        <div class="intro-cta">
+                            <a href="price-calculator.html#calc" class="btn btn--primary" data-cta="demos-calculator">Open the demo</a>
+                            <a href="web-development.html" class="btn btn--stroke">Website development</a>
+                        </div>
+
+                        <p class="page-note">The businesses, prices and contacts in the demos are made up.</p>
+
+                        <h2>Want an example for your business?</h2>
+                        <p>Tell us what you do and what the website should do: work out prices, take bookings, show your offer in several languages. In a free first call of 30 minutes we show you what it would look like and what it would cost.</p>
+                        <div class="intro-cta">
+                            <a href="index.html#contact" class="btn btn--primary">Request a quote</a>
+                            <a href="index.html#booking" class="btn btn--stroke">Book a call</a>
+                        </div>
+
+                        <h2>Real projects</h2>
+                        <p>The demos show the idea. What we have built for real clients, from university platforms to online shops and mobile apps, is in <a href="index.html#works">our projects</a>.</p>
+                    </div>
+
+                    <div class="page-body" data-lang="it">
+                        <p class="page-lead">Questi sono siti che abbiamo realizzato per attività inventate, così puoi vedere come funzionerebbe un sito per la tua prima di decidere. Tutto funziona come su un sito vero: i calcolatori calcolano, il calendario si può usare, i moduli si compilano. Solo le richieste non vanno da nessuna parte.</p>
+
+                        <h2 id="apartments">Apartman Lumen: appartamento sul mare</h2>
+                        <p>Per chi affitta appartamenti e case vacanza. L’ospite sceglie le date nel calendario, vede subito il prezzo per stagione e numero di ospiti e manda la richiesta direttamente al proprietario, senza commissioni. In croato, tedesco, italiano e inglese.</p>
+                        <figure class="article-figure">
+                            <a href="demo/apartments/?lang=it"><img src="images/demo/apartments-it.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Sito demo Apartman Lumen con calendario e prezzo a notte"></a>
+                        </figure>
+                        <div class="intro-cta">
+                            <a href="demo/apartments/?lang=it" class="btn btn--primary" data-cta="demos-apartments">Apri la demo</a>
+                            <a href="apartment-websites.html" class="btn btn--stroke">Siti per appartamenti turistici</a>
+                        </div>
+
+                        <h2 id="cleaning">Sjaj Plus: impresa di pulizie</h2>
+                        <p>Per imprese di pulizie e servizi simili. Servizi con prezzi al m², un calcolatore che riporta i dati nel modulo di contatto, chiamata e WhatsApp con un tocco sullo smartphone. In croato, inglese e italiano.</p>
+                        <figure class="article-figure">
+                            <a href="demo/cleaning/?lang=it"><img src="images/demo/cleaning-it.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Sito demo dell’impresa di pulizie Sjaj Plus"></a>
+                        </figure>
+                        <div class="intro-cta">
+                            <a href="demo/cleaning/?lang=it" class="btn btn--primary" data-cta="demos-cleaning">Apri la demo</a>
+                            <a href="cleaning-websites.html" class="btn btn--stroke">Siti per imprese di pulizie</a>
+                        </div>
+
+                        <h2 id="calculator">Un calcolatore prezzi per il tuo sito</h2>
+                        <p>Per ogni attività in cui i clienti chiedono prima quanto costa: pulizie, traslochi, trasporti, artigiani. Il calcolatore si inserisce nel sito esistente o nuovo, e prezzi e voci li decidi tu.</p>
+                        <figure class="article-figure">
+                            <a href="price-calculator.html#calc"><img src="images/demo/calculator-it.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Demo del calcolatore prezzi pulizie"></a>
+                        </figure>
+                        <div class="intro-cta">
+                            <a href="price-calculator.html#calc" class="btn btn--primary" data-cta="demos-calculator">Apri la demo</a>
+                            <a href="web-development.html" class="btn btn--stroke">Realizzazione di siti web</a>
+                        </div>
+
+                        <p class="page-note">Aziende, prezzi e contatti nelle demo sono inventati.</p>
+
+                        <h2>Vuoi un esempio per la tua attività?</h2>
+                        <p>Raccontaci di cosa ti occupi e cosa dovrebbe fare il sito: calcolare prezzi, ricevere prenotazioni, mostrare l’offerta in più lingue. Nella prima chiamata gratuita di 30 minuti ti mostriamo come sarebbe e quanto costerebbe.</p>
+                        <div class="intro-cta">
+                            <a href="index.html#contact" class="btn btn--primary">Richiedi un preventivo</a>
+                            <a href="index.html#booking" class="btn btn--stroke">Prenota una chiamata</a>
+                        </div>
+
+                        <h2>Progetti reali</h2>
+                        <p>Le demo mostrano l’idea. Quello che abbiamo realizzato per clienti reali, dalle piattaforme per università ai negozi online e alle app, è tra i <a href="index.html#works">nostri progetti</a>.</p>
+                    </div>
+
+                    <div class="page-body" data-lang="de">
+                        <p class="page-lead">Das sind Websites, die wir für erfundene Firmen gebaut haben, damit Sie sehen, wie eine Website für Ihr Geschäft funktionieren würde, bevor Sie sich entscheiden. Alles funktioniert wie auf einer echten Website: Rechner rechnen, der Kalender ist anklickbar, Formulare lassen sich ausfüllen. Nur die Anfragen gehen nirgendwohin.</p>
+
+                        <h2 id="apartments">Apartman Lumen: Ferienwohnung am Meer</h2>
+                        <p>Für Vermieter von Ferienwohnungen und -häusern. Gäste wählen Daten im Kalender, sehen sofort den Preis nach Saison und Gästezahl und schicken die Anfrage direkt an den Gastgeber, ohne Provision. Auf Kroatisch, Deutsch, Italienisch und Englisch.</p>
+                        <figure class="article-figure">
+                            <a href="demo/apartments/?lang=de"><img src="images/demo/apartments-de.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Demo-Website Apartman Lumen mit Kalender und Preis pro Nacht"></a>
+                        </figure>
+                        <div class="intro-cta">
+                            <a href="demo/apartments/?lang=de" class="btn btn--primary" data-cta="demos-apartments">Demo öffnen</a>
+                            <a href="apartment-websites.html" class="btn btn--stroke">Websites für Ferienwohnungen</a>
+                        </div>
+
+                        <h2 id="cleaning">Sjaj Plus: eine Reinigungsfirma</h2>
+                        <p>Für Reinigungsfirmen und ähnliche Dienstleister. Leistungen mit Preisen pro m², ein Rechner, der die Angaben ins Kontaktformular übernimmt, sowie Anruf und WhatsApp mit einem Tipp auf dem Handy. Auf Kroatisch, Englisch und Italienisch.</p>
+                        <figure class="article-figure">
+                            <a href="demo/cleaning/?lang=en"><img src="images/demo/cleaning-en.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Demo-Website der Reinigungsfirma Sjaj Plus"></a>
+                        </figure>
+                        <div class="intro-cta">
+                            <a href="demo/cleaning/?lang=en" class="btn btn--primary" data-cta="demos-cleaning">Demo öffnen</a>
+                            <a href="cleaning-websites.html" class="btn btn--stroke">Websites für Reinigungsfirmen</a>
+                        </div>
+
+                        <h2 id="calculator">Ein Preisrechner für Ihre Website</h2>
+                        <p>Für jedes Geschäft, bei dem Kunden zuerst nach dem Preis fragen: Reinigung, Umzüge, Transport, Handwerk. Der Rechner kommt in Ihre bestehende oder neue Website, Preise und Positionen legen Sie fest.</p>
+                        <figure class="article-figure">
+                            <a href="price-calculator.html#calc"><img src="images/demo/calculator-de.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Demo des Reinigungspreisrechners"></a>
+                        </figure>
+                        <div class="intro-cta">
+                            <a href="price-calculator.html#calc" class="btn btn--primary" data-cta="demos-calculator">Demo öffnen</a>
+                            <a href="web-development.html" class="btn btn--stroke">Website-Erstellung</a>
+                        </div>
+
+                        <p class="page-note">Firmen, Preise und Kontakte in den Demos sind erfunden.</p>
+
+                        <h2>Ein Beispiel für Ihre Branche?</h2>
+                        <p>Sagen Sie uns, was Sie machen und was die Website können soll: Preise berechnen, Buchungen annehmen, Ihr Angebot mehrsprachig zeigen. Im kostenlosen ersten Gespräch von 30 Minuten zeigen wir, wie das aussähe und was es kosten würde.</p>
+                        <div class="intro-cta">
+                            <a href="index.html#contact" class="btn btn--primary">Angebot anfordern</a>
+                            <a href="index.html#booking" class="btn btn--stroke">Gespräch buchen</a>
+                        </div>
+
+                        <h2>Echte Projekte</h2>
+                        <p>Die Demos zeigen die Idee. Was wir für echte Kunden gebaut haben, von Hochschulplattformen bis zu Onlineshops und Apps, finden Sie unter <a href="index.html#works">unseren Projekten</a>.</p>
+                    </div>
+                    <section class="project-cta">
+                        <h2 class="project-cta__title"><span data-lang="hr">Imate projekt na umu?</span><span data-lang="en">Have a project in mind?</span><span data-lang="it">Hai un progetto in mente?</span><span data-lang="de">Haben Sie ein Projekt geplant?</span></h2>
+                        <p class="project-cta__text"><span data-lang="hr">Javite nam se i besplatno ćemo procijeniti opseg i cijenu vašeg projekta.</span><span data-lang="en">Get in touch and we will estimate the scope and price of your project free of charge.</span><span data-lang="it">Contattaci e stimeremo gratuitamente portata e prezzo del tuo progetto.</span><span data-lang="de">Melden Sie sich, und wir schätzen Umfang und Preis Ihres Projekts kostenlos ein.</span></p>
+                        <div class="project-cta__actions">
+                            <a class="project-cta__btn project-cta__btn--primary" href="index.html#contact"><span data-lang="hr">Pošaljite upit</span><span data-lang="en">Send an enquiry</span><span data-lang="it">Invia una richiesta</span><span data-lang="de">Anfrage senden</span></a>
+                            <a class="project-cta__btn" href="index.html#booking"><span data-lang="hr">Rezervirajte konzultacije</span><span data-lang="en">Book a consultation</span><span data-lang="it">Prenota una consulenza</span><span data-lang="de">Beratung buchen</span></a>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+        </section> <!-- end s-page -->
+
+    </main> <!-- end s-content -->
+
+
+    <!-- ## footer
+    ================================================== -->
+    <footer class="s-footer">
+
+        <div class="footer-circles" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <div class="row ss-footer-nav-row">
+            <div class="column">
+                <nav class="ss-footer-nav" aria-label="RDD Software" data-aria-label-hr="Podnožje" data-aria-label-en="Footer" data-aria-label-it="Piè di pagina" data-aria-label-de="Fußzeile">
+                    <div class="ss-footer-nav__group">
+                        <h2 class="ss-footer-nav__title"><span data-lang="hr">Usluge</span><span data-lang="en">Services</span><span data-lang="it">Servizi</span><span data-lang="de">Leistungen</span></h2>
+                        <ul>
+                            <li><a href="services.html"><span data-lang="hr">Sve usluge</span><span data-lang="en">All services</span><span data-lang="it">Tutti i servizi</span><span data-lang="de">Alle Leistungen</span></a></li>
+                            <li><a href="web-development.html"><span data-lang="hr">Izrada web stranica</span><span data-lang="en">Website development</span><span data-lang="it">Realizzazione siti web</span><span data-lang="de">Website-Erstellung</span></a></li>
+                            <li><a href="mobile-apps.html"><span data-lang="hr">Mobilne aplikacije</span><span data-lang="en">Mobile apps</span><span data-lang="it">App mobile</span><span data-lang="de">Mobile Apps</span></a></li>
+                            <li><a href="custom-software.html"><span data-lang="hr">Softver po mjeri</span><span data-lang="en">Custom software</span><span data-lang="it">Software su misura</span><span data-lang="de">Individuelle Software</span></a></li>
+                            <li><a href="maintenance.html"><span data-lang="hr">Održavanje</span><span data-lang="en">Maintenance</span><span data-lang="it">Manutenzione</span><span data-lang="de">Wartung</span></a></li>
+                            <li><a href="pricing.html"><span data-lang="hr">Cjenik</span><span data-lang="en">Pricing</span><span data-lang="it">Prezzi</span><span data-lang="de">Preise</span></a></li>
+                        </ul>
+                    </div>
+                    <div class="ss-footer-nav__group">
+                        <h2 class="ss-footer-nav__title"><span data-lang="hr">Tvrtka</span><span data-lang="en">Company</span><span data-lang="it">Azienda</span><span data-lang="de">Unternehmen</span></h2>
+                        <ul>
+                            <li><a href="index.html#about"><span data-lang="hr">O nama</span><span data-lang="en">About us</span><span data-lang="it">Chi siamo</span><span data-lang="de">Über uns</span></a></li>
+                            <li><a href="index.html#works"><span data-lang="hr">Projekti</span><span data-lang="en">Projects</span><span data-lang="it">Progetti</span><span data-lang="de">Projekte</span></a></li>
+                            <li><a href="demos.html"><span data-lang="hr">Demo primjeri</span><span data-lang="en">Demos</span><span data-lang="it">Demo</span><span data-lang="de">Demos</span></a></li>
+                            <li><a href="blog.html">Blog</a></li>
+                            <li><a href="index.html#contact"><span data-lang="hr">Kontakt</span><span data-lang="en">Contact</span><span data-lang="it">Contatti</span><span data-lang="de">Kontakt</span></a></li>
+                        </ul>
+                    </div>
+                    <div class="ss-footer-nav__group">
+                        <h2 class="ss-footer-nav__title"><span data-lang="hr">Pratite nas</span><span data-lang="en">Follow us</span><span data-lang="it">Seguici</span><span data-lang="de">Folgen Sie uns</span></h2>
+                        <ul>
+                            <li><a href="https://www.linkedin.com/company/106879536/" target="_blank" rel="noopener noreferrer"><svg class="ss-footer-nav__icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></li>
+                            <li><a href="mailto:info@rdd.software">info@rdd.software</a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="column ss-copyright">
+                <span>© Copyright RDD <script>document.write(/\d{4}/.exec(Date())[0] + ".")</script></span>
+                <span><a href="privacy.html" data-lang="hr">Izjava o privatnosti</a><a href="privacy.html" data-lang="en">Privacy Policy</a><a href="privacy.html" data-lang="it">Informativa sulla privacy</a><a href="privacy.html" data-lang="de">Datenschutzerklärung</a></span>
+                <span><a href="terms.html" data-lang="hr">Opći uvjeti poslovanja</a><a href="terms.html" data-lang="en">Terms and Conditions</a><a href="terms.html" data-lang="it">Condizioni generali</a><a href="terms.html" data-lang="de">AGB</a></span>
+                <span><a href="#0" data-consent-open data-lang="hr">Postavke kolačića</a><a href="#0" data-consent-open data-lang="en">Cookie settings</a><a href="#0" data-consent-open data-lang="it">Impostazioni cookie</a><a href="#0" data-consent-open data-lang="de">Cookie-Einstellungen</a></span>
+            </div>
+
+            <div class="ss-go-top">
+                <a class="smoothscroll" title="Na vrh" data-title-hr="Na vrh" data-title-en="Back to top" data-title-it="Torna su" data-title-de="Nach oben" aria-label="Na vrh" data-aria-label-hr="Na vrh" data-aria-label-en="Back to top" data-aria-label-it="Torna su" data-aria-label-de="Nach oben" href="#top">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill-rule="evenodd" clip-rule="evenodd">
+                        <path d="M11 2.206l-6.235 7.528-.765-.645 7.521-9 7.479 9-.764.646-6.236-7.53v21.884h-1v-21.883z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="column">
+                <p class="ss-legal">R.D.D., obrt za računalno programiranje, vl. Milan Trbojević &middot; Mihovilići 2b, 51000 Rijeka &middot; OIB 09887105714 &middot; <span data-lang="hr">upisan u Obrtni registar, MBO 98224476</span><span data-lang="en">registered in the Croatian Register of Crafts, MBO 98224476</span><span data-lang="it">iscritto al Registro croato dell'artigianato, MBO 98224476</span><span data-lang="de">eingetragen im kroatischen Gewerberegister, MBO 98224476</span> &middot; <span data-lang="hr">nije u sustavu PDV-a</span><span data-lang="en">not registered for VAT</span><span data-lang="it">non soggetto a IVA</span><span data-lang="de">nicht umsatzsteuerpflichtig</span> &middot; <a href="mailto:info@rdd.software">info@rdd.software</a></p>
+            </div>
+        </div>
+
+    </footer> <!-- end s-footer -->
+
+</div> <!-- end -s-pagewrap -->
+
+
+<!-- Java Script
+================================================== -->
+<script src="js/plugins.js"></script>
+<script src="js/main.js"></script>
+<!-- Google Analytics - loaded only after the visitor accepts cookies -->
+<script src="js/sticky-cta.js"></script>
+<script src="js/guide.js?v=2"></script>
+<script src="js/consent.js?v=2"></script>
+
+</body>
+</html>

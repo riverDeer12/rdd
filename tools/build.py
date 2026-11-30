@@ -74,6 +74,7 @@ PRIORITY = {
     'cleaning-websites.html': '0.7',
     'web-design-rijeka.html': '0.8',
     'apartment-websites.html': '0.7',
+    'demos.html': '0.6',
     'blog.html': '0.7',
     'privacy.html': '0.3',
     'terms.html': '0.3',
@@ -331,11 +332,15 @@ def breadcrumbs(out, page, lang):
     if not h1:
         raise ValueError('%s: no <h1> for the breadcrumb' % page)
     # the title as one line: "Website-<br>Erstellung. <br>" -> "Website-Erstellung"
-    raw = re.sub(r'(-|&shy;)\s*<br\s*/?>\s*', lambda m: '-' if m.group(1) == '-' else '', h1.group(1))
+    # a hyphen before a lower-case word only splits one word: "Ferien-<br>wohnungen" -> "Ferienwohnungen"
+    raw = re.sub(r'-\s*<br\s*/?>\s*(?=[a-zäöüß])', '', h1.group(1))
+    raw = re.sub(r'(-|&shy;)\s*<br\s*/?>\s*', lambda m: '-' if m.group(1) == '-' else '', raw)
     name = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', raw))).strip()
     name = re.sub(r'\s+([.,:;!?])', r'\1', name).rstrip('.').replace('\xad', '')
     if page == 'blog.html':
         name = 'Blog'
+    if page == 'demos.html':
+        name = {'hr': 'Demo primjeri', 'en': 'Demos', 'it': 'Demo', 'de': 'Demos'}[lang]
 
     # links stay inside the language folder, so a page name is enough
     trail = [(CRUMB_HOME[lang], './', page_url('index.html', lang))]
