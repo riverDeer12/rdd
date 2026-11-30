@@ -42,6 +42,46 @@
         <priority>1.0</priority>
     </url>
     <url>
+        <loc>https://rdd.software/apartment-websites.html</loc>
+        <xhtml:link rel="alternate" hreflang="hr" href="https://rdd.software/apartment-websites.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://rdd.software/en/apartment-websites.html"/>
+        <xhtml:link rel="alternate" hreflang="it" href="https://rdd.software/it/apartment-websites.html"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://rdd.software/de/apartment-websites.html"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://rdd.software/en/apartment-websites.html"/>
+        <lastmod>2026-11-30</lastmod>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://rdd.software/en/apartment-websites.html</loc>
+        <xhtml:link rel="alternate" hreflang="hr" href="https://rdd.software/apartment-websites.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://rdd.software/en/apartment-websites.html"/>
+        <xhtml:link rel="alternate" hreflang="it" href="https://rdd.software/it/apartment-websites.html"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://rdd.software/de/apartment-websites.html"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://rdd.software/en/apartment-websites.html"/>
+        <lastmod>2026-11-30</lastmod>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://rdd.software/it/apartment-websites.html</loc>
+        <xhtml:link rel="alternate" hreflang="hr" href="https://rdd.software/apartment-websites.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://rdd.software/en/apartment-websites.html"/>
+        <xhtml:link rel="alternate" hreflang="it" href="https://rdd.software/it/apartment-websites.html"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://rdd.software/de/apartment-websites.html"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://rdd.software/en/apartment-websites.html"/>
+        <lastmod>2026-11-30</lastmod>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://rdd.software/de/apartment-websites.html</loc>
+        <xhtml:link rel="alternate" hreflang="hr" href="https://rdd.software/apartment-websites.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://rdd.software/en/apartment-websites.html"/>
+        <xhtml:link rel="alternate" hreflang="it" href="https://rdd.software/it/apartment-websites.html"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://rdd.software/de/apartment-websites.html"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://rdd.software/en/apartment-websites.html"/>
+        <lastmod>2026-11-30</lastmod>
+        <priority>0.7</priority>
+    </url>
+    <url>
         <loc>https://rdd.software/apex-performance-details.html</loc>
         <xhtml:link rel="alternate" hreflang="hr" href="https://rdd.software/apex-performance-details.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://rdd.software/en/apex-performance-details.html"/>
@@ -608,7 +648,7 @@
         <xhtml:link rel="alternate" hreflang="it" href="https://rdd.software/it/cleaning-websites.html"/>
         <xhtml:link rel="alternate" hreflang="de" href="https://rdd.software/de/cleaning-websites.html"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://rdd.software/en/cleaning-websites.html"/>
-        <lastmod>2026-11-23</lastmod>
+        <lastmod>2026-11-30</lastmod>
         <priority>0.7</priority>
     </url>
     <url>
@@ -618,7 +658,7 @@
         <xhtml:link rel="alternate" hreflang="it" href="https://rdd.software/it/cleaning-websites.html"/>
         <xhtml:link rel="alternate" hreflang="de" href="https://rdd.software/de/cleaning-websites.html"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://rdd.software/en/cleaning-websites.html"/>
-        <lastmod>2026-11-23</lastmod>
+        <lastmod>2026-11-30</lastmod>
         <priority>0.7</priority>
     </url>
     <url>
@@ -628,7 +668,7 @@
         <xhtml:link rel="alternate" hreflang="it" href="https://rdd.software/it/cleaning-websites.html"/>
         <xhtml:link rel="alternate" hreflang="de" href="https://rdd.software/de/cleaning-websites.html"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://rdd.software/en/cleaning-websites.html"/>
-        <lastmod>2026-11-23</lastmod>
+        <lastmod>2026-11-30</lastmod>
         <priority>0.7</priority>
     </url>
     <url>
@@ -638,7 +678,7 @@
         <xhtml:link rel="alternate" hreflang="it" href="https://rdd.software/it/cleaning-websites.html"/>
         <xhtml:link rel="alternate" hreflang="de" href="https://rdd.software/de/cleaning-websites.html"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://rdd.software/en/cleaning-websites.html"/>
-        <lastmod>2026-11-23</lastmod>
+        <lastmod>2026-11-30</lastmod>
         <priority>0.7</priority>
     </url>
     <url>
@@ -878,7 +918,7 @@
         <xhtml:link rel="alternate" hreflang="it" href="https://rdd.software/it/price-calculator.html"/>
         <xhtml:link rel="alternate" hreflang="de" href="https://rdd.software/de/price-calculator.html"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://rdd.software/en/price-calculator.html"/>
-        <lastmod>2026-11-22</lastmod>
+        <lastmod>2026-11-30</lastmod>
         <priority>0.6</priority>
     </url>
     <url>
@@ -958,7 +998,7 @@
         <xhtml:link rel="alternate" hreflang="it" href="https://rdd.software/it/privacy.html"/>
         <xhtml:link rel="alternate" hreflang="de" href="https://rdd.software/de/privacy.html"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://rdd.software/en/privacy.html"/>
-        <lastmod>2026-11-14</lastmod>
+        <lastmod>2026-11-30</lastmod>
         <priority>0.3</priority>
     </url>
     <url>
@@ -1198,7 +1238,7 @@
         <xhtml:link rel="alternate" hreflang="it" href="https://rdd.software/it/terms.html"/>
         <xhtml:link rel="alternate" hreflang="de" href="https://rdd.software/de/terms.html"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://rdd.software/en/terms.html"/>
-        <lastmod>2026-11-14</lastmod>
+        <lastmod>2026-11-30</lastmod>
         <priority>0.3</priority>
     </url>
     <url>

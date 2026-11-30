@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Apartman Lumen – demo web stranica apartmana (RDD Software)</title>
+<meta name="description" content="Demo web stranica izmišljenog apartmana s kalendarom dostupnosti i izračunom cijene. Izradio RDD Software.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231E3A8A'/%3E%3Ccircle cx='16' cy='14' r='6' fill='%23E9B949'/%3E%3Cpath d='M5 24c4-3 7-3 11 0s7 3 11 0' stroke='%23fff' stroke-width='2.4' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<!--
+  RDD Software - demo website of a made-up holiday apartment ("Apartman Lumen").
+  Shown on rdd.software/apartment-websites.html as an example. The apartment,
+  prices, bookings and contacts are made up, the page is not indexed and
+  nothing on it is sent anywhere. Photos: Wikimedia Commons (Unsplash, CC0),
+  credited in the footer.
+  Language: ?lang=hr|de|it|en (Croatian by default). Texts are in TEXT below.
+
+  Design follows the UI/UX Pro Max guidance for hotels and hospitality and
+  for booking apps: hero-centric with large photos, simple booking (month
+  calendar with free and booked days, guests, price summary), seasonal
+  prices, amenities, location and a place for reviews; navy with a warm gold
+  accent, an elegant serif for headings (DM Serif Display, self-hosted) and
+  Open Sans for text; accessible contrast, 44px+ targets, visible focus,
+  reduced motion.
+-->
+<style>
+@font-face { font-family: "DM Serif Display"; src: url("../../css/fonts/dm-serif-display-normal-latin.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "DM Serif Display"; src: url("../../css/fonts/dm-serif-display-normal-latin-ext.woff2") format("woff2"); font-display: swap; unicode-range: U+0100-024F; }
+
+:root {
+    --navy: #1E3A8A;
+    --navy-dark: #172554;
+    --gold: #A16207;            /* text and buttons: 4.9:1 on white */
+    --gold-dark: #854D0E;
+    --gold-soft: #FEF3C7;
+    --sand: #FBF8F3;
+    --card: #FFFFFF;
+    --fg: #1F2937;
+    --muted: #4B5563;
+    --border: #E5DED2;
+    --free: #DCFCE7;
+    --free-fg: #166534;
+    --booked: #E5E7EB;
+    --booked-fg: #6B7280;
+    --sel: #1E3A8A;
+    --radius: 10px;
+    --ring: 0 0 0 3px #fff, 0 0 0 6px #1E3A8A;
+    --t: 160ms ease;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body { margin: 0; font-family: "Open Sans", system-ui, sans-serif; font-size: 17px; line-height: 1.65; color: var(--fg); background: var(--sand); }
+h1, h2, h3 { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; color: var(--navy-dark); margin: 0; line-height: 1.12; }
+h1 { font-size: clamp(38px, 5.6vw, 66px); }
+h2 { font-size: clamp(30px, 3.6vw, 44px); }
+h3 { font-size: 22px; }
+p { margin: 0 0 14px; }
+a { color: var(--navy); text-underline-offset: 3px; }
+:focus-visible { outline: none; box-shadow: var(--ring); border-radius: 6px; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--navy); color: #fff; padding: 10px 16px; border-radius: 6px; font-weight: 700; }
+.skip:focus { top: 12px; }
+svg { flex: none; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 12px 24px; border-radius: 999px; border: 2px solid transparent; font: 700 16px/1.2 "Open Sans", sans-serif; text-decoration: none; cursor: pointer; transition: background-color var(--t), color var(--t), border-color var(--t); }
+.btn--gold { background: var(--gold); color: #fff; }
+.btn--gold:hover { background: var(--gold-dark); }
+.btn--navy { background: var(--navy); color: #fff; }
+.btn--navy:hover { background: var(--navy-dark); }
+.btn--line { background: transparent; color: var(--navy); border-color: var(--navy); }
+.btn--line:hover { background: #EEF2FF; }
+.btn--white { background: #fff; color: var(--navy-dark); }
+.btn--white:hover { background: var(--gold-soft); }
+
+.demo-bar { background: #FEF3C7; color: #713F12; font-size: 14px; border-bottom: 1px solid #FCD34D; }
+.demo-bar .wrap { display: flex; gap: 16px; align-items: center; justify-content: space-between; padding-top: 9px; padding-bottom: 9px; }
+.demo-bar a { color: #713F12; font-weight: 700; white-space: nowrap; }
+
+.top { position: sticky; top: 0; z-index: 40; background: rgba(251, 248, 243, .96); border-bottom: 1px solid var(--border); }
+.top .wrap { display: flex; align-items: center; gap: 24px; min-height: 72px; }
+.logo { display: flex; align-items: center; gap: 10px; font-family: "DM Serif Display", serif; font-size: 25px; color: var(--navy-dark); text-decoration: none; }
+.nav { display: flex; gap: 2px; margin-left: auto; }
+.nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--fg); text-decoration: none; font-weight: 600; font-size: 15px; border-radius: 8px; transition: background-color var(--t), color var(--t); }
+.nav a:hover { background: #fff; color: var(--navy); }
+.top .btn { min-height: 44px; padding: 8px 18px; font-size: 15px; }
+.langs { display: flex; gap: 2px; padding: 2px; border: 1px solid var(--border); border-radius: 999px; background: #fff; }
+.langs button { min-width: 44px; min-height: 40px; border: 0; background: transparent; color: var(--muted); font: 700 13px "Open Sans", sans-serif; border-radius: 999px; cursor: pointer; transition: background-color var(--t), color var(--t); }
+.langs button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+
+/* hero */
+.hero { position: relative; min-height: min(78vh, 680px); display: flex; align-items: flex-end; color: #fff; background: var(--navy-dark) center/cover no-repeat; }
+.hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(23, 37, 84, .15) 0%, rgba(23, 37, 84, .82) 100%); }
+.hero .wrap { position: relative; width: 100%; padding-top: 120px; padding-bottom: 56px; }
+.hero h1 { color: #fff; max-width: 14em; }
+.hero .lead { font-size: 20px; max-width: 34em; margin: 18px 0 26px; color: #F1F5F9; }
+.facts { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 0 0 28px; list-style: none; }
+.facts li { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .35); font-weight: 600; font-size: 15px; }
+.hero .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.hero .note { font-size: 15px; color: #E2E8F0; }
+
+section { padding: 84px 0; }
+.alt { background: var(--card); }
+.head { max-width: 680px; margin-bottom: 36px; }
+.head p { color: var(--muted); font-size: 18px; margin-top: 12px; }
+.kicker { display: block; font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+
+/* gallery */
+.gallery { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 240px 240px; gap: 12px; }
+.gallery figure { position: relative; margin: 0; overflow: hidden; border-radius: var(--radius); background: #E7E1D6; }
+.gallery figure:first-child { grid-row: span 2; }
+.gallery figure:nth-child(4) { grid-column: span 2; }
+.gallery img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gallery figcaption { position: absolute; left: 10px; bottom: 10px; background: rgba(23, 37, 84, .78); color: #fff; font-size: 14px; font-weight: 600; padding: 4px 10px; border-radius: 999px; }
+
+/* amenities */
+.amen { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; padding: 0; margin: 0; list-style: none; }
+.amen li { display: flex; align-items: center; gap: 14px; padding: 18px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); font-weight: 600; }
+.amen .ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; background: #EEF2FF; color: var(--navy); }
+
+/* booking */
+.booking { display: grid; grid-template-columns: 1.25fr .75fr; gap: 24px; align-items: start; }
+.panel { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+.cal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.cal-head strong { font-family: "DM Serif Display", serif; font-weight: 400; font-size: 24px; color: var(--navy-dark); }
+.cal-nav { display: flex; gap: 6px; }
+.cal-nav button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border); background: #fff; color: var(--navy); cursor: pointer; font-size: 20px; transition: background-color var(--t); }
+.cal-nav button:hover:not(:disabled) { background: #EEF2FF; }
+.cal-nav button:disabled { opacity: .35; cursor: default; }
+.months { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.month h3 { font-size: 19px; margin-bottom: 8px; font-family: "Open Sans", sans-serif; font-weight: 700; }
+.grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.grid .dow { font-size: 12px; font-weight: 700; color: var(--muted); text-align: center; padding: 4px 0; text-transform: uppercase; }
+.day { min-height: 44px; border: 0; border-radius: 8px; font: 600 15px "Open Sans", sans-serif; cursor: pointer; background: var(--free); color: var(--free-fg); transition: background-color var(--t), color var(--t); }
+.day:hover:not(:disabled) { background: #BBF7D0; }
+.day:disabled { cursor: default; }
+.day.booked { background: var(--booked); color: var(--booked-fg); text-decoration: line-through; }
+.day.past { background: transparent; color: #CBD5E1; }
+.day.in { background: #C7D2FE; color: var(--navy-dark); }
+.day.sel, .day.sel:hover { background: var(--sel); color: #fff; }
+.day.in:hover { background: #A5B4FC; }
+.legend { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 16px; font-size: 14px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 16px; height: 16px; border-radius: 4px; display: inline-block; }
+.guests { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--border); }
+.stepper { display: inline-flex; align-items: center; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; background: #fff; }
+.stepper button { width: 48px; height: 48px; border: 0; background: #fff; color: var(--navy); font-size: 22px; font-weight: 700; cursor: pointer; transition: background-color var(--t); }
+.stepper button:hover:not(:disabled) { background: #EEF2FF; }
+.stepper button:disabled { color: #CBD5E1; cursor: default; }
+.stepper output { min-width: 48px; text-align: center; font-weight: 700; font-size: 18px; color: var(--navy-dark); }
+.summary { position: sticky; top: 96px; }
+.summary .dates { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.summary .dates div { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+.summary .dates small { display: block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.summary .dates b { font-size: 16px; color: var(--navy-dark); }
+.lines { list-style: none; margin: 0 0 14px; padding: 0; font-size: 15px; }
+.lines li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px dashed var(--border); }
+.total { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 10px 0 18px; }
+.total span { font-weight: 700; }
+.total b { font-family: "DM Serif Display", serif; font-weight: 400; font-size: 36px; color: var(--navy-dark); }
+.hint { font-size: 14px; color: var(--muted); }
+.warn { font-size: 14px; color: #9A3412; font-weight: 600; }
+.summary .btn { width: 100%; }
+.summary .btn:disabled { opacity: .5; cursor: not-allowed; }
+
+/* prices */
+.seasons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.season { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+.season.high { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+.season small { display: block; color: var(--muted); font-weight: 600; }
+.season b { display: block; font-family: "DM Serif Display", serif; font-weight: 400; font-size: 38px; color: var(--navy-dark); margin: 6px 0 2px; }
+.season span { color: var(--muted); font-size: 15px; }
+.price-note { margin-top: 16px; color: var(--muted); font-size: 15px; }
+
+/* location */
+.loc { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
+.dist { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.dist li { display: flex; justify-content: space-between; gap: 14px; padding: 14px 18px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); }
+.dist b { color: var(--navy-dark); white-space: nowrap; }
+.map { aspect-ratio: 4 / 3; border-radius: var(--radius); border: 2px dashed #C9BFAE; display: grid; place-items: center; text-align: center; color: var(--muted); padding: 24px; background: repeating-linear-gradient(45deg, #F5F0E8 0 12px, #FBF8F3 12px 24px); }
+.map strong { display: block; color: var(--navy-dark); font-size: 18px; }
+
+.placeholder { border: 2px dashed #C9BFAE; border-radius: var(--radius); padding: 34px; text-align: center; color: var(--muted); background: var(--card); }
+.placeholder strong { display: block; color: var(--navy-dark); font-size: 20px; margin-bottom: 6px; font-family: "DM Serif Display", serif; font-weight: 400; }
+
+.faq { max-width: 820px; display: grid; gap: 10px; }
+.faq details { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); }
+.faq summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 56px; cursor: pointer; list-style: none; padding: 14px 20px; font-weight: 700; color: var(--navy-dark); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-size: 24px; color: var(--gold); transition: transform var(--t); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { padding: 0 20px 18px; margin: 0; color: var(--muted); }
+
+/* enquiry */
+.enquiry { display: grid; grid-template-columns: .8fr 1.2fr; gap: 40px; align-items: start; }
+.enquiry form { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+.field { margin-bottom: 18px; }
+.field.full { grid-column: 1 / -1; }
+.field label { display: block; font-weight: 700; color: var(--navy-dark); font-size: 15px; margin-bottom: 6px; }
+.field input, .field textarea { display: block; width: 100%; min-height: 48px; padding: 12px 14px; border: 2px solid var(--border); border-radius: 8px; font: 400 16px "Open Sans", sans-serif; color: var(--fg); background: #fff; transition: border-color var(--t); scroll-margin-top: 140px; }
+.field textarea { min-height: 120px; resize: vertical; }
+.field input:focus, .field textarea:focus { border-color: var(--navy); }
+.field .err { display: none; margin-top: 6px; font-size: 14px; font-weight: 600; color: #B91C1C; }
+.field.invalid input { border-color: #B91C1C; }
+.field.invalid .err { display: block; }
+.enquiry form .btn { grid-column: 1 / -1; }
+.enquiry .direct { display: flex; gap: 14px; align-items: flex-start; margin-top: 22px; padding: 18px; background: var(--gold-soft); border-radius: var(--radius); color: #713F12; font-size: 15.5px; }
+
+footer { background: var(--navy-dark); color: #CBD5E1; padding: 40px 0 120px; font-size: 14.5px; }
+footer .wrap { display: grid; gap: 10px; }
+footer a { color: #fff; }
+
+.toast { position: fixed; left: 50%; bottom: 100px; transform: translateX(-50%); background: var(--navy-dark); color: #fff; padding: 14px 20px; border-radius: 10px; opacity: 0; visibility: hidden; transition: opacity var(--t), visibility 0s linear 160ms; z-index: 60; max-width: calc(100% - 32px); font-size: 15px; }
+.toast.show { opacity: 1; visibility: visible; transition: opacity var(--t); }
+.mbar { display: none; }
+
+@media (max-width: 1000px) {
+    .nav { display: none; }
+    .booking, .loc, .enquiry { grid-template-columns: 1fr; }
+    .amen { grid-template-columns: repeat(2, 1fr); }
+    .summary { position: static; }
+}
+@media (max-width: 700px) {
+    body { font-size: 16px; }
+    .wrap { padding: 0 16px; }
+    section { padding: 60px 0; }
+    .top .wrap { gap: 10px; min-height: 64px; }
+    .top .book-top { display: none; }
+    .logo { font-size: 19px; margin-right: auto; white-space: nowrap; gap: 8px; }
+    .logo svg { width: 30px; height: 30px; }
+    .langs button { min-width: 40px; }
+    .hero .wrap { padding-top: 90px; padding-bottom: 36px; }
+    .hero .lead { font-size: 18px; }
+    .hero .actions .btn { flex: 1 1 100%; }
+    .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: 220px 150px 150px; }
+    .gallery figure:first-child { grid-column: span 2; grid-row: auto; }
+    .gallery figure:nth-child(4) { grid-column: span 2; }
+    .months { grid-template-columns: 1fr; }
+    .months .month:nth-child(2) { display: none; }
+    .seasons, .amen { grid-template-columns: 1fr; }
+    .enquiry form { grid-template-columns: 1fr; }
+    .demo-bar .wrap { font-size: 13px; }
+    .mbar { display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: var(--card); border-top: 1px solid var(--border); }
+    .mbar .btn { padding: 10px 8px; font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main" data-t="skip"></a>
+
+<div class="demo-bar" role="note">
+    <div class="wrap">
+        <span data-t="demo"></span>
+        <a id="want" href="../../apartment-websites.html" data-t="want"></a>
+    </div>
+</div>
+
+<header class="top">
+    <div class="wrap">
+        <a class="logo" href="#main">
+            <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1E3A8A"/><circle cx="16" cy="14" r="6" fill="#E9B949"/><path d="M5 24c4-3 7-3 11 0s7 3 11 0" stroke="#fff" stroke-width="2.4" fill="none"/></svg>
+            Apartman Lumen
+        </a>
+        <nav class="nav" aria-label="Apartman Lumen">
+            <a href="#apartman" data-t="navApt"></a>
+            <a href="#termin" data-t="navAvail"></a>
+            <a href="#cijene" data-t="navPrices"></a>
+            <a href="#lokacija" data-t="navLoc"></a>
+        </nav>
+        <a class="btn btn--gold book-top" href="#termin" data-t="checkDates"></a>
+        <div class="langs" role="group" aria-label="Jezik / Sprache / Lingua / Language">
+            <button type="button" data-set="hr">HR</button><button type="button" data-set="de">DE</button><button type="button" data-set="it">IT</button><button type="button" data-set="en">EN</button>
+        </div>
+    </div>
+</header>
+
+<main id="main">
+    <section class="hero" id="hero" style="background-image:url('img/hero.webp')">
+        <div class="wrap">
+            <h1 data-t="h1"></h1>
+            <p class="lead" data-t="lead"></p>
+            <ul class="facts">
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2M16 3.1a4 4 0 0 1 0 7.8M22 21v-2a4 4 0 0 0-3-3.9"/></svg><span data-t="f1"></span></li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 20V8M2 14h20v6M22 14v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11" r="2"/></svg><span data-t="f2"></span></li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>60 m²</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12c3-3 5-3 8 0s5 3 8 0 3-1 4-1M2 18c3-3 5-3 8 0s5 3 8 0 3-1 4-1"/></svg><span data-t="f4"></span></li>
+            </ul>
+            <div class="actions">
+                <a class="btn btn--gold" href="#termin" data-t="checkDates"></a>
+                <span class="note" data-t="direct"></span>
+            </div>
+        </div>
+    </section>
+
+    <section id="apartman">
+        <div class="wrap">
+            <div class="head">
+                <span class="kicker" data-t="aptKicker"></span>
+                <h2 data-t="aptTitle"></h2>
+                <p data-t="aptText"></p>
+            </div>
+            <div class="gallery">
+                <figure><img src="img/hero.webp" alt="" data-alt="g1" loading="lazy" decoding="async"><figcaption data-t="g1"></figcaption></figure>
+                <figure><img src="img/living.webp" alt="" data-alt="g2" loading="lazy" decoding="async"><figcaption data-t="g2"></figcaption></figure>
+                <figure><img src="img/bedroom.webp" alt="" data-alt="g3" loading="lazy" decoding="async"><figcaption data-t="g3"></figcaption></figure>
+                <figure><img src="img/home.webp" alt="" data-alt="g4" loading="lazy" decoding="async"><figcaption data-t="g4"></figcaption></figure>
+            </div>
+            <h3 style="margin:44px 0 16px" data-t="amenTitle"></h3>
+            <ul class="amen">
+                <li><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12.6a10 10 0 0 1 14 0M8.5 16.1a5 5 0 0 1 7 0M2 9a15 15 0 0 1 20 0"/><circle cx="12" cy="20" r="1"/></svg></span><span data-t="a1"></span></li>
+                <li><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></span><span data-t="a2"></span></li>
+                <li><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg></span><span data-t="a3"></span></li>
+                <li><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span data-t="a4"></span></li>
+                <li><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M4 9h16M8 5.5h.01M8 13v3"/></svg></span><span data-t="a5"></span></li>
+                <li><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="2"/><circle cx="12" cy="13" r="5"/><path d="M7 5h.01M10 5h.01"/></svg></span><span data-t="a6"></span></li>
+                <li><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 18h18M5 18v-6a7 7 0 0 1 14 0v6M12 5V2"/></svg></span><span data-t="a7"></span></li>
+                <li><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.8 1.2l-.5-1.5A5 5 0 0 0 4 15.5 3.5 3.5 0 0 1 9 10z"/></svg></span><span data-t="a8"></span></li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="alt" id="termin">
+        <div class="wrap">
+            <div class="head">
+                <span class="kicker" data-t="bookKicker"></span>
+                <h2 data-t="bookTitle"></h2>
+                <p data-t="bookText"></p>
+            </div>
+            <div class="booking">
+                <div class="panel">
+                    <div class="cal-head">
+                        <strong data-t="pick"></strong>
+                        <div class="cal-nav">
+                            <button type="button" id="prev" data-t-aria="prevM">‹</button>
+                            <button type="button" id="next" data-t-aria="nextM">›</button>
+                        </div>
+                    </div>
+                    <div class="months" id="months"></div>
+                    <div class="legend">
+                        <span><i style="background:var(--free)"></i><span data-t="lgFree"></span></span>
+                        <span><i style="background:var(--booked)"></i><span data-t="lgBooked"></span></span>
+                        <span><i style="background:var(--sel)"></i><span data-t="lgSel"></span></span>
+                    </div>
+                    <div class="guests">
+                        <span><b data-t="guests"></b><br><small class="hint" data-t="guestsHint"></small></span>
+                        <div class="stepper">
+                            <button type="button" id="gMinus" aria-label="−1">−</button>
+                            <output id="gCount" aria-live="polite">2</output>
+                            <button type="button" id="gPlus" aria-label="+1">+</button>
+                        </div>
+                    </div>
+                </div>
+                <aside class="panel summary" aria-live="polite">
+                    <div class="dates">
+                        <div><small data-t="arrive"></small><b id="dIn">–</b></div>
+                        <div><small data-t="leave"></small><b id="dOut">–</b></div>
+                    </div>
+                    <ul class="lines" id="lines"></ul>
+                    <div class="total"><span data-t="total"></span><b id="total">–</b></div>
+                    <p class="warn" id="warn" hidden></p>
+                    <button type="button" class="btn btn--gold" id="toEnquiry" disabled data-t="send"></button>
+                    <p class="hint" style="margin-top:12px" data-t="noPay"></p>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <section id="cijene">
+        <div class="wrap">
+            <div class="head">
+                <span class="kicker" data-t="pricesKicker"></span>
+                <h2 data-t="pricesTitle"></h2>
+            </div>
+            <div class="seasons">
+                <div class="season"><small data-t="sLow"></small><b>60 €</b><span data-t="perNight"></span></div>
+                <div class="season"><small data-t="sMid"></small><b>85 €</b><span data-t="perNight"></span></div>
+                <div class="season high"><small data-t="sHigh"></small><b>120 €</b><span data-t="perNight"></span></div>
+            </div>
+            <p class="price-note" data-t="priceNote"></p>
+        </div>
+    </section>
+
+    <section class="alt" id="lokacija">
+        <div class="wrap loc">
+            <div>
+                <span class="kicker" data-t="locKicker"></span>
+                <h2 data-t="locTitle"></h2>
+                <p style="margin:14px 0 22px;color:var(--muted)" data-t="locText"></p>
+                <ul class="dist">
+                    <li><span data-t="d1"></span><b>150 m</b></li>
+                    <li><span data-t="d2"></span><b>400 m</b></li>
+                    <li><span data-t="d3"></span><b>200 m</b></li>
+                    <li><span data-t="d4"></span><b>55 km</b></li>
+                    <li><span data-t="d5"></span><b>60 km</b></li>
+                </ul>
+            </div>
+            <div class="map"><div><strong data-t="mapTitle"></strong><span data-t="mapText"></span></div></div>
+        </div>
+    </section>
+
+    <section style="padding-bottom:0">
+        <div class="wrap">
+            <div class="placeholder"><strong data-t="revTitle"></strong><span data-t="revText"></span></div>
+        </div>
+    </section>
+
+    <section>
+        <div class="wrap">
+            <div class="head"><span class="kicker" data-t="faqKicker"></span><h2 data-t="faqTitle"></h2></div>
+            <div class="faq">
+                <details><summary data-t="q1"></summary><p data-t="a1x"></p></details>
+                <details><summary data-t="q2"></summary><p data-t="a2x"></p></details>
+                <details><summary data-t="q3"></summary><p data-t="a3x"></p></details>
+                <details><summary data-t="q4"></summary><p data-t="a4x"></p></details>
+            </div>
+        </div>
+    </section>
+
+    <section class="alt" id="upit">
+        <div class="wrap enquiry">
+            <div>
+                <span class="kicker" data-t="enqKicker"></span>
+                <h2 data-t="enqTitle"></h2>
+                <p style="margin-top:14px;color:var(--muted)" data-t="enqText"></p>
+                <div class="direct">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2l2.4 5 5.6.8-4 3.9.9 5.5L12 14.6 7.1 17.2l.9-5.5-4-3.9 5.6-.8z"/></svg>
+                    <span data-t="directBox"></span>
+                </div>
+            </div>
+            <form id="form" novalidate>
+                <div class="field"><label for="f-in" data-t="arrive"></label><input id="f-in" name="in" readonly></div>
+                <div class="field"><label for="f-out" data-t="leave"></label><input id="f-out" name="out" readonly></div>
+                <div class="field"><label for="f-name" data-t="name"></label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><span class="err" id="e-name" data-t="errName"></span></div>
+                <div class="field"><label for="f-email" data-t="email"></label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><span class="err" id="e-email" data-t="errEmail"></span></div>
+                <div class="field full"><label for="f-msg" data-t="msg"></label><textarea id="f-msg" name="message"></textarea></div>
+                <button class="btn btn--navy" type="submit" data-t="submit"></button>
+                <p class="hint full" style="grid-column:1/-1;margin:12px 0 0" data-t="formDemo"></p>
+            </form>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="wrap">
+        <div><b style="color:#fff">Apartman Lumen</b> · <span data-t="footFake"></span> · <span data-t="footBy"></span> <a id="rdd" href="../../index.html">RDD Software</a></div>
+        <div data-t="credits"></div>
+    </div>
+</footer>
+
+<nav class="mbar" aria-label="Upit">
+    <a class="btn btn--line js-demo" href="#">WhatsApp</a>
+    <a class="btn btn--gold" href="#termin" data-t="checkDates"></a>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+    'use strict';
+
+    const LANGS = ['hr', 'de', 'it', 'en'];
+    const SITE = { hr: '', de: 'de/', it: 'it/', en: 'en/' };
+    const T = {
+        hr: { locale: 'hr-HR', skip: 'Preskoči na sadržaj', demo: 'Ovo je demo stranica koju je izradio RDD Software. Apartman, cijene, rezervacije i kontakti su izmišljeni.', want: 'Želim ovakvu stranicu →',
+              navApt: 'Apartman', navAvail: 'Dostupnost', navPrices: 'Cijene', navLoc: 'Lokacija', checkDates: 'Provjerite termin',
+              h1: 'Apartman uz more na otoku Pagu', lead: 'Svijetao apartman s terasom, 150 metara od gradske plaže u Pagu. Odaberite datume i odmah vidite cijenu, bez provizije posrednika.',
+              f1: 'do 4 gosta', f2: '2 spavaće sobe', f4: '150 m do plaže', direct: 'Izravna rezervacija kod vlasnika, bez provizije.',
+              aptKicker: 'Apartman', aptTitle: 'Prostor za odmor cijele obitelji', aptText: 'Dvije spavaće sobe, dnevni boravak s kuhinjom i terasa s pogledom na zaljev. Sve što trebate za tjedan na moru.',
+              g1: 'Pogled na grad Pag', g2: 'Dnevni boravak', g3: 'Spavaća soba', g4: 'Kutak za odmor',
+              amenTitle: 'U apartmanu', a1: 'Besplatni Wi-Fi', a2: 'Klima uređaj', a3: 'Parking ispred kuće', a4: 'Terasa s pogledom', a5: 'Opremljena kuhinja', a6: 'Perilica rublja', a7: 'Roštilj', a8: 'Kućni ljubimci na upit',
+              bookKicker: 'Dostupnost i cijena', bookTitle: 'Odaberite datume', bookText: 'Kliknite dan dolaska, pa dan odlaska. Cijena se izračuna odmah, prema sezoni i broju gostiju.',
+              pick: 'Kalendar', prevM: 'Prethodni mjesec', nextM: 'Sljedeći mjesec', lgFree: 'slobodno', lgBooked: 'zauzeto', lgSel: 'vaš odabir',
+              guests: 'Broj gostiju', guestsHint: 'Cijena uključuje 2 gosta', arrive: 'Dolazak', leave: 'Odlazak', total: 'Ukupno',
+              nights: (n) => n + (n % 10 === 1 && n % 100 !== 11 ? ' noćenje' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? ' noćenja' : ' noćenja'),
+              extraGuest: 'Dodatni gost', cleaning: 'Završno čišćenje', tax: 'Boravišna pristojba', minStay: (n) => 'Minimalni boravak u ovom terminu je ' + n + ' noćenja.', overlap: 'Odabrani termin uključuje zauzete dane. Odaberite drugi.', pickHint: 'Odaberite dan dolaska i odlaska.',
+              send: 'Pošalji upit za ovaj termin', noPay: 'Upit ne obvezuje. Vlasnik potvrđuje dostupnost i šalje upute za predujam.',
+              pricesKicker: 'Cijene', pricesTitle: 'Cijena po noćenju', sLow: 'Listopad – svibanj', sMid: 'Lipanj i rujan', sHigh: 'Srpanj i kolovoz', perNight: 'za 2 gosta, po noćenju',
+              priceNote: 'Dodatni gost 10 € po noćenju. Završno čišćenje 40 €, boravišna pristojba 1,50 € po odrasloj osobi i noćenju. Minimalni boravak 3 noćenja, u srpnju i kolovozu 5.',
+              locKicker: 'Lokacija', locTitle: 'Grad Pag, otok Pag', locText: 'Stari kameni gradić uz zaljev, sa šetnicom i plažama, sat vožnje od Zadra.',
+              d1: 'Plaža', d2: 'Centar i luka', d3: 'Trgovina i pekara', d4: 'Zračna luka Zadar', d5: 'Zadar',
+              mapTitle: 'Ovdje dolazi karta', mapText: 'Na pravoj stranici prikazujemo kartu s točnom lokacijom apartmana.',
+              revTitle: 'Ovdje dolaze recenzije gostiju', revText: 'Na pravoj stranici prikazujemo stvarne recenzije, npr. s Googlea ili iz knjige gostiju. U demu ih namjerno ne izmišljamo.',
+              faqKicker: 'Pitanja', faqTitle: 'Česta pitanja',
+              q1: 'Kada je dolazak i odlazak?', a1x: 'Dolazak od 15 sati, odlazak do 10 sati. Ako je moguće, rado se dogovorimo i drukčije.',
+              q2: 'Kako se plaća?', a2x: 'Predujam od 30 % na račun nakon potvrde, a ostatak pri dolasku, gotovinom ili karticom.',
+              q3: 'Jesu li ljubimci dobrodošli?', a3x: 'Manji ljubimci na upit, uz dodatak od 10 € po noćenju.',
+              q4: 'Ima li parkinga?', a4x: 'Da, besplatno parkirno mjesto ispred kuće.',
+              enqKicker: 'Upit', enqTitle: 'Pošaljite upit vlasniku', enqText: 'Odgovaramo istog dana, na hrvatskom, njemačkom, talijanskom ili engleskom.',
+              directBox: 'Rezervacijom izravno kod vlasnika ne plaćate proviziju posrednika, a o svemu se dogovarate s osobom koja vas dočekuje.',
+              name: 'Ime i prezime', email: 'E-mail', msg: 'Poruka', submit: 'Pošalji upit', errName: 'Upišite ime.', errEmail: 'Upišite e-mail adresu na koju šaljemo odgovor.',
+              formDemo: 'Demo: obrazac ništa ne šalje.', sent: 'Demo: upit nije poslan. Na pravoj stranici stigao bi vlasniku na e-mail.', demoMsg: 'Ovo je demo: WhatsApp ne radi, apartman je izmišljen.',
+              summary: (a, b, n, g, t) => 'Upit za termin ' + a + ' – ' + b + ' (' + n + '), ' + g + ' gosta, okvirno ' + t + '.',
+              footFake: 'izmišljeni apartman za demo', footBy: 'web stranicu izradio', credits: 'Fotografije: Wikimedia Commons (Unsplash, CC0): Milada Vigerova (Pag), Markus Spiske, Alexander Pemberton, Kari Shea.' },
+        de: { locale: 'de-DE', skip: 'Zum Inhalt', demo: 'Dies ist eine Demo-Website von RDD Software. Apartment, Preise, Buchungen und Kontakte sind erfunden.', want: 'So eine Website möchte ich →',
+              navApt: 'Apartment', navAvail: 'Verfügbarkeit', navPrices: 'Preise', navLoc: 'Lage', checkDates: 'Termin prüfen',
+              h1: 'Apartment am Meer auf der Insel Pag', lead: 'Helles Apartment mit Terrasse, 150 Meter vom Stadtstrand in Pag. Wählen Sie Ihre Daten und sehen Sie sofort den Preis, ohne Vermittlungsprovision.',
+              f1: 'bis 4 Gäste', f2: '2 Schlafzimmer', f4: '150 m zum Strand', direct: 'Direkt beim Gastgeber buchen, ohne Provision.',
+              aptKicker: 'Apartment', aptTitle: 'Platz für den Familienurlaub', aptText: 'Zwei Schlafzimmer, Wohnzimmer mit Küche und eine Terrasse mit Blick auf die Bucht. Alles für eine Woche am Meer.',
+              g1: 'Blick auf die Stadt Pag', g2: 'Wohnzimmer', g3: 'Schlafzimmer', g4: 'Leseecke',
+              amenTitle: 'Ausstattung', a1: 'Kostenloses WLAN', a2: 'Klimaanlage', a3: 'Parkplatz am Haus', a4: 'Terrasse mit Aussicht', a5: 'Voll ausgestattete Küche', a6: 'Waschmaschine', a7: 'Grill', a8: 'Haustiere auf Anfrage',
+              bookKicker: 'Verfügbarkeit und Preis', bookTitle: 'Wählen Sie Ihre Daten', bookText: 'Klicken Sie auf den Anreise- und dann auf den Abreisetag. Der Preis wird sofort nach Saison und Gästezahl berechnet.',
+              pick: 'Kalender', prevM: 'Vorheriger Monat', nextM: 'Nächster Monat', lgFree: 'frei', lgBooked: 'belegt', lgSel: 'Ihre Auswahl',
+              guests: 'Gäste', guestsHint: 'Im Preis sind 2 Gäste enthalten', arrive: 'Anreise', leave: 'Abreise', total: 'Gesamt',
+              nights: (n) => n + (n === 1 ? ' Nacht' : ' Nächte'), extraGuest: 'Zusätzlicher Gast', cleaning: 'Endreinigung', tax: 'Kurtaxe',
+              minStay: (n) => 'Mindestaufenthalt in diesem Zeitraum: ' + n + ' Nächte.', overlap: 'Der Zeitraum enthält belegte Tage. Bitte wählen Sie andere Daten.', pickHint: 'Wählen Sie Anreise und Abreise.',
+              send: 'Anfrage für diesen Zeitraum senden', noPay: 'Die Anfrage ist unverbindlich. Der Gastgeber bestätigt die Verfügbarkeit und schickt die Angaben zur Anzahlung.',
+              pricesKicker: 'Preise', pricesTitle: 'Preis pro Nacht', sLow: 'Oktober – Mai', sMid: 'Juni und September', sHigh: 'Juli und August', perNight: 'für 2 Gäste, pro Nacht',
+              priceNote: 'Zusätzlicher Gast 10 € pro Nacht. Endreinigung 40 €, Kurtaxe 1,50 € pro Erwachsenem und Nacht. Mindestaufenthalt 3 Nächte, im Juli und August 5.',
+              locKicker: 'Lage', locTitle: 'Stadt Pag, Insel Pag', locText: 'Kleine Steinstadt an der Bucht, mit Promenade und Stränden, eine Autostunde von Zadar.',
+              d1: 'Strand', d2: 'Zentrum und Hafen', d3: 'Supermarkt und Bäckerei', d4: 'Flughafen Zadar', d5: 'Zadar',
+              mapTitle: 'Hier kommt die Karte hin', mapText: 'Auf der echten Website zeigen wir eine Karte mit der genauen Lage.',
+              revTitle: 'Hier stehen die Gästebewertungen', revText: 'Auf der echten Website zeigen wir echte Bewertungen, z. B. von Google oder aus dem Gästebuch. In der Demo erfinden wir bewusst keine.',
+              faqKicker: 'Fragen', faqTitle: 'Häufige Fragen',
+              q1: 'Wann sind An- und Abreise?', a1x: 'Anreise ab 15 Uhr, Abreise bis 10 Uhr. Wenn möglich, vereinbaren wir gern andere Zeiten.',
+              q2: 'Wie wird bezahlt?', a2x: '30 % Anzahlung per Überweisung nach der Bestätigung, der Rest bei Anreise, bar oder mit Karte.',
+              q3: 'Sind Haustiere willkommen?', a3x: 'Kleine Haustiere auf Anfrage, mit einem Aufpreis von 10 € pro Nacht.',
+              q4: 'Gibt es einen Parkplatz?', a4x: 'Ja, ein kostenloser Parkplatz direkt am Haus.',
+              enqKicker: 'Anfrage', enqTitle: 'Anfrage an den Gastgeber', enqText: 'Wir antworten am selben Tag, auf Deutsch, Kroatisch, Italienisch oder Englisch.',
+              directBox: 'Wer direkt beim Gastgeber bucht, zahlt keine Vermittlungsprovision und spricht alles mit der Person ab, die einen empfängt.',
+              name: 'Vor- und Nachname', email: 'E-Mail', msg: 'Nachricht', submit: 'Anfrage senden', errName: 'Bitte geben Sie Ihren Namen ein.', errEmail: 'Bitte geben Sie die E-Mail-Adresse für die Antwort ein.',
+              formDemo: 'Demo: das Formular sendet nichts.', sent: 'Demo: es wurde nichts gesendet. Auf einer echten Website käme die Anfrage per E-Mail beim Gastgeber an.', demoMsg: 'Dies ist eine Demo: WhatsApp funktioniert nicht, das Apartment ist erfunden.',
+              summary: (a, b, n, g, t) => 'Anfrage für ' + a + ' – ' + b + ' (' + n + '), ' + g + ' Gäste, ca. ' + t + '.',
+              footFake: 'ein erfundenes Apartment für die Demo', footBy: 'Website von', credits: 'Fotos: Wikimedia Commons (Unsplash, CC0): Milada Vigerova (Pag), Markus Spiske, Alexander Pemberton, Kari Shea.' },
+        it: { locale: 'it-IT', skip: 'Vai al contenuto', demo: 'Questo è un sito demo realizzato da RDD Software. Appartamento, prezzi, prenotazioni e contatti sono inventati.', want: 'Voglio un sito così →',
+              navApt: 'Appartamento', navAvail: 'Disponibilità', navPrices: 'Prezzi', navLoc: 'Posizione', checkDates: 'Verifica le date',
+              h1: 'Appartamento sul mare sull’isola di Pago (Pag)', lead: 'Appartamento luminoso con terrazza, a 150 metri dalla spiaggia cittadina di Pago. Scegli le date e vedi subito il prezzo, senza commissioni.',
+              f1: 'fino a 4 ospiti', f2: '2 camere da letto', f4: '150 m dalla spiaggia', direct: 'Prenotazione diretta con il proprietario, senza commissioni.',
+              aptKicker: 'Appartamento', aptTitle: 'Spazio per le vacanze in famiglia', aptText: 'Due camere da letto, soggiorno con cucina e una terrazza con vista sulla baia. Tutto il necessario per una settimana al mare.',
+              g1: 'Vista sulla città di Pago', g2: 'Soggiorno', g3: 'Camera da letto', g4: 'Angolo relax',
+              amenTitle: 'Servizi', a1: 'Wi-Fi gratuito', a2: 'Aria condizionata', a3: 'Parcheggio davanti a casa', a4: 'Terrazza con vista', a5: 'Cucina attrezzata', a6: 'Lavatrice', a7: 'Barbecue', a8: 'Animali su richiesta',
+              bookKicker: 'Disponibilità e prezzo', bookTitle: 'Scegli le date', bookText: 'Clicca il giorno di arrivo e poi quello di partenza. Il prezzo si calcola subito, in base alla stagione e al numero di ospiti.',
+              pick: 'Calendario', prevM: 'Mese precedente', nextM: 'Mese successivo', lgFree: 'libero', lgBooked: 'occupato', lgSel: 'la tua scelta',
+              guests: 'Ospiti', guestsHint: 'Il prezzo include 2 ospiti', arrive: 'Arrivo', leave: 'Partenza', total: 'Totale',
+              nights: (n) => n + (n === 1 ? ' notte' : ' notti'), extraGuest: 'Ospite aggiuntivo', cleaning: 'Pulizia finale', tax: 'Tassa di soggiorno',
+              minStay: (n) => 'Soggiorno minimo in questo periodo: ' + n + ' notti.', overlap: 'Il periodo include giorni occupati. Scegli altre date.', pickHint: 'Scegli arrivo e partenza.',
+              send: 'Invia una richiesta per queste date', noPay: 'La richiesta non è vincolante. Il proprietario conferma la disponibilità e invia i dati per l’acconto.',
+              pricesKicker: 'Prezzi', pricesTitle: 'Prezzo per notte', sLow: 'Ottobre – maggio', sMid: 'Giugno e settembre', sHigh: 'Luglio e agosto', perNight: 'per 2 ospiti, a notte',
+              priceNote: 'Ospite aggiuntivo 10 € a notte. Pulizia finale 40 €, tassa di soggiorno 1,50 € per adulto a notte. Soggiorno minimo 3 notti, a luglio e agosto 5.',
+              locKicker: 'Posizione', locTitle: 'Pago, isola di Pago', locText: 'Piccola città di pietra sulla baia, con lungomare e spiagge, a un’ora d’auto da Zara.',
+              d1: 'Spiaggia', d2: 'Centro e porto', d3: 'Supermercato e panificio', d4: 'Aeroporto di Zara', d5: 'Zara (Zadar)',
+              mapTitle: 'Qui va la mappa', mapText: 'Sul sito vero mostriamo una mappa con la posizione esatta.',
+              revTitle: 'Qui vanno le recensioni degli ospiti', revText: 'Sul sito vero mostriamo recensioni reali, ad esempio da Google o dal libro degli ospiti. Nella demo non le inventiamo di proposito.',
+              faqKicker: 'Domande', faqTitle: 'Domande frequenti',
+              q1: 'Quando sono arrivo e partenza?', a1x: 'Arrivo dalle 15, partenza entro le 10. Se possibile, ci accordiamo volentieri diversamente.',
+              q2: 'Come si paga?', a2x: 'Acconto del 30 % con bonifico dopo la conferma, il resto all’arrivo, in contanti o con carta.',
+              q3: 'Gli animali sono ammessi?', a3x: 'Animali di piccola taglia su richiesta, con un supplemento di 10 € a notte.',
+              q4: 'C’è il parcheggio?', a4x: 'Sì, un posto auto gratuito davanti a casa.',
+              enqKicker: 'Richiesta', enqTitle: 'Scrivi al proprietario', enqText: 'Rispondiamo in giornata, in italiano, croato, tedesco o inglese.',
+              directBox: 'Prenotando direttamente non paghi commissioni e concordi tutto con la persona che ti accoglie.',
+              name: 'Nome e cognome', email: 'E-mail', msg: 'Messaggio', submit: 'Invia richiesta', errName: 'Inserisci il nome.', errEmail: 'Inserisci l’e-mail a cui rispondere.',
+              formDemo: 'Demo: il modulo non invia nulla.', sent: 'Demo: la richiesta non è stata inviata. Sul sito vero arriverebbe via e-mail al proprietario.', demoMsg: 'Questa è una demo: WhatsApp non funziona, l’appartamento è inventato.',
+              summary: (a, b, n, g, t) => 'Richiesta per ' + a + ' – ' + b + ' (' + n + '), ' + g + ' ospiti, circa ' + t + '.',
+              footFake: 'appartamento inventato per la demo', footBy: 'sito realizzato da', credits: 'Foto: Wikimedia Commons (Unsplash, CC0): Milada Vigerova (Pag), Markus Spiske, Alexander Pemberton, Kari Shea.' },
+        en: { locale: 'en-GB', skip: 'Skip to content', demo: 'This is a demo website built by RDD Software. The apartment, prices, bookings and contacts are made up.', want: 'I want a site like this →',
+              navApt: 'Apartment', navAvail: 'Availability', navPrices: 'Prices', navLoc: 'Location', checkDates: 'Check dates',
+              h1: 'Seaside apartment on the island of Pag', lead: 'A bright apartment with a terrace, 150 metres from the town beach in Pag. Pick your dates and see the price straight away, with no booking fees.',
+              f1: 'up to 4 guests', f2: '2 bedrooms', f4: '150 m to the beach', direct: 'Book directly with the host, no commission.',
+              aptKicker: 'The apartment', aptTitle: 'Room for a family holiday', aptText: 'Two bedrooms, a living room with kitchen and a terrace overlooking the bay. Everything you need for a week by the sea.',
+              g1: 'View of Pag town', g2: 'Living room', g3: 'Bedroom', g4: 'Reading corner',
+              amenTitle: 'Amenities', a1: 'Free Wi-Fi', a2: 'Air conditioning', a3: 'Parking at the house', a4: 'Terrace with a view', a5: 'Equipped kitchen', a6: 'Washing machine', a7: 'Barbecue', a8: 'Pets on request',
+              bookKicker: 'Availability and price', bookTitle: 'Pick your dates', bookText: 'Click your arrival day, then your departure day. The price is worked out straight away, by season and number of guests.',
+              pick: 'Calendar', prevM: 'Previous month', nextM: 'Next month', lgFree: 'available', lgBooked: 'booked', lgSel: 'your dates',
+              guests: 'Guests', guestsHint: 'The price includes 2 guests', arrive: 'Arrival', leave: 'Departure', total: 'Total',
+              nights: (n) => n + (n === 1 ? ' night' : ' nights'), extraGuest: 'Extra guest', cleaning: 'Final cleaning', tax: 'Tourist tax',
+              minStay: (n) => 'The minimum stay for these dates is ' + n + ' nights.', overlap: 'Your dates include booked days. Please pick others.', pickHint: 'Pick your arrival and departure.',
+              send: 'Send an enquiry for these dates', noPay: 'The enquiry is not binding. The host confirms availability and sends deposit details.',
+              pricesKicker: 'Prices', pricesTitle: 'Price per night', sLow: 'October – May', sMid: 'June and September', sHigh: 'July and August', perNight: 'for 2 guests, per night',
+              priceNote: 'Extra guest €10 per night. Final cleaning €40, tourist tax €1.50 per adult per night. Minimum stay 3 nights, 5 in July and August.',
+              locKicker: 'Location', locTitle: 'Pag town, island of Pag', locText: 'A small stone town on the bay, with a promenade and beaches, an hour’s drive from Zadar.',
+              d1: 'Beach', d2: 'Centre and harbour', d3: 'Shop and bakery', d4: 'Zadar airport', d5: 'Zadar',
+              mapTitle: 'A map goes here', mapText: 'On the real website we show a map with the exact location.',
+              revTitle: 'Guest reviews go here', revText: 'On the real website we show genuine reviews, for example from Google or the guest book. In the demo we deliberately do not make any up.',
+              faqKicker: 'Questions', faqTitle: 'Frequently asked questions',
+              q1: 'What are the check-in and check-out times?', a1x: 'Check-in from 3pm, check-out by 10am. If possible, we are happy to arrange other times.',
+              q2: 'How do I pay?', a2x: 'A 30% deposit by bank transfer after confirmation, the rest on arrival, in cash or by card.',
+              q3: 'Are pets welcome?', a3x: 'Small pets on request, for €10 per night.',
+              q4: 'Is there parking?', a4x: 'Yes, a free parking space at the house.',
+              enqKicker: 'Enquiry', enqTitle: 'Send the host an enquiry', enqText: 'We reply the same day, in English, Croatian, German or Italian.',
+              directBox: 'Booking directly with the host means no booking-site commission, and you arrange everything with the person who welcomes you.',
+              name: 'Full name', email: 'Email', msg: 'Message', submit: 'Send enquiry', errName: 'Please enter your name.', errEmail: 'Please enter the email we should reply to.',
+              formDemo: 'Demo: the form does not send anything.', sent: 'Demo: nothing was sent. On a real website the enquiry would reach the host by email.', demoMsg: 'This is a demo: WhatsApp does not work, the apartment is made up.',
+              summary: (a, b, n, g, t) => 'Enquiry for ' + a + ' – ' + b + ' (' + n + '), ' + g + ' guests, roughly ' + t + '.',
+              footFake: 'a made-up apartment for this demo', footBy: 'website by', credits: 'Photos: Wikimedia Commons (Unsplash, CC0): Milada Vigerova (Pag), Markus Spiske, Alexander Pemberton, Kari Shea.' }
+    };
+
+    let lang = (new URLSearchParams(location.search).get('lang') || '').toLowerCase();
+    if (LANGS.indexOf(lang) < 0) lang = 'hr';
+    const t = function (k) { return T[lang][k]; };
+
+    /* ---------------- prices and made-up bookings ---------------- */
+    const RATE = { low: 60, mid: 85, high: 120 }, EXTRA_GUEST = 10, CLEANING = 40, TAX = 1.5, BASE_GUESTS = 2, MAX_GUESTS = 4;
+    function season(d) { const m = d.getMonth(); return (m === 6 || m === 7) ? 'high' : (m === 5 || m === 8) ? 'mid' : 'low'; }
+    function minStay(d) { return season(d) === 'high' ? 5 : 3; }
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const key = function (d) { return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
+    /* booked days: a fixed pattern per month, busier in summer (made up) */
+    const booked = new Set();
+    for (let i = 0; i < 18; i++) {
+        const first = new Date(today.getFullYear(), today.getMonth() + i, 1);
+        const s = season(first), month = first.getMonth();
+        const blocks = s === 'high' ? [[1, 9], [12, 21], [24, 31]] : s === 'mid' ? [[5, 11], [19, 25]] : (month % 3 === 0 ? [[10, 13]] : month % 3 === 1 ? [[20, 23]] : []);
+        blocks.forEach(function (b) { for (let d = b[0]; d <= b[1]; d++) { const x = new Date(first.getFullYear(), month, d); if (x.getMonth() === month) booked.add(key(x)); } });
+    }
+
+    /* late in the month, open on the next one so there are days to pick */
+    let view = new Date(today.getFullYear(), today.getMonth() + (today.getDate() > 20 ? 1 : 0), 1);
+    let start = null, end = null, guests = 2;
+
+    const monthsEl = document.getElementById('months');
+    const prev = document.getElementById('prev'), next = document.getElementById('next');
+
+    function fmtDate(d) { return d ? new Intl.DateTimeFormat(T[lang].locale, { day: 'numeric', month: 'short', year: 'numeric' }).format(d) : '–'; }
+    function money(v) { const n = new Intl.NumberFormat(T[lang].locale, { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 }).format(v); return lang === 'en' ? '€' + n : n + ' €'; }
+
+    function renderCalendar() {
+        monthsEl.innerHTML = '';
+        const dows = []; const base = new Date(2024, 0, 1); /* a Monday */
+        for (let i = 0; i < 7; i++) dows.push(new Intl.DateTimeFormat(T[lang].locale, { weekday: 'short' }).format(new Date(2024, 0, 1 + i)).slice(0, 2));
+        for (let m = 0; m < 2; m++) {
+            const first = new Date(view.getFullYear(), view.getMonth() + m, 1);
+            const box = document.createElement('div'); box.className = 'month';
+            const h = document.createElement('h3'); h.textContent = new Intl.DateTimeFormat(T[lang].locale, { month: 'long', year: 'numeric' }).format(first); box.appendChild(h);
+            const grid = document.createElement('div'); grid.className = 'grid'; grid.setAttribute('role', 'grid');
+            dows.forEach(function (d) { const s = document.createElement('span'); s.className = 'dow'; s.textContent = d; grid.appendChild(s); });
+            const offset = (first.getDay() + 6) % 7;
+            for (let i = 0; i < offset; i++) grid.appendChild(document.createElement('span'));
+            const days = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+            for (let d = 1; d <= days; d++) {
+                const date = new Date(first.getFullYear(), first.getMonth(), d);
+                const b = document.createElement('button'); b.type = 'button'; b.className = 'day'; b.textContent = d;
+                const isPast = date < today, isBooked = booked.has(key(date));
+                if (isPast) { b.classList.add('past'); b.disabled = true; }
+                else if (isBooked) { b.classList.add('booked'); b.disabled = true; }
+                if (start && +date === +start) b.classList.add('sel');
+                if (end && +date === +end) b.classList.add('sel');
+                if (start && end && date > start && date < end) b.classList.add('in');
+                b.setAttribute('aria-label', new Intl.DateTimeFormat(T[lang].locale, { day: 'numeric', month: 'long', year: 'numeric' }).format(date) + (isBooked ? ', ' + t('lgBooked') : ''));
+                if (!b.disabled) b.addEventListener('click', function () { pick(date); });
+                grid.appendChild(b);
+            }
+            box.appendChild(grid); monthsEl.appendChild(box);
+        }
+        prev.disabled = view <= new Date(today.getFullYear(), today.getMonth(), 1);
+        next.disabled = view >= new Date(today.getFullYear(), today.getMonth() + 16, 1);
+    }
+
+    function pick(date) {
+        if (!start || end || date <= start) { start = date; end = null; }
+        else end = date;
+        renderCalendar(); renderSummary();
+    }
+
+    function calc() {
+        if (!start || !end) return null;
+        const lines = {}; let nights = 0, overlap = false, sum = 0;
+        for (let d = new Date(start); d < end; d.setDate(d.getDate() + 1)) {
+            nights++; if (booked.has(key(d))) overlap = true;
+            const s = season(d); lines[s] = (lines[s] || 0) + 1; sum += RATE[s];
+        }
+        const extra = Math.max(0, guests - BASE_GUESTS) * EXTRA_GUEST * nights;
+        const tax = guests * TAX * nights;
+        return { nights: nights, lines: lines, stay: sum, extra: extra, tax: tax, total: sum + extra + CLEANING + tax, overlap: overlap, min: minStay(start) };
+    }
+
+    function renderSummary() {
+        document.getElementById('dIn').textContent = fmtDate(start);
+        document.getElementById('dOut').textContent = fmtDate(end);
+        const lines = document.getElementById('lines'), warn = document.getElementById('warn'), btn = document.getElementById('toEnquiry');
+        lines.innerHTML = ''; warn.hidden = true; btn.disabled = true;
+        const c = calc();
+        if (!c) { document.getElementById('total').textContent = '–'; warn.hidden = false; warn.textContent = t('pickHint'); return; }
+        const add = function (label, value) { const li = document.createElement('li'); li.innerHTML = '<span></span><b></b>'; li.firstChild.textContent = label; li.lastChild.textContent = value; lines.appendChild(li); };
+        Object.keys(c.lines).forEach(function (s) { add(t('nights')(c.lines[s]) + ' × ' + money(RATE[s]), money(c.lines[s] * RATE[s])); });
+        if (c.extra) add(t('extraGuest') + ' × ' + (guests - BASE_GUESTS), money(c.extra));
+        add(t('cleaning'), money(CLEANING));
+        add(t('tax'), money(c.tax));
+        document.getElementById('total').textContent = money(c.total);
+        if (c.overlap) { warn.hidden = false; warn.textContent = t('overlap'); return; }
+        if (c.nights < c.min) { warn.hidden = false; warn.textContent = t('minStay')(c.min); return; }
+        btn.disabled = false;
+    }
+
+    prev.addEventListener('click', function () { view = new Date(view.getFullYear(), view.getMonth() - 1, 1); renderCalendar(); });
+    next.addEventListener('click', function () { view = new Date(view.getFullYear(), view.getMonth() + 1, 1); renderCalendar(); });
+
+    const gCount = document.getElementById('gCount'), gMinus = document.getElementById('gMinus'), gPlus = document.getElementById('gPlus');
+    function setGuests(n) { guests = Math.min(MAX_GUESTS, Math.max(1, n)); gCount.textContent = guests; gMinus.disabled = guests <= 1; gPlus.disabled = guests >= MAX_GUESTS; renderSummary(); }
+    gMinus.addEventListener('click', function () { setGuests(guests - 1); });
+    gPlus.addEventListener('click', function () { setGuests(guests + 1); });
+
+    document.getElementById('toEnquiry').addEventListener('click', function () {
+        const c = calc(); if (!c) return;
+        document.getElementById('f-in').value = fmtDate(start);
+        document.getElementById('f-out').value = fmtDate(end);
+        document.getElementById('f-msg').value = t('summary')(fmtDate(start), fmtDate(end), t('nights')(c.nights), guests, money(c.total)) + '\n\n';
+        document.getElementById('upit').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        setTimeout(function () { document.getElementById('f-name').focus({ preventScroll: true }); }, 500);
+    });
+
+    /* ---------------- texts ---------------- */
+    function setLang(l) {
+        lang = l;
+        document.documentElement.lang = l;
+        document.querySelectorAll('[data-t]').forEach(function (el) { const v = t(el.getAttribute('data-t')); if (typeof v === 'string') el.textContent = v; });
+        document.querySelectorAll('[data-t-aria]').forEach(function (el) { el.setAttribute('aria-label', t(el.getAttribute('data-t-aria'))); });
+        document.querySelectorAll('[data-alt]').forEach(function (el) { el.alt = t(el.getAttribute('data-alt')); });
+        document.querySelectorAll('[data-set]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-set') === l)); });
+        document.getElementById('want').href = '../../' + SITE[l] + 'apartment-websites.html';
+        document.getElementById('rdd').href = '../../' + SITE[l] + 'index.html';
+        document.title = 'Apartman Lumen – ' + (l === 'hr' ? 'demo web stranica apartmana' : l === 'de' ? 'Demo-Website für Ferienwohnungen' : l === 'it' ? 'sito demo per appartamenti' : 'holiday apartment demo website') + ' (RDD Software)';
+        const url = new URL(location.href); url.searchParams.set('lang', l); history.replaceState(null, '', url);
+        renderCalendar(); renderSummary();
+    }
+    document.querySelectorAll('[data-set]').forEach(function (b) { b.addEventListener('click', function () { setLang(b.getAttribute('data-set')); }); });
+
+    /* ---------------- demo only ---------------- */
+    const toast = document.getElementById('toast'); let timer;
+    function say(msg) { toast.textContent = msg; toast.classList.add('show'); clearTimeout(timer); timer = setTimeout(function () { toast.classList.remove('show'); }, 4000); }
+    document.querySelectorAll('.js-demo').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); say(t('demoMsg')); }); });
+    const form = document.getElementById('form');
+    form.addEventListener('submit', function (e) {
+        e.preventDefault(); let first = null;
+        [['f-name', function (v) { return v.trim(); }], ['f-email', function (v) { return /\S+@\S+\.\S+/.test(v); }]].forEach(function (pair) {
+            const input = document.getElementById(pair[0]), bad = !pair[1](input.value);
+            input.closest('.field').classList.toggle('invalid', bad); input.setAttribute('aria-invalid', String(bad));
+            if (bad && !first) first = input;
+        });
+        if (first) { first.focus(); return; }
+        say(t('sent'));
+    });
+    form.addEventListener('input', function (e) { const f = e.target.closest('.field'); if (f && f.classList.contains('invalid') && e.target.value.trim()) { f.classList.remove('invalid'); e.target.setAttribute('aria-invalid', 'false'); } });
+
+    setGuests(2);
+    setLang(lang);
+})();
+</script>
+</body>
+</html>
