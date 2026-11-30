@@ -14,6 +14,7 @@
   page is not indexed and nothing on it is sent anywhere.
   Language: ?lang=hr|it|en (Croatian by default).
 
+  Fonts: Poppins (headings) and Open Sans (text), self-hosted in ../fonts/.
   Design follows the UI/UX Pro Max guidance for home and local services:
   conversion-optimised layout with trust signals, flat design, trust blue
   with an action orange, contact always in reach, transparent prices,
@@ -21,9 +22,8 @@
   under 4.5:1), visible 3px focus rings, 44px+ touch targets, 150-200 ms
   colour transitions and reduced-motion support.
 -->
+<link rel="stylesheet" href="../fonts/fonts.css">
 <style>
-@font-face { font-family: "PS"; src: url("../../css/fonts/public-sans-normal-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: "PS"; src: url("../../css/fonts/public-sans-normal-latin-ext.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0100-024F; }
 
 :root {
     /* palette: trust blue + action orange (UI/UX Pro Max, home services) */
@@ -48,11 +48,11 @@
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 120px; }
-body { margin: 0; font-family: "PS", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 17px; line-height: 1.6; color: var(--fg); background: var(--bg); }
-h1, h2, h3 { color: var(--heading); line-height: 1.15; margin: 0; letter-spacing: -.015em; }
-h1 { font-size: clamp(36px, 5.2vw, 58px); font-weight: 800; }
-h2 { font-size: clamp(28px, 3.4vw, 40px); font-weight: 800; }
-h3 { font-size: 20px; font-weight: 700; }
+body { margin: 0; font-family: "Open Sans", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 17px; line-height: 1.6; color: var(--fg); background: var(--bg); }
+h1, h2, h3 { font-family: "Poppins", "Open Sans", sans-serif; color: var(--heading); line-height: 1.15; margin: 0; letter-spacing: -.01em; }
+h1 { font-size: clamp(34px, 5vw, 56px); font-weight: 700; }
+h2 { font-size: clamp(27px, 3.2vw, 38px); font-weight: 700; }
+h3 { font-size: 19px; font-weight: 600; }
 p { margin: 0 0 14px; }
 a { color: var(--primary); text-underline-offset: 3px; }
 :focus-visible { outline: none; box-shadow: var(--ring); border-radius: var(--radius); }
@@ -64,7 +64,7 @@ a { color: var(--primary); text-underline-offset: 3px; }
 svg { flex: none; }
 
 /* ---- buttons: flat, 48px high, colour-only hover ---- */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 12px 22px; border-radius: var(--radius); border: 2px solid transparent; font: 700 16px/1.2 "PS", sans-serif; text-decoration: none; cursor: pointer; transition: background-color var(--t), border-color var(--t), color var(--t); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 12px 22px; border-radius: var(--radius); border: 2px solid transparent; font: 700 16px/1.2 "Open Sans", sans-serif; text-decoration: none; cursor: pointer; transition: background-color var(--t), border-color var(--t), color var(--t); }
 .btn--accent { background: var(--accent); color: #fff; }
 .btn--accent:hover { background: var(--accent-dark); }
 .btn--primary { background: var(--primary); color: #fff; }
@@ -82,13 +82,13 @@ svg { flex: none; }
 /* ---- header: phone always visible ---- */
 .top { position: sticky; top: 0; z-index: 40; background: var(--card); border-bottom: 1px solid var(--border-soft); }
 .top .wrap { display: flex; align-items: center; gap: 28px; min-height: 72px; }
-.logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 22px; color: var(--heading); text-decoration: none; }
+.logo { display: flex; align-items: center; gap: 10px; font-family: "Poppins", sans-serif; font-weight: 700; font-size: 22px; color: var(--heading); text-decoration: none; }
 .nav { display: flex; gap: 4px; margin-left: auto; }
 .nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--fg); text-decoration: none; font-weight: 600; font-size: 15px; border-radius: var(--radius); transition: color var(--t), background-color var(--t); }
 .nav a:hover { color: var(--primary); background: var(--bg-blue); }
 .top .btn { min-height: 44px; padding: 8px 16px; font-size: 15px; }
 .langs { display: flex; gap: 2px; padding: 2px; background: var(--bg); border: 1px solid var(--border-soft); border-radius: var(--radius); }
-.langs button { min-width: 44px; min-height: 40px; border: 0; background: transparent; color: var(--muted); font: 700 13px "PS", sans-serif; border-radius: 3px; cursor: pointer; transition: background-color var(--t), color var(--t); }
+.langs button { min-width: 44px; min-height: 40px; border: 0; background: transparent; color: var(--muted); font: 700 13px "Open Sans", sans-serif; border-radius: 3px; cursor: pointer; transition: background-color var(--t), color var(--t); }
 .langs button:hover { color: var(--primary); }
 .langs button[aria-pressed="true"] { background: var(--primary); color: #fff; }
 
@@ -111,7 +111,7 @@ svg { flex: none; }
 .quote li svg { color: #fff; }
 .quote .q-price { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; background: #fff; color: var(--fg); padding: 16px 18px; border-radius: var(--radius); }
 .quote .q-price small { display: block; font-size: 13px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
-.quote .q-price b { font-size: 28px; color: var(--heading); line-height: 1.1; white-space: nowrap; }
+.quote .q-price b { font-family: "Poppins", sans-serif; font-size: 28px; color: var(--heading); line-height: 1.1; white-space: nowrap; }
 .quote .q-price a { font-weight: 700; font-size: 15px; color: var(--accent); }
 
 /* trust strip */
@@ -143,9 +143,9 @@ fieldset { border: 0; margin: 0 0 26px; padding: 0; min-width: 0; }
 legend { font-weight: 700; color: var(--heading); margin-bottom: 12px; padding: 0; }
 .area { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: center; }
 .stepper { display: inline-flex; border: 2px solid var(--border); border-radius: var(--radius); overflow: hidden; }
-.stepper button { width: 48px; min-height: 52px; border: 0; background: var(--bg); color: var(--primary); font: 700 22px "PS", sans-serif; cursor: pointer; transition: background-color var(--t); }
+.stepper button { width: 48px; min-height: 52px; border: 0; background: var(--bg); color: var(--primary); font: 700 22px "Open Sans", sans-serif; cursor: pointer; transition: background-color var(--t); }
 .stepper button:hover { background: var(--bg-blue); }
-.stepper input { width: 86px; border: 0; border-left: 2px solid var(--border); border-right: 2px solid var(--border); text-align: center; font: 800 20px "PS", sans-serif; color: var(--heading); -moz-appearance: textfield; }
+.stepper input { width: 86px; border: 0; border-left: 2px solid var(--border); border-right: 2px solid var(--border); text-align: center; font: 800 20px "Open Sans", sans-serif; color: var(--heading); -moz-appearance: textfield; }
 .stepper input::-webkit-outer-spin-button, .stepper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .area input[type=range] { width: 100%; accent-color: var(--primary); min-height: 44px; }
 .opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -157,7 +157,7 @@ legend { font-weight: 700; color: var(--heading); margin-bottom: 12px; padding: 
 .opt:has(input:focus-visible) { box-shadow: var(--ring); }
 .result { background: var(--primary-dark); color: #fff; border-radius: var(--radius); padding: 28px; position: sticky; top: 100px; }
 .result .label { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--primary-soft); font-weight: 700; margin: 0; }
-.result .price { font-size: 46px; font-weight: 800; margin: 6px 0 4px; line-height: 1.1; }
+.result .price { font-family: "Poppins", sans-serif; font-size: 44px; font-weight: 700; margin: 6px 0 4px; line-height: 1.1; }
 .result .meta { color: var(--primary-soft); font-size: 15px; margin-bottom: 20px; }
 .result .btn { width: 100%; }
 .result ul { list-style: none; margin: 18px 0 0; padding: 18px 0 0; border-top: 1px solid rgba(255, 255, 255, .2); display: grid; gap: 8px; font-size: 14.5px; color: var(--primary-soft); }
@@ -201,7 +201,7 @@ legend { font-weight: 700; color: var(--heading); margin-bottom: 12px; padding: 
 .field { margin-bottom: 18px; }
 .field label { display: block; font-weight: 700; color: var(--heading); font-size: 15px; margin-bottom: 6px; }
 .field .hint { display: block; font-size: 14px; color: var(--muted); margin-top: 6px; }
-.field input, .field textarea { display: block; width: 100%; min-height: 48px; padding: 12px 14px; border: 2px solid var(--border); border-radius: var(--radius); font: 400 16px "PS", sans-serif; color: var(--fg); background: #fff; transition: border-color var(--t); }
+.field input, .field textarea { display: block; width: 100%; min-height: 48px; padding: 12px 14px; border: 2px solid var(--border); border-radius: var(--radius); font: 400 16px "Open Sans", sans-serif; color: var(--fg); background: #fff; transition: border-color var(--t); }
 .field textarea { min-height: 128px; resize: vertical; }
 .field input:focus, .field textarea:focus { border-color: var(--primary); }
 .field input, .field textarea { scroll-margin-top: 150px; }
