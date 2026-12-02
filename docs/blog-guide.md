@@ -200,9 +200,9 @@ Published:
 - [x] Zašto krenuti s manjom prvom verzijom aplikacije (MVP) (blog-mvp-first-version)
 - [x] Mobilna aplikacija ili web stranica prilagođena mobitelima? (blog-mobile-app-or-website)
 - [x] Kako pripremiti tekstove i fotografije za novu web stranicu (blog-website-content)
+- [x] Lokalni SEO: kako da vas pronađu kupci iz vašeg grada (blog-local-seo)
 
 Next, in this order (→ service page the article leads to):
-- [ ] Lokalni SEO: kako da vas pronađu kupci iz vašeg grada → web-development.html
 - [ ] Brzina web stranice: zašto je važna i kako je provjeriti → web-development.html (održavanje)
 - [ ] Višejezična web stranica: kada se isplati i kako je napraviti dobro → web-development.html
 - [ ] Digitalizacija malog poduzeća: od Excel tablica do vlastite aplikacije → custom-software.html (analiza procesa od 600 €)
