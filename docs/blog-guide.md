@@ -201,6 +201,7 @@ Published:
 - [x] Mobilna aplikacija ili web stranica prilagođena mobitelima? (blog-mobile-app-or-website)
 - [x] Kako pripremiti tekstove i fotografije za novu web stranicu (blog-website-content)
 - [x] Lokalni SEO: kako da vas pronađu kupci iz vašeg grada (blog-local-seo)
+- [x] Automatizacija ponavljajućih poslova u malom poduzeću (blog-small-business-automation) → custom-software.html
 
 Next, in this order (→ service page the article leads to):
 - [ ] Brzina web stranice: zašto je važna i kako je provjeriti → web-development.html (održavanje)
@@ -212,7 +213,6 @@ Next, in this order (→ service page the article leads to):
 - [ ] Od upita do objave: kako izgleda suradnja s malim timom → index.html#booking (besplatne konzultacije)
 - [ ] Tko je vlasnik koda i dizajna: na što pripaziti u ugovoru → terms.html i custom-software.html
 - [ ] Online rezervacije i kalendar na web stranici → web-development.html, primjer Apex Performance Fit
-- [ ] Automatizacija ponavljajućih poslova u malom poduzeću → custom-software.html (integracija i automatizacija 45 €/sat)
 - [ ] Kako mjeriti uspjeh web stranice: Analytics i Search Console → web-development.html
 - [ ] Sigurnost web stranice: osnovne mjere koje svaka stranica treba → web-development.html (održavanje)
 - [ ] Održavanje aplikacije nakon objave: ažuriranja, nove verzije iOS-a i Androida → mobile-apps.html (od 150 €/mj.)
