@@ -18,11 +18,21 @@
 
     <!-- CSS
     ================================================== -->
-    <link rel="stylesheet" href="/css/styles.css?v=4">
+    <link rel="stylesheet" href="/css/styles.css?v=5">
     <link rel="stylesheet" href="/css/i18n.css?v=7">
     <link rel="stylesheet" href="/css/theme.css?v=4">
     <link rel="stylesheet" href="/css/consent.css?v=2">
     <link rel="stylesheet" href="/css/home.css">
+    <style>
+        .notfound { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, .6fr); gap: 3rem; align-items: center; }
+        .notfound__pic { margin: 0; text-align: center; }
+        .notfound__pic img { width: 100%; max-width: 400px; height: auto; }
+        .notfound__pic figcaption { font-size: 1.5rem; line-height: 1.5; color: var(--color-text-light, #6b6b6b); margin-top: .4rem; }
+        @media (max-width: 900px) {
+            .notfound { grid-template-columns: 1fr; gap: 2rem; }
+            .notfound__pic img { max-width: 280px; }
+        }
+    </style>
 
     <!-- language (hr / en / it / de) - runs before render so only one language is shown
     ================================================== -->
@@ -129,7 +139,8 @@
 
             <div class="row intro-content" style="min-height: 0;">
 
-                <div class="column">
+                <div class="column notfound">
+                  <div>
                     <div class="text-pretitle with-line">404</div>
 
                     <h1 class="text-huge-title" data-lang="hr">
@@ -155,6 +166,13 @@
                         <a href="/index.html#works" class="btn btn--stroke"><span data-lang="hr">Projekti</span><span data-lang="en">Our work</span><span data-lang="it">Progetti</span><span data-lang="de">Projekte</span></a>
                         <a href="/index.html#contact" class="btn btn--stroke"><span data-lang="hr">Kontakt</span><span data-lang="en">Contact</span><span data-lang="it">Contatti</span><span data-lang="de">Kontakt</span></a>
                     </div>
+                  </div>
+
+                  <figure class="notfound__pic">
+                    <img src="/images/deer-robot-800.webp" srcset="/images/deer-robot-480.webp 480w, /images/deer-robot-800.webp 800w" sizes="(max-width: 900px) 280px, 400px"
+                         width="800" height="845" decoding="async" alt="" aria-hidden="true">
+                    <figcaption><span data-lang="hr">Naš jelen je pretražio cijelu stranicu i nije je našao.</span><span data-lang="en">Our deer searched the whole site and could not find it.</span><span data-lang="it">Il nostro cervo ha cercato in tutto il sito, senza trovarla.</span><span data-lang="de">Unser Hirsch hat die ganze Website durchsucht und sie nicht gefunden.</span></figcaption>
+                  </figure>
                 </div>
 
             </div>
