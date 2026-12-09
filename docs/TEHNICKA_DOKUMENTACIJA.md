@@ -67,7 +67,7 @@ Glavna podjela repozitorija:
 | `tools/` | Python alati | da |
 | `docs/` | dokumentacija za održavanje | da |
 | `.github/workflows/` | GitHub Actions | da |
-| `_config.yml` | Jekyll postavke za GitHub Pages (isključuje `src`, `tools`, `docs`) | da |
+| `_config.yml` | Jekyll postavke za GitHub Pages (isključuje `src`, `tools`, `docs`, `tests`) | da |
 | `robots.txt`, `ads.txt`, `site.webmanifest`, favicon datoteke | statične datoteke u korijenu | da |
 | `RDD_cjenik_price_list.csv` | cjenik za preuzimanje (poveznica sa `src/pricing.html`) | da |
 
@@ -582,7 +582,7 @@ konstante u kodu. Ovdje su samo **nazivi**, nikad vrijednosti.
 | `FLOW`, `TEXT` | `js/guide.js` | tijek i tekstovi vodiča (sadrže cijene) |
 | `BOT_WALLS`, `KNOWN` | `tools/site_check.py` | iznimke tjedne provjere |
 
-**Ostalo:** `_config.yml` (Jekyll `exclude: src, tools, docs`), `CNAME`,
+**Ostalo:** `_config.yml` (Jekyll `exclude: src, tools, docs, tests`), `CNAME`,
 `robots.txt`, `ads.txt`, `site.webmanifest`.
 
 ---
@@ -623,14 +623,37 @@ objavljuju se izravno pushom. Pri promjeni CSS-a ili JS-a treba povećati
 
 ## 9. Testovi
 
-Unit testovi nalaze se u mapi `tests/` (Python `unittest`). Pokretanje iz
+Testovi se nalaze u mapi `tests/`. Ne trebaju dodatne pakete: Python dio koristi
+`unittest`, a JavaScript dio ugrađeni `node:test` (Node 22). Pokretanje iz
 korijena repozitorija:
 
 ```
 python3 -m unittest discover -s tests
+node --test tests/js/
 ```
 
-U postojećim workflowima nema koraka koji pokreće testove.
+| Datoteka | Što pokriva |
+|---|---|
+| `tests/support.py` | zajednički pomoćnici: privremena kopija repozitorija (`repo_copy()`), pokretanje alata samo izvan pravog repozitorija (`run_tool()`) |
+| `tests/test_build_helpers.py` | `page_url`, `relative_url`, `feed_url`, `crumb_section`, nazivi i struktura breadcrumba, `project_data` |
+| `tests/test_build_render.py` | pretvaranje izvorne stranice u četiri jezika (naslovi, opisi, canonical, hreflang, URL-ovi), popis bloga, „Pročitajte i“ |
+| `tests/test_build_output.py` | `build.py` i `check_links.py` na privremenoj kopiji: linkovi, jedinstveni ID-ovi, JSON-LD, sitemap, RSS |
+| `tests/test_sources.py` | sadržaj u `src/`: naslov i opis po jeziku, `data-lang` blokovi, prevedeni atributi, linkovi i sidra, ID-ovi koje skripte traže, polja kontakt obrasca |
+| `tests/test_blog_day.py` | odabir dana za blog članak (`blog_day.py`) |
+| `tests/test_linkedin_post.py` | tekst objave i zahtjevi prema LinkedInu i GitHubu, s lažnim `urlopen` (bez mreže) |
+| `tests/test_new_page.py` | `new_page.py` u privremenoj mapi |
+| `tests/test_site_check.py` | tjedna provjera stranice protiv lažnog weba |
+| `tests/js/*.test.js` | `i18n.js`, `estimate.js`, `calc-demo.js`, `contact.js`, `theme.js`, `consent.js` i podaci vodiča iz `guide.js`, u `node:vm` s malim lažnim DOM-om (`harness.js`) |
+
+Testovi ne mijenjaju repozitorij (sve što pišu ide u privremene mape) i ne
+koriste mrežu. Workflow `build.yml` pokreće oba skupa testova prije builda, pa
+neispravna promjena u `src/`, `tools/` ili `tests/` zaustavlja objavu.
+
+Svjesno nisu pokriveni: `og_image.py` i `blog_photo.py` (Pillow, mreža),
+ponašanje vodiča u pregledniku, `booking.js` (Cal.com), `main.js`, `plugins.js`
+i `sticky-cta.js`. Test u `guide-data.test.js` ima jednu poznatu iznimku za
+nalaz 2 (vrijednost „Još ne znam“): kad se nalaz ispravi, test će pasti dok se
+iznimka ne ukloni.
 
 ---
 
@@ -648,7 +671,7 @@ Nalazi su uočeni čitanjem koda; ništa od navedenog nije ispravljeno.
 | 6 | Cijene su prepisane na više mjesta | `js/guide.js` (`TEXT.*.reply`), `js/estimate.js` (`PROJECTS`), `src/pricing.html`, `RDD_cjenik_price_list.csv` | promjena cijene na jednom mjestu ostavlja netočne cijene drugdje (komentari u kodu na to upozoravaju) | barem provjera u testu ili jedan izvor podataka |
 | 7 | Demo za čišćenje nema njemački | `demo/cleaning/index.html` (`?lang=hr|it|en`); `src/demos.html`, `src/cleaning-websites.html` za DE vode na `?lang=en` | njemački posjetitelji vide engleski demo | dodati DE tekstove ili napomenu |
 | 8 | `.idea/` je u gitu iako je u `.gitignore` | `.idea/modules.xml`, `.idea/workspace.xml` | datoteke IDE-a (s lokalnim postavkama) u javnom repozitoriju | `git rm --cached -r .idea` |
-| 9 | Nova mapa `tests/` bit će javno objavljena | `_config.yml` (`exclude` ima samo `src`, `tools`, `docs`) | GitHub Pages bi posluživao testne datoteke posjetiteljima | dodati `tests` u `exclude` |
+| 9 | ~~Nova mapa `tests/` bit će javno objavljena~~ | `_config.yml` | riješeno: `tests` dodan u `exclude` | – |
 | 10 | `ads.txt` s AdSense izdavačem, a na stranici nema AdSense koda | `ads.txt` | vjerojatno ostatak; politika privatnosti AdSense ne spominje | ukloniti ako se AdSense ne koristi |
 | 11 | `site.webmanifest` ima prazne `name`/`short_name` i bijele `theme_color`/`background_color` | `site.webmanifest` | pri dodavanju na početni zaslon nema naziva, boje ne odgovaraju tamnom dizajnu | upisati naziv i boje stranice |
 | 12 | Nekorištene datoteke | `images/signature_logo.png`; `images/blog/*.jpg` (6 datoteka, stranice koriste samo `.webp`) | nepotrebna veličina repozitorija i objave | ukloniti nakon provjere |

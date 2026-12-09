@@ -11,6 +11,7 @@ on:
     paths:
       - 'src/**'
       - 'tools/**'
+      - 'tests/**'
       - '.github/workflows/build.yml'
   workflow_dispatch:
 
@@ -27,6 +28,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Unit tests (Python)
+        run: python3 -m unittest discover -s tests
+
+      - name: Unit tests (JavaScript)
+        run: node --test tests/js/
 
       - name: Build pages and sitemap
         run: python3 tools/build.py
