@@ -77,7 +77,7 @@ test('the area is kept between 10 and 500 m²', () => {
     const c = calculator('it', { kind: 'renovation' });
     c.type('1000');
     assert.equal(c.range.value, 500);
-    assert.equal(c.price(), '1750 – 2250 €');          // 500 m² (Italian writes 4-digit numbers ungrouped)
+    assert.equal(c.price(), '1.750 – 2.250 €');        // 500 m², thousands grouped in Italian too
     c.leave();
     assert.equal(c.area.value, 500);
     c.type('3');

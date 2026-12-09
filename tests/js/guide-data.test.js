@@ -14,10 +14,9 @@ const FLOW = h.extractConst(SOURCE, 'FLOW');
 const TEXT = h.extractConst(SOURCE, 'TEXT');
 const NODES = Object.keys(FLOW);
 
-/* the guide's "unsure" answer hands over a project type the contact form's
- * <select> has no option for; reported, kept visible here so the test
- * fails once it is fixed and the exception can go */
-const KNOWN_MISSING_CONTACT_OPTIONS = ['Još ne znam'];
+/* project types the guide may hand over that the contact form's <select>
+ * does not offer (none: "Još ne znam" was added to the form) */
+const KNOWN_MISSING_CONTACT_OPTIONS = [];
 
 function idsOf(page) {
     return new Set([...h.read('src', page).matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));

@@ -54,7 +54,7 @@
     }
 
     function euro(value, t) {
-        return new Intl.NumberFormat(t.locale, { maximumFractionDigits: 0 }).format(value);
+        return new Intl.NumberFormat(t.locale, { maximumFractionDigits: 0, useGrouping: 'always' }).format(value);
     }
 
     function area() {
@@ -82,7 +82,7 @@
             : t.locale === 'en-GB'
                 ? amount(r.low) + ' – ' + amount(r.high)
                 : euro(r.low, t) + ' – ' + amount(r.high);
-        const perm2 = new Intl.NumberFormat(t.locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const perm2 = new Intl.NumberFormat(t.locale, { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' });
         let meta = t.perm2.replace('%s', perm2.format(r.perm2[0]) + ' – ' + perm2.format(r.perm2[1]));
         if (r.low === MINIMUM) meta += '. ' + t.minimum.replace('%s', euro(MINIMUM, t));
         metaEl.textContent = meta;

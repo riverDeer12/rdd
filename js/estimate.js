@@ -71,7 +71,7 @@
 
     function money(amount) {
         return new Intl.NumberFormat(text.locale, {
-            style: 'currency', currency: 'EUR', maximumFractionDigits: 0
+            style: 'currency', currency: 'EUR', maximumFractionDigits: 0, useGrouping: 'always'
         }).format(amount);
     }
 

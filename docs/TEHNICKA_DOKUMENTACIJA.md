@@ -651,9 +651,7 @@ neispravna promjena u `src/`, `tools/` ili `tests/` zaustavlja objavu.
 
 Svjesno nisu pokriveni: `og_image.py` i `blog_photo.py` (Pillow, mreža),
 ponašanje vodiča u pregledniku, `booking.js` (Cal.com), `main.js`, `plugins.js`
-i `sticky-cta.js`. Test u `guide-data.test.js` ima jednu poznatu iznimku za
-nalaz 2 (vrijednost „Još ne znam“): kad se nalaz ispravi, test će pasti dok se
-iznimka ne ukloni.
+i `sticky-cta.js`.
 
 ---
 
@@ -663,8 +661,8 @@ Nalazi su uočeni čitanjem koda; ništa od navedenog nije ispravljeno.
 
 | # | Što | Gdje | Zašto je važno | Prijedlog |
 | --- | --- | --- | --- | --- |
-| 1 | `services.html` i `author.html` ne učitavaju `js/i18n.js` ni `js/theme.js` | `src/services.html`, `src/author.html` (i sve njihove jezične kopije) | gumb za temu ne radi i odabrana svijetla tema se ne primjenjuje (stranica ostaje tamna); padajući izbornik jezika na mobitelu se ne otvara; izbor jezika se ne pamti; nema preusmjeravanja po jeziku | dodati u `<head>` iste dvije `<script>` oznake kao u `src/pricing.html` |
-| 2 | Vodič za „Još ne znam” šalje vrstu projekta `Još ne znam`, a te opcije nema u `cf-type` (to je vrijednost budžeta `cf-budget`) | `js/guide.js` (`FLOW.unsure.contact`), `src/index.html` | vrsta projekta se tiho ne odabere | ukloniti `contact` iz čvora `unsure` ili dodati opciju u `<select>` |
+| 1 | ~~`services.html` i `author.html` ne učitavaju `js/i18n.js` ni `js/theme.js`~~ | `src/services.html`, `src/author.html` | riješeno: obje skripte dodane u `<head>` | – |
+| 2 | ~~Vodič za „Još ne znam” šalje vrstu projekta koje nema u `cf-type`~~ | `src/index.html` | riješeno: opcija „Još ne znam” dodana u `<select>` na sva četiri jezika | – |
 | 3 | Stranice projekata nemaju `consent.js`, `guide.js`, `main.js` | `src/*-details.html` | posjete projektima se ne bilježe u Analyticsu, nema vodiča ni poveznice „Postavke kolačića”; ponašanje se razlikuje od ostatka stranice | odlučiti je li namjerno; ako nije, dodati skripte i stilove |
 | 4 | Neusklađeno verzioniranje CSS/JS (`?v=`) | `js/theme.js`, `js/main.js`, `js/plugins.js`, `js/sticky-cta.js`, `css/cta.css` bez `?v=`; `home.css?v=3` na 12 stranica, `?v=11` na 14; `404.html` koristi `i18n.css?v=7`, `theme.css?v=4`, `home.css` bez verzije | Cloudflare sprema CSS/JS 1 dan; [cloudflare.md](cloudflare.md) tvrdi da izmjene dobivaju novu verziju, što ne vrijedi za ove datoteke | ujednačiti verzije u svim izvorima i u `404.html` |
 | 5 | `new_page.py` ugrađuje zastarjele verzije `home.css?v=3` i `pages.css?v=9` | `tools/new_page.py` (`create_page`) | svaka nova stranica dobiva stariju verziju nego početna (`v=11`) | čitati verziju iz postojećeg izvora ili je držati na jednom mjestu |
