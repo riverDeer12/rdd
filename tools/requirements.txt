@@ -1,0 +1,3 @@
+# Python packages the tools need (the build itself needs none).
+# og_image.py, blog_photo.py and new_page.py --blog draw and convert images.
+Pillow>=10

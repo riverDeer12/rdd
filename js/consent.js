@@ -23,24 +23,32 @@
     const TEXT = {
         hr: {
             message: 'Koristimo kolačiće Google Analyticsa kako bismo vidjeli koliko posjetitelja imamo. Postavljamo ih samo uz vaš pristanak.',
+            label: 'Kolačići',
+            privacy: '/privacy.html',
             more: 'Izjava o privatnosti',
             accept: 'Prihvati',
             decline: 'Odbij'
         },
         en: {
             message: 'We use Google Analytics cookies to see how many visitors we have. They are only set if you agree.',
+            label: 'Cookies',
+            privacy: '/en/privacy.html',
             more: 'Privacy Policy',
             accept: 'Accept',
             decline: 'Decline'
         },
         it: {
             message: 'Utilizziamo i cookie di Google Analytics per sapere quanti visitatori abbiamo. Vengono impostati solo con il tuo consenso.',
+            label: 'Cookie',
+            privacy: '/it/privacy.html',
             more: 'Informativa sulla privacy',
             accept: 'Accetta',
             decline: 'Rifiuta'
         },
         de: {
             message: 'Wir verwenden Cookies von Google Analytics, um zu sehen, wie viele Besucher wir haben. Sie werden nur mit Ihrer Einwilligung gesetzt.',
+            label: 'Cookies',
+            privacy: '/de/privacy.html',
             more: 'Datenschutzerklärung',
             accept: 'Akzeptieren',
             decline: 'Ablehnen'
@@ -108,14 +116,27 @@
         }).join('');
     }
 
+    // the banner's name for screen readers, in the language of the page
+    function setLabel() {
+        const text = TEXT[html.getAttribute('lang')] || TEXT.en;
+        if (banner) banner.setAttribute('aria-label', text.label);
+    }
+
+    // 404.html switches language in place
+    document.addEventListener('rdd:langchange', setLabel);
+
     function buildBanner() {
         banner = document.createElement('div');
         banner.className = 'consent-banner';
         banner.setAttribute('role', 'region');
-        banner.setAttribute('aria-label', 'Kolačići / Cookies');
+        setLabel();
+        // one link per language, with an absolute address, so it also works on
+        // 404.html, which can be served at any (nested) address
+        const links = Object.keys(TEXT).map(function (lang) {
+            return '<a data-lang="' + lang + '" href="' + TEXT[lang].privacy + '">' + TEXT[lang].more + '</a>';
+        }).join('');
         banner.innerHTML =
-            '<p class="consent-banner__text">' + langSpans('message') +
-            ' <a href="privacy.html">' + langSpans('more') + '</a></p>' +
+            '<p class="consent-banner__text">' + langSpans('message') + ' ' + links + '</p>' +
             '<div class="consent-banner__actions">' +
             '<button type="button" class="consent-banner__btn" data-consent="denied">' + langSpans('decline') + '</button>' +
             '<button type="button" class="consent-banner__btn" data-consent="granted">' + langSpans('accept') + '</button>' +

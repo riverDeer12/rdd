@@ -39,7 +39,13 @@ test('without a choice the banner is shown and nothing is loaded or sent', () =>
     assert.ok(s.banner(), 'banner shown');
     assert.equal(s.banner().hidden, false);
     for (const lang of h.LANGS) assert.match(s.banner().innerHTML, new RegExp('data-lang="' + lang + '"'));
-    assert.match(s.banner().innerHTML, /href="privacy\.html"/);
+    // absolute privacy links (also right on 404.html at a nested address)
+    for (const href of ['/privacy.html', '/en/privacy.html', '/it/privacy.html', '/de/privacy.html']) {
+        assert.ok(s.banner().innerHTML.includes('href="' + href + '"'), href);
+    }
+    assert.doesNotMatch(s.banner().innerHTML, /href="privacy\.html"/);
+    // the page here is English, so the banner is named in English
+    assert.equal(s.banner().getAttribute('aria-label'), 'Cookies');
     assert.deepEqual(s.analyticsScripts(), []);
     s.ctx.rddTrack('test_event', {});
     assert.equal(s.ctx.dataLayer, undefined);

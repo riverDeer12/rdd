@@ -1,3 +1,6 @@
+/* sizes use --rdd-rem (1rem = 10px on the main pages); the project pages,
+   whose root font size is 16px, set it to 10px so the banner and the guide
+   look the same everywhere */
 /* ===================================================================
  * RDD Software - guide with ready-made answers (js/guide.js)
  * A button in the bottom right corner opens a small panel with
@@ -6,13 +9,13 @@
 
 .guide {
     position: fixed;
-    right: 2.4rem;
-    bottom: 2.4rem;
+    right: calc(2.4 * var(--rdd-rem, 1rem));
+    bottom: calc(2.4 * var(--rdd-rem, 1rem));
     z-index: 550;                       /* under the cookie notice (600) */
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-    gap: 1.2rem;
+    gap: calc(1.2 * var(--rdd-rem, 1rem));
     font-family: var(--font-1);
     transition: bottom .2s ease;
 }
@@ -21,12 +24,12 @@
 .guide__launcher {
     display: inline-flex;
     align-items: center;
-    gap: .8rem;
+    gap: calc(.8 * var(--rdd-rem, 1rem));
     height: auto;
     margin: 0;
-    padding: 1.2rem 1.8rem 1.2rem 1.5rem;
+    padding: calc(1.2 * var(--rdd-rem, 1rem)) calc(1.8 * var(--rdd-rem, 1rem)) calc(1.2 * var(--rdd-rem, 1rem)) calc(1.5 * var(--rdd-rem, 1rem));
     font-family: var(--font-1);
-    font-size: 1.5rem;
+    font-size: calc(1.5 * var(--rdd-rem, 1rem));
     font-weight: 600;
     letter-spacing: .02em;
     line-height: 1.2;
@@ -57,8 +60,8 @@
 .guide__panel {
     display: flex;
     flex-direction: column;
-    width: 36rem;
-    max-height: min(56rem, calc(100vh - 4.8rem));
+    width: calc(36 * var(--rdd-rem, 1rem));
+    max-height: min(calc(56 * var(--rdd-rem, 1rem)), calc(100vh - calc(4.8 * var(--rdd-rem, 1rem))));
     background: var(--color-body, #141516);
     border: 1px solid var(--color-gray-8, #3a3c3e);
     border-radius: 14px;
@@ -74,8 +77,8 @@
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 1.2rem;
-    padding: 1.6rem 1.6rem 1.4rem 2rem;
+    gap: calc(1.2 * var(--rdd-rem, 1rem));
+    padding: calc(1.6 * var(--rdd-rem, 1rem)) calc(1.6 * var(--rdd-rem, 1rem)) calc(1.4 * var(--rdd-rem, 1rem)) calc(2 * var(--rdd-rem, 1rem));
     color: #ffffff;
     background: hsla(180, 100%, 20%, 1);
 }
@@ -83,26 +86,26 @@
 .guide__title {
     margin: 0;
     font-family: var(--font-2);
-    font-size: 2rem;
+    font-size: calc(2 * var(--rdd-rem, 1rem));
     line-height: 1.25;
     color: #ffffff;
 }
 
 .guide__subtitle {
-    margin: .4rem 0 0;
-    font-size: 1.35rem;
+    margin: calc(.4 * var(--rdd-rem, 1rem)) 0 0;
+    font-size: calc(1.35 * var(--rdd-rem, 1rem));
     line-height: 1.45;
     color: rgba(255, 255, 255, .8);
 }
 
 .guide__close {
     flex: none;
-    width: 3.2rem;
-    height: 3.2rem;
+    width: calc(3.2 * var(--rdd-rem, 1rem));
+    height: calc(3.2 * var(--rdd-rem, 1rem));
     margin: 0;
     padding: 0;
-    font-size: 2.4rem;
-    line-height: 3.2rem;
+    font-size: calc(2.4 * var(--rdd-rem, 1rem));
+    line-height: calc(3.2 * var(--rdd-rem, 1rem));
     color: #ffffff;
     background: transparent;
     border: 0;
@@ -121,8 +124,8 @@
     flex: 1 1 auto;
     display: flex;
     flex-direction: column;
-    gap: .8rem;
-    padding: 1.6rem;
+    gap: calc(.8 * var(--rdd-rem, 1rem));
+    padding: calc(1.6 * var(--rdd-rem, 1rem));
     overflow-y: auto;
     overscroll-behavior: contain;
 }
@@ -130,8 +133,8 @@
 .guide__msg {
     max-width: 88%;
     margin: 0;
-    padding: 1rem 1.3rem;
-    font-size: 1.45rem;
+    padding: calc(1 * var(--rdd-rem, 1rem)) calc(1.3 * var(--rdd-rem, 1rem));
+    font-size: calc(1.45 * var(--rdd-rem, 1rem));
     line-height: 1.5;
     border-radius: 12px;
 }
@@ -154,8 +157,8 @@
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: .6rem;
-    margin-top: .4rem;
+    gap: calc(.6 * var(--rdd-rem, 1rem));
+    margin-top: calc(.4 * var(--rdd-rem, 1rem));
 }
 
 .guide__option,
@@ -163,9 +166,9 @@
     display: block;
     height: auto;
     margin: 0;
-    padding: .9rem 1.3rem;
+    padding: calc(.9 * var(--rdd-rem, 1rem)) calc(1.3 * var(--rdd-rem, 1rem));
     font-family: var(--font-1);
-    font-size: 1.4rem;
+    font-size: calc(1.4 * var(--rdd-rem, 1rem));
     font-weight: 500;
     letter-spacing: 0;
     line-height: 1.4;
@@ -215,8 +218,8 @@
 
 .guide__option--back {
     align-self: flex-start;
-    padding: .4rem .2rem;
-    font-size: 1.3rem;
+    padding: calc(.4 * var(--rdd-rem, 1rem)) calc(.2 * var(--rdd-rem, 1rem));
+    font-size: calc(1.3 * var(--rdd-rem, 1rem));
     color: var(--color-text-light, #9a9b9d);
     border: 0;
 }
@@ -247,29 +250,29 @@ html[data-theme="light"] .guide__link--primary {
 /* ---- phones ---- */
 @media screen and (max-width: 900px) {
     .guide {
-        right: 1.6rem;
-        bottom: 1.6rem;
+        right: calc(1.6 * var(--rdd-rem, 1rem));
+        bottom: calc(1.6 * var(--rdd-rem, 1rem));
     }
 
     /* above the "Send an enquiry" bar (js/sticky-cta.js) */
     .guide.is-raised {
-        bottom: 8.4rem;
+        bottom: calc(8.4 * var(--rdd-rem, 1rem));
     }
 
     .guide.is-open {
-        left: .8rem;
-        right: .8rem;
-        bottom: .8rem;
+        left: calc(.8 * var(--rdd-rem, 1rem));
+        right: calc(.8 * var(--rdd-rem, 1rem));
+        bottom: calc(.8 * var(--rdd-rem, 1rem));
     }
 
     .guide__panel {
         width: 100%;
-        max-height: calc(100vh - 1.6rem);
-        max-height: calc(100dvh - 1.6rem);
+        max-height: calc(100vh - calc(1.6 * var(--rdd-rem, 1rem)));
+        max-height: calc(100dvh - calc(1.6 * var(--rdd-rem, 1rem)));
     }
 
     .guide__launcher {
-        padding: 1.2rem 1.4rem;
+        padding: calc(1.2 * var(--rdd-rem, 1rem)) calc(1.4 * var(--rdd-rem, 1rem));
     }
 
     .guide__launcher-text {

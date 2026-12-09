@@ -41,24 +41,41 @@ jobs:
           echo "new articles: ${slugs:-none}"
           echo "slugs=$slugs" >> "$GITHUB_OUTPUT"
 
+      # only articles that answer on rdd.software are shared, so a post never
+      # links to a page that is not up yet; the others make the run fail below
       - name: Wait until the articles are live
+        id: live
         if: steps.new.outputs.slugs != ''
         env:
           SLUGS: ${{ steps.new.outputs.slugs }}
         run: |
+          live=""
+          missing=""
           for slug in $SLUGS; do
+            ok=""
             for i in $(seq 1 40); do
               code=$(curl -s -o /dev/null -w '%{http_code}' "https://rdd.software/$slug.html" || true)
-              [ "$code" = "200" ] && { echo "$slug is live"; break; }
+              [ "$code" = "200" ] && { echo "$slug is live"; ok=1; break; }
               sleep 15
             done
+            if [ -n "$ok" ]; then live="$live $slug"; else missing="$missing $slug"; echo "::error::$slug is not live after 10 minutes, not shared"; fi
           done
+          echo "slugs=$live" >> "$GITHUB_OUTPUT"
+          echo "missing=$missing" >> "$GITHUB_OUTPUT"
 
       - name: Share on LinkedIn
-        if: steps.new.outputs.slugs != ''
+        if: steps.live.outputs.slugs != ''
         env:
-          SLUGS: ${{ steps.new.outputs.slugs }}
+          SLUGS: ${{ steps.live.outputs.slugs }}
           LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
           LINKEDIN_ORG_ID: ${{ secrets.LINKEDIN_ORG_ID }}
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 tools/linkedin_post.py $SLUGS
+
+      - name: Articles that were not shared
+        if: steps.live.outputs.missing != ''
+        env:
+          MISSING: ${{ steps.live.outputs.missing }}
+        run: |
+          echo "::error::Not live, so not shared on LinkedIn:$MISSING. Share them by hand or re-run this workflow once they are live."
+          exit 1

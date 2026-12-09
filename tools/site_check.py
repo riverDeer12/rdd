@@ -60,6 +60,16 @@ class Links(HTMLParser):
                 self.urls.add(part.split()[0])
 
 
+def read_text(path):
+    with open(path, encoding='utf-8') as f:
+        return f.read()
+
+
+def write_text(path, text):
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write(text)
+
+
 def fetch(url, method='GET'):
     """(status, body or None, final url); status 0 when there was no answer."""
     req = urllib.request.Request(url, method=method, headers={
@@ -199,7 +209,7 @@ def main():
     report = '\n'.join(lines)
     print(report)
     if args.report:
-        open(args.report, 'w', encoding='utf-8').write(report + '\n')
+        write_text(args.report, report + '\n')
     return 1 if problems else 0
 
 

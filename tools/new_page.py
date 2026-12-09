@@ -67,6 +67,16 @@ CTA = '''
 '''
 
 
+def read_text(path):
+    with open(path, encoding='utf-8') as f:
+        return f.read()
+
+
+def write_text(path, text):
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write(text)
+
+
 def long_date(day, lang):
     month = MONTHS[lang][day.month - 1]
     if lang == 'hr':
@@ -76,8 +86,21 @@ def long_date(day, lang):
     return '%d %s %d' % (day.day, month, day.year)
 
 
+def stylesheet_href(name):
+    """css/<name>?v=N with the newest version any page in src/ uses, so a new
+    page never links an older (cached) copy of the stylesheet."""
+    best = 0
+    pattern = re.compile(r'css/%s\?v=(\d+)' % re.escape(name))
+    for page in os.listdir(os.path.join(ROOT, 'src')):
+        if page.endswith('.html'):
+            with open(os.path.join(ROOT, 'src', page), encoding='utf-8') as f:
+                for m in pattern.finditer(f.read()):
+                    best = max(best, int(m.group(1)))
+    return 'css/%s?v=%d' % (name, best) if best else 'css/' + name
+
+
 def create_page(slug, meta, body):
-    t = open(os.path.join(ROOT, 'src', 'pricing.html'), encoding='utf-8').read()
+    t = read_text(os.path.join(ROOT, 'src', 'pricing.html'))
     esc = lambda s: html.escape(s, quote=True)
 
     attrs = ''.join('\n      data-title-%s="%s"' % (l, esc(meta['title'][l])) for l in LANGS)
@@ -87,8 +110,8 @@ def create_page(slug, meta, body):
     t = re.sub(r'\n    <style>.*?</style>\n', '\n', t, count=1, flags=re.S)       # price list styles
     t = re.sub(r'\n<script src="js/estimate.js[^"]*"></script>', '', t)               # price estimate
     t = re.sub(r'(<link rel="stylesheet" href="css/cta.css[^"]*">)',
-               lambda m: m.group(1) + '\n    <link rel="stylesheet" href="css/home.css?v=3">'
-                                      '\n    <link rel="stylesheet" href="css/pages.css?v=9">', t, count=1)
+               lambda m: m.group(1) + '\n    <link rel="stylesheet" href="%s">' % stylesheet_href('home.css')
+                                      + '\n    <link rel="stylesheet" href="%s">' % stylesheet_href('pages.css'), t, count=1)
     if meta.get('og_type'):
         t = t.replace('<meta property="og:type" content="website"/>',
                       '<meta property="og:type" content="%s"/>' % meta['og_type'], 1)
@@ -115,14 +138,14 @@ def create_page(slug, meta, body):
     t = re.sub(r'<main class="s-content">.*?</main>', lambda m: main, t, count=1, flags=re.S)
 
     path = os.path.join(ROOT, 'src', slug + '.html')
-    open(path, 'w', encoding='utf-8').write(t)
+    write_text(path, t)
     print('wrote src/%s.html' % slug)
 
 
 def add_cover(slug):
     """The share image under the article's title and date, one per language."""
     path = os.path.join(ROOT, 'src', slug + '.html')
-    t = open(path, encoding='utf-8').read()
+    t = read_text(path)
     if 'class="article-cover"' in t:
         return
     meta = list(re.finditer(r'\n( *)<p class="article-meta" data-lang="de">.*?</p>', t))
@@ -132,12 +155,12 @@ def add_cover(slug):
     imgs = ''.join('\n%s<img class="article-cover" data-lang="%s" src="images/og/%s-%s.webp" width="1200" height="630" decoding="async" alt="">'
                    % (indent, l, slug, l) for l in LANGS)
     t = t[:meta[-1].end()] + '\n' + imgs + t[meta[-1].end():]
-    open(path, 'w', encoding='utf-8').write(t)
+    write_text(path, t)
 
 
 def list_on_blog(slug, meta):
     path = os.path.join(ROOT, 'src', 'blog.html')
-    t = open(path, encoding='utf-8').read()
+    t = read_text(path)
     if 'href="%s.html"' % slug in t:
         print('src/blog.html already lists %s' % slug)
         return
@@ -157,7 +180,7 @@ def list_on_blog(slug, meta):
                             </li>''' % (slug, slug, l, meta['date'], long_date(day, l), slug, meta['headline'][l],
                                         meta['excerpt'][l], slug, READ_MORE[l])
         t = t[:ul] + item + t[ul:]
-    open(path, 'w', encoding='utf-8').write(t)
+    write_text(path, t)
     print('listed %s at the top of src/blog.html' % slug)
 
 
@@ -170,8 +193,8 @@ def main():
 
     if not re.fullmatch(r'[a-z0-9]+(-[a-z0-9]+)*', args.slug):
         sys.exit('slug: lowercase letters, digits and single hyphens only')
-    meta = json.load(open(os.path.join(args.parts, args.slug + '.meta.json'), encoding='utf-8'))
-    body = open(os.path.join(args.parts, args.slug + '.main.html'), encoding='utf-8').read()
+    meta = json.loads(read_text(os.path.join(args.parts, args.slug + '.meta.json')))
+    body = read_text(os.path.join(args.parts, args.slug + '.main.html'))
     for key in ['title', 'description'] + (['date', 'headline', 'excerpt'] if args.blog else []):
         if key not in meta:
             sys.exit('meta.json is missing "%s"' % key)

@@ -149,7 +149,9 @@ Na vrh svake generirane datoteke dodaje se komentar
 **Sitemap** (`write_sitemap`): svi URL-ovi u sva četiri jezika s
 `xhtml:link` alternativama; `lastmod` se postavlja na današnji datum samo za
 promijenjene stranice (ostali zadržavaju prethodnu vrijednost iz postojećeg
-`sitemap.xml`); prioritet iz rječnika `PRIORITY`, inače `0.6`.
+`sitemap.xml`); promjena samo godine u podnožju (`COPYRIGHT_YEAR`) se ne
+računa, pa prvi build u novoj godini ne mijenja `lastmod`. Prioritet iz rječnika
+`PRIORITY`, inače `0.6`.
 
 **RSS** (`write_feeds`): po jedan `feed.xml` za svaki jezik (`feed.xml`,
 `en/feed.xml`, …), stavke se čitaju iz popisa u `src/blog.html` (regex
@@ -178,7 +180,9 @@ Dva mehanizma rade zajedno:
    - pretraživači (regex `CRAWLER`) se nikad ne preusmjeravaju;
    - redoslijed: jezik odabran u prebacivaču (`localStorage` `rdd-lang`),
      zatim jezik države iz IP adrese (`rdd-lang-geo`, upit prema
-     `https://get.geojs.io/v1/ip/country`, istek 1500 ms), inače engleski;
+     `https://get.geojs.io/v1/ip/country`, istek 1500 ms); ako upit ne uspije,
+     jezik preglednika (`navigator.languages`, `browserLang()`) ako ga stranica
+     ima, inače engleski;
    - mapa država → jezik u `COUNTRY_LANG` (HR, BA → hr; IT, SM, VA → it;
      DE, AT, CH, LI → de);
    - pri prvom posjetu stranica je skrivena klasom `i18n-pending`
@@ -339,8 +343,7 @@ CSS datoteke:
 Svi alati pokreću se iz korijena repozitorija s `python3`. `build.py`,
 `check_links.py`, `linkedin_post.py`, `site_check.py` i `blog_day.py` koriste
 samo standardnu biblioteku; `og_image.py`, `blog_photo.py` i
-`new_page.py --blog` trebaju **Pillow** (u repozitoriju nema
-`requirements.txt`).
+`new_page.py --blog` trebaju **Pillow** (`pip install -r tools/requirements.txt`).
 
 ### 4.1 `build.py`
 
@@ -493,7 +496,7 @@ tekstove za sva četiri jezika i engleski kao rezervu. Gdje se koristi
 | Workflow | Okidač | Koraci | Dozvole | Tajne / tokeni |
 | --- | --- | --- | --- | --- |
 | `build.yml` („Build pages”) | push na `master` koji mijenja `src/**`, `tools/**` ili sam workflow; ručno (`workflow_dispatch`) | checkout → `python3 tools/build.py` → `python3 tools/check_links.py` → ako ima promjena, commit „Build pages from src/” kao `github-actions[bot]` i push → `gh api --method POST repos/<repo>/pages/builds` | `contents: write`, `pages: write` | `github.token` (kao `GH_TOKEN`) |
-| `linkedin.yml` („LinkedIn”) | push na `master` koji mijenja `src/blog-*.html` | checkout (`fetch-depth: 0`) → novi članci = `git diff --diff-filter=A` između `before` i `GITHUB_SHA` → čekanje da `https://rdd.software/<slug>.html` vrati 200 (do 40 × 15 s) → `python3 tools/linkedin_post.py <slugovi>` | `contents: read`, `issues: write` | `LINKEDIN_ACCESS_TOKEN`, `LINKEDIN_ORG_ID`, `github.token` (kao `GITHUB_TOKEN`) |
+| `linkedin.yml` („LinkedIn”) | push na `master` koji mijenja `src/blog-*.html` | checkout (`fetch-depth: 0`) → novi članci = `git diff --diff-filter=A` između `before` i `GITHUB_SHA` → čekanje da `https://rdd.software/<slug>.html` vrati 200 (do 40 × 15 s) → `python3 tools/linkedin_post.py` samo za članke koji su dostupni; ostali se ne objavljuju, a run završava s greškom koja ih navodi | `contents: read`, `issues: write` | `LINKEDIN_ACCESS_TOKEN`, `LINKEDIN_ORG_ID`, `github.token` (kao `GITHUB_TOKEN`) |
 | `blog-email.yml` („Blog e-mail”) | `pull_request` (`opened`, `reopened`) prema `master`, samo ako grana počinje s `blog/` | komentar na PR koji spominje vlasnika repozitorija, s uputom kako pregledati i spojiti članak; GitHub zbog spominjanja šalje e-mail | `pull-requests: write` | `github.token` (kao `GH_TOKEN`) |
 | `site-check.yml` („Site check”) | ponedjeljkom u 05:17 UTC (`17 5 * * 1`); ručno | Python 3.12 → `python3 tools/site_check.py --report report.md` (`continue-on-error`) → otvara issue „Provjera stranice: nešto ne radi” sa spominjanjem vlasnika, dodaje komentar u već otvoreni ili ga zatvara kad sve ponovno radi | `contents: read`, `issues: write` | `github.token` (kao `GH_TOKEN`) |
 
@@ -657,26 +660,32 @@ i `sticky-cta.js`.
 
 ## 10. Poznata ograničenja i nalazi
 
-Nalazi su uočeni čitanjem koda; ništa od navedenog nije ispravljeno.
+Nalazi su uočeni čitanjem koda i pisanjem testova. Riješeni su prekriženi; otvoreni čekaju odluku vlasnika.
 
 | # | Što | Gdje | Zašto je važno | Prijedlog |
 | --- | --- | --- | --- | --- |
 | 1 | ~~`services.html` i `author.html` ne učitavaju `js/i18n.js` ni `js/theme.js`~~ | `src/services.html`, `src/author.html` | riješeno: obje skripte dodane u `<head>` | – |
 | 2 | ~~Vodič za „Još ne znam” šalje vrstu projekta koje nema u `cf-type`~~ | `src/index.html` | riješeno: opcija „Još ne znam” dodana u `<select>` na sva četiri jezika | – |
-| 3 | Stranice projekata nemaju `consent.js`, `guide.js`, `main.js` | `src/*-details.html` | posjete projektima se ne bilježe u Analyticsu, nema vodiča ni poveznice „Postavke kolačića”; ponašanje se razlikuje od ostatka stranice | odlučiti je li namjerno; ako nije, dodati skripte i stilove |
-| 4 | Neusklađeno verzioniranje CSS/JS (`?v=`) | `js/theme.js`, `js/main.js`, `js/plugins.js`, `js/sticky-cta.js`, `css/cta.css` bez `?v=`; `home.css?v=3` na 12 stranica, `?v=11` na 14; `404.html` koristi `i18n.css?v=7`, `theme.css?v=4`, `home.css` bez verzije | Cloudflare sprema CSS/JS 1 dan; [cloudflare.md](cloudflare.md) tvrdi da izmjene dobivaju novu verziju, što ne vrijedi za ove datoteke | ujednačiti verzije u svim izvorima i u `404.html` |
-| 5 | `new_page.py` ugrađuje zastarjele verzije `home.css?v=3` i `pages.css?v=9` | `tools/new_page.py` (`create_page`) | svaka nova stranica dobiva stariju verziju nego početna (`v=11`) | čitati verziju iz postojećeg izvora ili je držati na jednom mjestu |
-| 6 | Cijene su prepisane na više mjesta | `js/guide.js` (`TEXT.*.reply`), `js/estimate.js` (`PROJECTS`), `src/pricing.html`, `RDD_cjenik_price_list.csv` | promjena cijene na jednom mjestu ostavlja netočne cijene drugdje (komentari u kodu na to upozoravaju) | barem provjera u testu ili jedan izvor podataka |
-| 7 | Demo za čišćenje nema njemački | `demo/cleaning/index.html` (`?lang=hr|it|en`); `src/demos.html`, `src/cleaning-websites.html` za DE vode na `?lang=en` | njemački posjetitelji vide engleski demo | dodati DE tekstove ili napomenu |
-| 8 | `.idea/` je u gitu iako je u `.gitignore` | `.idea/modules.xml`, `.idea/workspace.xml` | datoteke IDE-a (s lokalnim postavkama) u javnom repozitoriju | `git rm --cached -r .idea` |
+| 3 | ~~Stranice projekata nemaju `consent.js` i `guide.js`~~ | `src/*-details.html` | riješeno: dodani `consent.js`, `guide.js`, njihov CSS i poveznica „Postavke kolačića” u podnožju | – |
+| 4 | ~~Neusklađeno verzioniranje CSS/JS (`?v=`)~~ | `src/*.html`, `404.html` | riješeno: sve datoteke imaju `?v=`, iste verzije na svim stranicama i u `404.html` | – |
+| 5 | ~~`new_page.py` ugrađuje zastarjele verzije CSS-a~~ | `tools/new_page.py` | riješeno: `stylesheet_href()` uzima najnoviju verziju iz `src/` | – |
+| 6 | Cijene su prepisane na više mjesta | `js/guide.js`, `js/estimate.js`, `src/pricing.html`, `RDD_cjenik_price_list.csv` | ublaženo: testovi (`estimate.test.js`, `guide-data.test.js`, `test_sources.py`) padaju kad se cijene u vodiču, procjeni i cjeniku razilaze; CSV nije pokriven | pri promjeni cijena ažurirati i CSV |
+| 7 | ~~Demo za čišćenje nema njemački~~ | `demo/cleaning/index.html` | riješeno: dodan DE (`?lang=de`), njemačke stranice vode na njega, nova snimka `images/demo/cleaning-de.webp` | – |
+| 8 | ~~`.idea/` je u gitu~~ | – | riješeno: uklonjen iz gita (`git rm --cached`), ostaje u `.gitignore` | – |
 | 9 | ~~Nova mapa `tests/` bit će javno objavljena~~ | `_config.yml` | riješeno: `tests` dodan u `exclude` | – |
-| 10 | `ads.txt` s AdSense izdavačem, a na stranici nema AdSense koda | `ads.txt` | vjerojatno ostatak; politika privatnosti AdSense ne spominje | ukloniti ako se AdSense ne koristi |
-| 11 | `site.webmanifest` ima prazne `name`/`short_name` i bijele `theme_color`/`background_color` | `site.webmanifest` | pri dodavanju na početni zaslon nema naziva, boje ne odgovaraju tamnom dizajnu | upisati naziv i boje stranice |
-| 12 | Nekorištene datoteke | `images/signature_logo.png`; `images/blog/*.jpg` (6 datoteka, stranice koriste samo `.webp`) | nepotrebna veličina repozitorija i objave | ukloniti nakon provjere |
-| 13 | Poveznica na politiku privatnosti u traci za kolačiće je relativna (`privacy.html`) | `js/consent.js` (`buildBanner`) na `404.html` | 404 se poslužuje na bilo kojoj putanji (npr. `/a/b/x`), pa poveznica vodi na nepostojeću stranicu | na 404 koristiti `/privacy.html` (npr. prema `<base>` ili posebnom atributu) |
-| 14 | LinkedIn workflow objavljuje i ako članak nije postao dostupan | `.github/workflows/linkedin.yml` (korak „Wait until the articles are live”) | nakon 10 minuta čekanja petlja završava bez greške pa objava može voditi na 404 | nakon isteka prekinuti s greškom ili otvoriti issue |
-| 15 | Ime trake za kolačiće nije prevedeno | `js/consent.js` (`aria-label` „Kolačići / Cookies”) | čitači zaslona na IT/DE čuju HR/EN | uzeti oznaku iz `TEXT` prema jeziku |
-| 16 | Promjena godine mijenja sve stranice | `tools/build.py` (godina u podnožju upisuje se pri buildu) | prvi build u novoj godini mijenja sve generirane datoteke i `lastmod` svih URL-ova u `sitemap.xml`, iako se sadržaj nije promijenio | prihvatljivo; ako smeta, godinu izostaviti iz usporedbe za `lastmod` |
-| 17 | Pogrešan naslov odjeljka u kodu | `tools/build.py`: komentar `# sitemap` stoji iznad `feed_url()`, a `write_sitemap()` je kasnije | otežava snalaženje | premjestiti komentar |
-| 18 | Ovisnost o Pillowu nije zapisana | `tools/og_image.py`, `tools/blog_photo.py`, `tools/new_page.py --blog` | na novom računalu alat pada pri uvozu | dodati `requirements.txt` ili napomenu u [blog-guide.md](blog-guide.md) |
-| 19 | Rutina koja piše blog članke nije u repozitoriju | `docs/blog-schedule.md`, `tools/blog_day.py` (`--next`) | iz repozitorija se ne vidi kako i gdje se pokreće ni što radi | ukratko je opisati u [blog-guide.md](blog-guide.md) |
+| 10 | `ads.txt` s AdSense izdavačem, a na stranici nema AdSense koda | `ads.txt` | vjerojatno ostatak, ali ga briše samo vlasnik ako se AdSense stvarno ne koristi | čeka odluku |
+| 11 | ~~`site.webmanifest` bez naziva i s bijelim bojama~~ | `site.webmanifest` | riješeno: `RDD Software` / `RDD`, boje `#141516` | – |
+| 12 | Nekorištene datoteke | `images/signature_logo.png`; `images/blog/*.jpg` (6 datoteka) | na stranici se ne koriste, ali `signature_logo.png` vjerojatno koristi potpis e-maila s adrese rdd.software, a `.jpg` slike mogu biti povezane izvana | ostavljeno; ukloniti tek kad vlasnik potvrdi da se ne koriste |
+| 13 | ~~Poveznica na politiku privatnosti u traci za kolačiće je relativna~~ | `js/consent.js` | riješeno: apsolutne poveznice po jeziku (`/privacy.html`, `/en/privacy.html`…) | – |
+| 14 | ~~LinkedIn workflow objavljuje i ako članak nije dostupan~~ | `.github/workflows/linkedin.yml` | riješeno: objavljuju se samo dostupni članci, ostali se navode u grešci runa | – |
+| 15 | ~~Ime trake za kolačiće nije prevedeno~~ | `js/consent.js` | riješeno: `aria-label` prema jeziku stranice, mijenja se i na `404.html` | – |
+| 16 | ~~Promjena godine mijenja `lastmod` svih stranica~~ | `tools/build.py` | riješeno: godina u podnožju (`COPYRIGHT_YEAR`) ne računa se kao promjena sadržaja | – |
+| 17 | ~~Pogrešan naslov odjeljka u kodu~~ | `tools/build.py` | riješeno: odjeljci „RSS feeds” i „sitemap” | – |
+| 18 | ~~Ovisnost o Pillowu nije zapisana~~ | `tools/requirements.txt` | riješeno | – |
+| 19 | Rutina koja piše blog članke nije u repozitoriju | zakazani zadatak u Claudeu (claude.ai), izvan repozitorija | radi prema [blog-guide.md](blog-guide.md) i danima iz [blog-schedule.md](blog-schedule.md) (`tools/blog_day.py`); promjene upute za pisanje rade se u `blog-guide.md` | dokumentirano |
+| 20 | ~~Posjetitelj iz Hrvatske dobije engleski kad provjera zemlje ne uspije~~ | `js/i18n.js` | riješeno: prije engleskog provjerava se jezik preglednika | – |
+| 21 | ~~Talijanski iznosi bez točke za tisućice („1000 €”)~~ | `js/estimate.js`, `js/calc-demo.js`, `demo/cleaning/index.html` | riješeno: `useGrouping: 'always'` | – |
+| 22 | ~~Mrvica puta: spajanje riječi samo za `[a-zäöüß]`, oznake unutar riječi postaju razmak~~ | `tools/build.py` (`breadcrumbs`) | riješeno: dodana hrvatska i talijanska slova, samo `<br>` postaje razmak | – |
+| 23 | ~~`linkedin_post.py` traži sažetak i izvan hrvatskog popisa~~ | `tools/linkedin_post.py` (`article`) | riješeno: traži samo u hrvatskom bloku | – |
+| 24 | ~~Alati ne zatvaraju datoteke (`open().read()`)~~ | `tools/*.py` | riješeno: `with open(...)` | – |
+| 25 | ~~Izjava o privatnosti ne spominje privremeni `rdd-estimate`~~ | `src/privacy.html` (2.6) | riješeno: dodan odlomak na sva četiri jezika | – |

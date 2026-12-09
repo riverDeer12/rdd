@@ -14,7 +14,7 @@ const VERSIONS = {
 };
 
 function page(options) {
-    const o = Object.assign({ lang: 'hr', stored: {}, userAgent: 'Mozilla/5.0 Firefox/130.0', country: null,
+    const o = Object.assign({ lang: 'hr', stored: {}, userAgent: 'Mozilla/5.0 Firefox/130.0', country: null, languages: [],
         hreflang: true, search: '', hash: '' }, options);
     const html = h.htmlElement(o.lang, o.htmlAttrs);
     const links = o.hreflang ? Object.entries(VERSIONS).map(([lang, href]) => {
@@ -46,7 +46,7 @@ function page(options) {
     const ctx = h.run('i18n.js', {
         document: document,
         localStorage: storage,
-        navigator: { userAgent: o.userAgent },
+        navigator: { userAgent: o.userAgent, languages: o.languages, language: o.languages[0] },
         location: { search: o.search, hash: o.hash, replace(url) { replaced.push(url); } },
         fetch: fetch,
         AbortController: AbortController,
@@ -134,6 +134,21 @@ test('a failed lookup falls back to English without remembering anything', async
         assert.equal(p.storage.getItem('rdd-lang-geo'), null);
         assert.deepEqual(p.replaced, ['/en/pricing.html']);
     }
+});
+
+test('a failed lookup uses the browser language before English', async () => {
+    const stay = page({ country: new Error('blocked'), languages: ['hr-HR', 'en-US'] });
+    await h.flush();
+    assert.deepEqual(stay.replaced, []);
+    assert.equal(stay.storage.getItem('rdd-lang-geo'), null);
+
+    const de = page({ country: new Error('blocked'), languages: ['fr-FR', 'de-AT'] });
+    await h.flush();
+    assert.deepEqual(de.replaced, ['/de/pricing.html']);
+
+    const other = page({ country: new Error('blocked'), languages: ['fr-FR'] });
+    await h.flush();
+    assert.deepEqual(other.replaced, ['/en/pricing.html']);
 });
 
 test('blocked storage does not break the page', async () => {

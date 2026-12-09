@@ -118,13 +118,15 @@ def set_og_image(page, slug):
 def main(slugs):
     for slug in slugs:
         path = os.path.join(ROOT, 'src', slug + '.html')
-        page = open(path, encoding='utf-8').read()
+        with open(path, encoding='utf-8') as f:
+            page = f.read()
         found = titles(page)
         if set(found) != set(LANGS):
             sys.exit('%s: need <h1 class="article-title" data-lang="xx"> for %s' % (slug, ', '.join(LANGS)))
         for lang in LANGS:
             draw_image(found[lang], os.path.join(ROOT, 'images', 'og', '%s-%s.jpg' % (slug, lang)))
-        open(path, 'w', encoding='utf-8').write(set_og_image(page, slug))
+        with open(path, 'w', encoding='utf-8') as f:
+            f.write(set_og_image(page, slug))
         print('images/og/%s-{%s}.jpg' % (slug, ','.join(LANGS)))
 
 

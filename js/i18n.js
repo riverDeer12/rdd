@@ -62,6 +62,18 @@
         }
     }
 
+    // the browser's own language setting, used when the country lookup fails
+    // (often blocked by ad blockers), so a visitor in Croatia does not land
+    // on the English version just because the lookup did not answer
+    function browserLang() {
+        const list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language];
+        for (let i = 0; i < list.length; i++) {
+            const lang = String(list[i] || '').slice(0, 2).toLowerCase();
+            if (isSupported(lang)) return lang;
+        }
+        return null;
+    }
+
     function isSupported(lang) {
         return SUPPORTED.indexOf(lang) !== -1;
     }
@@ -143,7 +155,7 @@
         html.classList.add('i18n-pending');
         detectFromIp().then(function (lang) {
             if (lang) store(GEO_STORAGE_KEY, lang);
-            if (!goTo(lang || DEFAULT_LANG)) html.classList.remove('i18n-pending');
+            if (!goTo(lang || browserLang() || DEFAULT_LANG)) html.classList.remove('i18n-pending');
         });
     }
 
@@ -180,7 +192,7 @@
             detectFromIp().then(function (detected) {
                 if (detected) store(GEO_STORAGE_KEY, detected);
                 if (!userChose) {
-                    lang = detected || DEFAULT_LANG;
+                    lang = detected || browserLang() || DEFAULT_LANG;
                     if (domReady) applyLang(lang);
                     else html.setAttribute('lang', lang);
                 }

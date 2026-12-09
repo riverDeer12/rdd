@@ -85,6 +85,19 @@ VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link',
 URL_ATTRS = ('href', 'src', 'action', 'poster')
 LANG_ATTRS = r'(?:hr|en|it|de)'
 COPYRIGHT_SCRIPT = '<script>document.write(/\\d{4}/.exec(Date())[0] + ".")</script>'
+# the year that replaces it; ignored when deciding whether a page changed,
+# so the first build of a new year does not mark every page as new in the sitemap
+COPYRIGHT_YEAR = re.compile(r'(Copyright RDD )\d{4}\.')
+
+
+def read_text(path):
+    with open(path, encoding='utf-8') as f:
+        return f.read()
+
+
+def write_text(path, text):
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write(text)
 
 
 # --------------------------------------------------------------------
@@ -333,9 +346,11 @@ def breadcrumbs(out, page, lang):
         raise ValueError('%s: no <h1> for the breadcrumb' % page)
     # the title as one line: "Website-<br>Erstellung. <br>" -> "Website-Erstellung"
     # a hyphen before a lower-case word only splits one word: "Ferien-<br>wohnungen" -> "Ferienwohnungen"
-    raw = re.sub(r'-\s*<br\s*/?>\s*(?=[a-zäöüß])', '', h1.group(1))
+    raw = re.sub(r'-\s*<br\s*/?>\s*(?=[a-zäöüßčćđšžàèéìòù])', '', h1.group(1))
     raw = re.sub(r'(-|&shy;)\s*<br\s*/?>\s*', lambda m: '-' if m.group(1) == '-' else '', raw)
-    name = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', raw))).strip()
+    # a line break separates words; other tags (<em>, <span>) sit inside the text
+    raw = re.sub(r'<br\s*/?>', ' ', raw)
+    name = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', raw))).strip()
     name = re.sub(r'\s+([.,:;!?])', r'\1', name).rstrip('.').replace('\xad', '')
     if page == 'blog.html':
         name = 'Blog'
@@ -423,7 +438,7 @@ def blog_articles(lang):
     path = os.path.join(SRC, 'blog.html')
     if not os.path.exists(path):
         return []
-    blog = open(path, encoding='utf-8').read()
+    blog = read_text(path)
     start = blog.index('<div class="page-body" data-lang="%s">' % lang)
     block = blog[start:blog.index('</ul>', start)]
     return [(slug, title.strip()) for _, slug, title, _ in ITEM.findall(block)]
@@ -476,7 +491,7 @@ def author_links(out, page, lang):
 
 
 # --------------------------------------------------------------------
-# sitemap
+# RSS feeds
 # --------------------------------------------------------------------
 def feed_url(lang):
     return SITE + ('' if lang == DEFAULT_LANG else lang + '/') + 'feed.xml'
@@ -491,7 +506,7 @@ ITEM = re.compile(r'<time datetime="(\d{4}-\d{2}-\d{2})">.*?<h2 class="blog-list
 
 
 def write_feeds():
-    blog = open(os.path.join(SRC, 'blog.html'), encoding='utf-8').read()
+    blog = read_text(os.path.join(SRC, 'blog.html'))
     for lang in LANGS:
         start = blog.index('<div class="page-body" data-lang="%s">' % lang)
         block = blog[start:blog.index('</ul>', start)]
@@ -524,15 +539,18 @@ def write_feeds():
                             feed_url(lang), '\n'.join(items))
         folder = ROOT if lang == DEFAULT_LANG else os.path.join(ROOT, lang)
         path = os.path.join(folder, 'feed.xml')
-        if not os.path.exists(path) or open(path, encoding='utf-8').read() != feed:
-            open(path, 'w', encoding='utf-8').write(feed)
+        if not os.path.exists(path) or read_text(path) != feed:
+            write_text(path, feed)
 
 
+# --------------------------------------------------------------------
+# sitemap
+# --------------------------------------------------------------------
 def write_sitemap(pages, changed):
     path = os.path.join(ROOT, 'sitemap.xml')
     previous = {}
     if os.path.exists(path):
-        old = open(path, encoding='utf-8').read()
+        old = read_text(path)
         for m in re.finditer(r'<loc>([^<]+)</loc>\s*(?:<xhtml:link[^>]*>\s*)*<lastmod>([^<]+)</lastmod>', old):
             previous[m.group(1)] = m.group(2)
     today = datetime.date.today().isoformat()
@@ -554,14 +572,15 @@ def write_sitemap(pages, changed):
             lines.append('        <priority>%s</priority>' % PRIORITY.get(page, '0.6'))
             lines.append('    </url>')
     lines.append('</urlset>')
-    open(path, 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
+    write_text(path, '\n'.join(lines) + '\n')
 
 
 def main():
     pages = sorted(f for f in os.listdir(SRC) if f.endswith('.html'))
     changed = set()
+    written = 0
     for page in pages:
-        text = open(os.path.join(SRC, page), encoding='utf-8').read().replace('\r\n', '\n')
+        text = read_text(os.path.join(SRC, page)).replace('\r\n', '\n')
         for lang in LANGS:
             out = render(text, page, lang, pages)
             # the copyright year, written at build time instead of with document.write
@@ -571,14 +590,16 @@ def main():
             folder = ROOT if lang == DEFAULT_LANG else os.path.join(ROOT, lang)
             os.makedirs(folder, exist_ok=True)
             target = os.path.join(folder, page)
-            old = open(target, encoding='utf-8').read() if os.path.exists(target) else None
+            old = read_text(target) if os.path.exists(target) else None
             if old != out:
-                open(target, 'w', encoding='utf-8').write(out)
-                changed.add((page, lang))
+                write_text(target, out)
+                written += 1
+                if old is None or COPYRIGHT_YEAR.sub(r'\1', old) != COPYRIGHT_YEAR.sub(r'\1', out):
+                    changed.add((page, lang))
     write_sitemap(pages, changed)
     if 'blog.html' in pages:
         write_feeds()
-    print('built %d pages x %d languages, %d files changed' % (len(pages), len(LANGS), len(changed)))
+    print('built %d pages x %d languages, %d files changed' % (len(pages), len(LANGS), written))
 
 
 if __name__ == '__main__':

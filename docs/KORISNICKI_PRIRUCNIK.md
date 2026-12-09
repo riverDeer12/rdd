@@ -71,7 +71,8 @@ prikazuje se jezik iz adrese.
   odabrali npr. engleski, hrvatske poveznice otvarat će vam se na engleskom dok ponovno
   ne kliknete **HR**.
 - Ako se država ne može odrediti (npr. blokator oglasa zaustavi upit ili servis ne odgovori
-  unutar 1,5 sekunde), stranica se otvara na engleskom i pri sljedećem posjetu pokušava ponovno.
+  unutar 1,5 sekunde), stranica se otvara na jeziku vašeg preglednika ako ga ima (hrvatski,
+  engleski, talijanski ili njemački), inače na engleskom, i pri sljedećem posjetu pokušava ponovno.
 - Pri prvom posjetu stranica može na trenutak ostati prazna dok se jezik ne odredi.
 - Demo stranice (vidi niže) imaju vlastiti izbor jezika.
 
@@ -225,7 +226,7 @@ izborniku i svi gumbi **Pošaljite upit** / **Zatražite ponudu** vode ovamo).
 2. Po želji upišite **Tvrtka (neobavezno)**.
 3. Po želji odaberite **Vrsta projekta** (npr. **Web stranica**, **Web trgovina**,
    **Web aplikacija**, **Mobilna aplikacija**, **Softver po mjeri**,
-   **Održavanje i podrška**, **Nešto drugo**).
+   **Održavanje i podrška**, **Još ne znam**, **Nešto drugo**).
 4. Po želji odaberite **Okvirni budžet**: **Još ne znam**, **Do 1.000 €**,
    **1.000 – 3.000 €**, **3.000 – 10.000 €** ili **Više od 10.000 €**.
 5. U **Poruka** ukratko opišite projekt ili pitanje (obavezno).
@@ -326,7 +327,7 @@ vidljivog gumba za RSS; mnogi čitači adresu pronađu sami kad im date adresu b
 - **Apartman Lumen:** stranica apartmana s kalendarom dostupnosti i izračunom cijene po
   sezoni i broju gostiju. Jezici: hrvatski, njemački, talijanski, engleski.
 - **Sjaj Plus:** stranica tvrtke za čišćenje s cijenama po m² i kalkulatorom koji upis
-  prenosi u kontakt obrazac. Jezici: hrvatski, engleski, talijanski.
+  prenosi u kontakt obrazac. Jezici: hrvatski, engleski, talijanski, njemački.
 - **Kalkulator cijene:** vidi [Demo kalkulatora cijene](#demo-kalkulatora-cijene).
 
 1. Kliknite **Otvori demo** uz željeni primjer.
@@ -449,7 +450,7 @@ Za nove članke vrijedi i jednostavnija provjera: članak se pojavio na vrhu str
 **Stranica mi se otvara na pogrešnom jeziku.**
 Kliknite željeni jezik u izborniku (**HR**, **EN**, **IT**, **DE**). Odabir se pamti. Ako se
 na hrvatskoj adresi uvijek otvara engleski, vjerojatno blokator oglasa sprječava određivanje
-države; ručni odabir to rješava.
+države, a preglednik je postavljen na engleski; ručni odabir to rješava.
 
 **Promijenio/la sam temu ili jezik, a sljedeći put je opet staro.**
 Postavke se pamte u pregledniku. U privatnom načinu rada ili ako brišete podatke stranica

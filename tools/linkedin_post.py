@@ -32,16 +32,29 @@ SITE = 'https://rdd.software/'
 API = 'https://api.linkedin.com/rest'
 
 
+def read_text(path):
+    with open(path, encoding='utf-8') as f:
+        return f.read()
+
+
+def write_text(path, text):
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write(text)
+
+
 def article(slug):
-    page = open(os.path.join(ROOT, 'src', slug + '.html'), encoding='utf-8').read()
+    page = read_text(os.path.join(ROOT, 'src', slug + '.html'))
     title = re.search(r'<h1 class="article-title" data-lang="hr">(.*?)</h1>', page, re.S)
     description = re.search(r'data-description-hr="([^"]*)"', page)
     if not title or not description:
         sys.exit('%s: no Croatian title or description' % slug)
     clean = lambda s: html.unescape(re.sub(r'<[^>]+>', '', s)).strip()
     # the short summary from the blog list reads better than the meta description
-    blog = open(os.path.join(ROOT, 'src', 'blog.html'), encoding='utf-8').read()
-    hr = blog[blog.index('<div class="page-body" data-lang="hr">'):]
+    blog = read_text(os.path.join(ROOT, 'src', 'blog.html'))
+    # only the Croatian list, so a missing Croatian entry never picks up another language's excerpt
+    start = blog.index('<div class="page-body" data-lang="hr">')
+    end = blog.find('<div class="page-body" data-lang=', start + 1)
+    hr = blog[start:end if end != -1 else len(blog)]
     excerpt = re.search(r'href="%s\.html">.*?<p class="blog-list__excerpt">(.*?)</p>' % re.escape(slug), hr, re.S)
     return {
         'title': clean(title.group(1)),
@@ -90,7 +103,9 @@ def post_to_linkedin(a, token, org):
     _, init = call('POST', API + '/images?action=initializeUpload', token,
                    {'initializeUploadRequest': {'owner': owner}})
     upload_url, image_urn = init['value']['uploadUrl'], init['value']['image']
-    call('PUT', upload_url, token, raw=open(a['image'], 'rb').read())
+    with open(a['image'], 'rb') as f:
+        image = f.read()
+    call('PUT', upload_url, token, raw=image)
     headers, _ = call('POST', API + '/posts', token, {
         'author': owner,
         'commentary': little_text(post_text(a)),

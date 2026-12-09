@@ -35,8 +35,8 @@
     <link rel="stylesheet" href="css/styles.css?v=5">
     <link rel="stylesheet" href="css/i18n.css?v=8">
     <link rel="stylesheet" href="css/theme.css?v=13">
-    <link rel="stylesheet" href="css/consent.css?v=2">
-    <link rel="stylesheet" href="css/guide.css?v=1">
+    <link rel="stylesheet" href="css/consent.css?v=3">
+    <link rel="stylesheet" href="css/guide.css?v=2">
     <style>
         .s-privacy {
             padding-bottom: var(--vspace-3_5);
@@ -66,9 +66,9 @@
 
     <!-- language (hr / en / it / de) - runs before render so only one language is shown
     ================================================== -->
-    <script src="js/i18n.js?v=2"></script>
+    <script src="js/i18n.js?v=3"></script>
     <!-- light / dark theme - runs before render so the page does not flash -->
-    <script src="js/theme.js"></script>
+    <script src="js/theme.js?v=2"></script>
 
     <!-- favicons
     ================================================== -->
@@ -195,7 +195,7 @@
                 <div class="column lg-12">
 
                 <div class="privacy-text" data-lang="hr">
-                    <p class="privacy-updated">Posljednje ažuriranje: 13. listopada 2026.</p>
+                    <p class="privacy-updated">Posljednje ažuriranje: 9. prosinca 2026.</p>
 
                     <p>
                         Ova izjava objašnjava koje osobne podatke obrađujemo kada posjetite web stranicu
@@ -284,6 +284,12 @@
                         odluku o kolačićima (<code>rdd-consent</code>).
                         Ti podaci ostaju na vašem uređaju, ne šalju se nama ni trećim stranama i možete ih
                         obrisati u postavkama preglednika.
+                    </p>
+                    <p>
+                        Kad koristite okvirni izračun cijene, demo kalkulator ili vodič „Pomoć”, njihov se sažetak
+                        privremeno sprema u pohranu sesije preglednika (sessionStorage, <code>rdd-estimate</code>),
+                        samo da bi se upisao u kontakt obrazac. Kontakt obrazac ga pročita i obriše, a preglednik ga
+                        briše i kad zatvorite karticu. Nama stiže tek ako sami pošaljete upit.
                     </p>
 
                     <h3>3. Primatelji i prijenos izvan EU</h3>
@@ -407,11 +413,11 @@
 
 <!-- Java Script
 ================================================== -->
-<script src="js/plugins.js"></script>
-<script src="js/main.js"></script>
+<script src="js/plugins.js?v=2"></script>
+<script src="js/main.js?v=2"></script>
 <!-- Google Analytics - loaded only after the visitor accepts cookies -->
 <script src="js/guide.js?v=2"></script>
-<script src="js/consent.js?v=2"></script>
+<script src="js/consent.js?v=3"></script>
 
 </body>
 </html>

@@ -9,16 +9,23 @@ pages = [f for f in os.listdir(ROOT) if f.endswith('.html')]
 for lang in ('en', 'it', 'de'):
     pages += [lang + '/' + f for f in os.listdir(os.path.join(ROOT, lang)) if f.endswith('.html')]
 
+
+
+def read_text(path):
+    with open(path, encoding='utf-8') as f:
+        return f.read()
+
+
 ids = {}
 def ids_of(path):
     if path not in ids:
-        ids[path] = set(re.findall(r'\sid="([^"]+)"', open(path, encoding='utf-8').read()))
+        ids[path] = set(re.findall(r'\sid="([^"]+)"', read_text(path)))
     return ids[path]
 
 problems = 0
 for page in sorted(pages):
     path = os.path.join(ROOT, page)
-    text = open(path, encoding='utf-8').read()
+    text = read_text(path)
     urls = re.findall(r'\s(?:href|src)="([^"]*)"', text)
     urls += [u.split()[0] for s in re.findall(r'\ssrcset="([^"]*)"', text) for u in s.split(',') if u.strip()]
     for url in urls:
