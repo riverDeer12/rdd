@@ -74,6 +74,10 @@ PRIORITY = {
     'cleaning-websites.html': '0.7',
     'web-design-rijeka.html': '0.8',
     'apartment-websites.html': '0.7',
+    'restaurant-websites.html': '0.7',
+    'salon-websites.html': '0.7',
+    'tour-rental-websites.html': '0.7',
+    'how-we-work.html': '0.7',
     'demos.html': '0.6',
     'blog.html': '0.7',
     'privacy.html': '0.3',
@@ -318,7 +322,8 @@ def render(text, page, lang, pages):
 # --------------------------------------------------------------------
 CRUMB_HOME = {'hr': 'Početna', 'en': 'Home', 'it': 'Home', 'de': 'Startseite'}
 CRUMB_LABEL = {'hr': 'Putanja', 'en': 'Breadcrumb', 'it': 'Percorso', 'de': 'Navigationspfad'}
-SERVICES = {'web-development.html', 'mobile-apps.html', 'custom-software.html', 'maintenance.html', 'cleaning-websites.html', 'web-design-rijeka.html', 'apartment-websites.html'}
+SERVICES = {'web-development.html', 'mobile-apps.html', 'custom-software.html', 'maintenance.html', 'cleaning-websites.html', 'web-design-rijeka.html', 'apartment-websites.html',
+            'restaurant-websites.html', 'salon-websites.html', 'tour-rental-websites.html'}
 CRUMB_SECTION = {
     'blog': ('blog.html', {'hr': 'Blog', 'en': 'Blog', 'it': 'Blog', 'de': 'Blog'}),
     'services': ('services.html', {'hr': 'Usluge', 'en': 'Services', 'it': 'Servizi', 'de': 'Leistungen'}),

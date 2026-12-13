@@ -47,7 +47,7 @@ nego se na njih upućuje:
 | Ispred hostinga | Cloudflare (DNS, HTTPS, zaglavlja, predmemorija; vidi [cloudflare.md](cloudflare.md)) |
 | Vrsta stranice | statična, bez poslužiteljskog koda i bez baze podataka |
 | Jezici | hrvatski (zadani, bez prefiksa), engleski `en/`, talijanski `it/`, njemački `de/` |
-| Izvori | `src/*.html` (38 stranica, sva četiri jezika u jednoj datoteci) |
+| Izvori | `src/*.html` (42 stranice, sva četiri jezika u jednoj datoteci) |
 | Generator | `tools/build.py` (Python 3, samo standardna biblioteka) |
 | Vanjski servisi | Google Analytics (uz privolu), FormSubmit (kontakt obrazac), Cal.com (rezervacija konzultacija), GeoJS (država iz IP adrese), LinkedIn API, Wikimedia Commons (fotografije za blog) |
 
@@ -163,7 +163,7 @@ računa, pa prvi build u novoj godini ne mijenja `lastmod`. Prioritet iz rječni
 | Stranice | Odjeljak | Poveznica odjeljka |
 | --- | --- | --- |
 | `blog-*.html`, `author.html` | Blog | `blog.html` |
-| skup `SERVICES` (`web-development`, `mobile-apps`, `custom-software`, `maintenance`, `cleaning-websites`, `web-design-rijeka`, `apartment-websites`) | Usluge | `services.html` |
+| skup `SERVICES` (`web-development`, `mobile-apps`, `custom-software`, `maintenance`, `cleaning-websites`, `web-design-rijeka`, `apartment-websites`, `restaurant-websites`, `salon-websites`, `tour-rental-websites`) | Usluge | `services.html` |
 | `*-details.html` | Projekti | `index.html#works` |
 | ostalo | (bez odjeljka) | Početna › stranica |
 
@@ -300,7 +300,8 @@ Sve stranice osim `404.html`, verifikacijske datoteke `googlea…html` i
 | Vrsta | Izvori u `src/` | Napomene |
 | --- | --- | --- |
 | Početna | `index.html` | sekcije `#intro`, `#about`, `#services`, `#works`, `#faq`, `#contact`, `#booking`; jedina s kontakt obrascem i rezervacijom; bez breadcrumba |
-| Usluge | `services.html` (pregled), `web-development.html`, `mobile-apps.html`, `custom-software.html`, `maintenance.html`, `cleaning-websites.html`, `web-design-rijeka.html`, `apartment-websites.html` | breadcrumb Početna › Usluge › …; stil `css/pages.css` |
+| Usluge | `services.html` (pregled), `web-development.html`, `mobile-apps.html`, `custom-software.html`, `maintenance.html`, `cleaning-websites.html`, `web-design-rijeka.html`, `apartment-websites.html`, `restaurant-websites.html`, `salon-websites.html`, `tour-rental-websites.html` | breadcrumb Početna › Usluge › …; stil `css/pages.css`; `services.html` ih nabraja u odjeljku „Za vašu djelatnost” |
+| Suradnja | `how-we-work.html` | koraci suradnje, rokovi i plaćanje prema `terms.html`; poveznica u podnožju (Tvrtka), na početnoj ispod „Kako radimo” i na `services.html`; breadcrumb Početna › Kako radimo |
 | Cijene | `pricing.html` (cjenik + procjena), `price-calculator.html` (demo kalkulatora) | `pricing.html` je ujedno predložak za `tools/new_page.py` |
 | Projekti | `apex-performance-details.html`, `paapica-details.html`, `petro-bulk-details.html`, `pulseboard-details.html`, `reviv-plus-details.html`, `rimap-details.html`, `snow-festival-details.html`, `topple-details.html`, `yufe-details.html` | zaseban predložak i stil `css/project_details_style.css`; build dodaje JSON-LD `CreativeWork`; nemaju `consent.js`, `guide.js`, `main.js` |
 | Blog | `blog.html` (popis), `blog-*.html` (13 članaka), `author.html` | popis u `blog.html` je izvor za RSS, „pročitajte i” i popis na `author.html`; pisanje: [blog-guide.md](blog-guide.md) |

@@ -110,7 +110,7 @@ vaš odabir privremeno se čuva u pregledniku i briše čim se upiše u obrazac.
 **Podnožje** svake glavne stranice ima tri skupine poveznica:
 
 - **Usluge:** **Sve usluge**, **Izrada web stranica**, **Mobilne aplikacije**, **Softver po mjeri**, **Održavanje**, **Cjenik**
-- **Tvrtka:** **O nama**, **Projekti**, **Demo primjeri**, **Blog**, **Kontakt**
+- **Tvrtka:** **O nama**, **Projekti**, **Demo primjeri**, **Kako radimo**, **Blog**, **Kontakt**
 - **Pratite nas:** **LinkedIn** i adresa e-pošte
 
 Ispod su **Izjava o privatnosti**, **Opći uvjeti poslovanja**, **Postavke kolačića** i podaci o obrtu.
@@ -138,8 +138,12 @@ Poveznica **Pogledaj projekt** vodi na stvarnu stranicu ili aplikaciju klijenta.
 
 **Gdje je:** **Sve usluge** u podnožju i **Cjenik** u gornjem izborniku. Svaka glavna usluga
 ima svoju stranicu (**Izrada web stranica**, **Mobilne aplikacije**, **Softver po mjeri**,
-**Održavanje**). Postoje i stranice za posebne djelatnosti: web stranice za apartmane, za
-tvrtke za čišćenje i izrada web stranica u Rijeci.
+**Održavanje**). Postoje i stranice za posebne djelatnosti: web stranice za apartmane, restorane,
+frizerske i kozmetičke salone, izlete i najam, tvrtke za čišćenje te izrada web stranica
+u Rijeci. Sve su navedene na stranici **Sve usluge**, u odjeljku **Za vašu djelatnost**.
+
+Stranica **Kako radimo** (u podnožju, na početnoj ispod koraka suradnje i na stranici
+**Sve usluge**) opisuje šest koraka suradnje, okvirne rokove i način plaćanja.
 
 Na stranici **Cjenik**:
 

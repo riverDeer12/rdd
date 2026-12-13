@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html class="no-js" lang="hr"
+      data-title-hr="Web stranice za frizerske i kozmetičke salone - RDD Software"
+      data-title-en="Websites for hair and beauty salons - RDD Software"
+      data-title-it="Siti web per parrucchieri e centri estetici - RDD Software"
+      data-title-de="Websites für Friseur- und Kosmetiksalons - RDD Software"
+      data-description-hr="Web stranica za salon s cjenikom usluga, galerijom radova i online naručivanjem termina s podsjetnicima. Od 1.000 €. Besplatne konzultacije."
+      data-description-en="A salon website with a service price list, a gallery of your work and online appointment booking with reminders. From €1,000. Free consultation."
+      data-description-it="Sito per saloni con listino dei servizi, galleria dei lavori e prenotazione online degli appuntamenti con promemoria. Da 1.000 €."
+      data-description-de="Salon-Website mit Preisliste, Galerie Ihrer Arbeiten und Online-Terminbuchung mit Erinnerungen. Ab 1.000 €. Kostenlose Beratung.">
+<head>
+
+    <!--- basic page needs
+    ================================================== -->
+    <meta charset="utf-8">
+    <title>Web stranice za frizerske i kozmetičke salone - RDD Software</title>
+
+    <!-- mobile specific metas
+    ================================================== -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Open Graph (for Facebook, LinkedIn, etc.) -->
+    <meta property="og:image" content="https://rdd.software/images/about-photo.jpg"/>
+    <meta property="og:type" content="website"/>
+
+    <!-- CSS
+    ================================================== -->
+    <link rel="preload" href="css/fonts/public-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="css/fonts/dm-serif-display-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/styles.css?v=5">
+    <link rel="stylesheet" href="css/i18n.css?v=8">
+    <link rel="stylesheet" href="css/theme.css?v=13">
+    <link rel="stylesheet" href="css/consent.css?v=3">
+    <link rel="stylesheet" href="css/guide.css?v=2">
+    <link rel="stylesheet" href="css/cta.css?v=2">
+    <link rel="stylesheet" href="css/home.css?v=11">
+    <link rel="stylesheet" href="css/pages.css?v=9">
+
+    <!-- structured data for search engines, one per language -->
+    <script type="application/ld+json" data-lang="hr">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Service",
+                "name": "Web stranice za salone",
+                "description": "Web stranica za salon s cjenikom usluga, galerijom radova i online naručivanjem termina s podsjetnicima. Od 1.000 €. Besplatne konzultacije.",
+                "url": "https://rdd.software/salon-websites.html",
+                "inLanguage": "hr",
+                "serviceType": "Web stranice za salone",
+                "audience": {
+                    "@type": "BusinessAudience",
+                    "name": "Za frizerske i kozmetičke salone"
+                },
+                "provider": {
+                    "@id": "https://rdd.software/#business",
+                    "@type": "ProfessionalService",
+                    "name": "RDD Software",
+                    "url": "https://rdd.software/"
+                },
+                "offers": {
+                    "@type": "Offer",
+                    "priceCurrency": "EUR",
+                    "priceSpecification": {
+                        "@type": "PriceSpecification",
+                        "minPrice": 1000,
+                        "priceCurrency": "EUR"
+                    }
+                }
+            },
+            {
+                "@type": "FAQPage",
+                "inLanguage": "hr",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "Već koristim aplikaciju za naručivanje. Mogu li je zadržati?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Da. Na stranicu stavimo gumb ili ugradimo njezin obrazac, pa klijenti naručuju kao i dosad. Nova stranica ne znači novi sustav."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Hoće li klijenti i dalje zvati?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Neki hoće i to je u redu. Online naručivanje rasterećuje telefon za one koji se radije naručuju sami, osobito izvan radnog vremena."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Smijem li objaviti fotografije klijenata?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Samo uz njihov izričit pristanak, najbolje pisani. I za fotografije bez lica, poput noktiju ili frizure s leđa, isplati se pitati."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Što ako se klijent ne pojavi?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Podsjetnici smanjuju broj propuštenih termina, a pravila otkazivanja stoje na stranici i u potvrdi. Za duže tretmane kao dodatak možemo uvesti predujam karticom."
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+    </script>
+    <script type="application/ld+json" data-lang="en">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Service",
+                "name": "Websites for salons",
+                "description": "A salon website with a service price list, a gallery of your work and online appointment booking with reminders. From €1,000. Free consultation.",
+                "url": "https://rdd.software/en/salon-websites.html",
+                "inLanguage": "en",
+                "serviceType": "Websites for salons",
+                "audience": {
+                    "@type": "BusinessAudience",
+                    "name": "For hair and beauty salons"
+                },
+                "provider": {
+                    "@id": "https://rdd.software/#business",
+                    "@type": "ProfessionalService",
+                    "name": "RDD Software",
+                    "url": "https://rdd.software/"
+                },
+                "offers": {
+                    "@type": "Offer",
+                    "priceCurrency": "EUR",
+                    "priceSpecification": {
+                        "@type": "PriceSpecification",
+                        "minPrice": 1000,
+                        "priceCurrency": "EUR"
+                    }
+                }
+            },
+            {
+                "@type": "FAQPage",
+                "inLanguage": "en",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "I already use a booking app. Can I keep it?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Yes. We put its button on the site or embed its form, so clients book as before. A new website does not mean a new system."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Will clients still call?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Some will, and that is fine. Online booking frees up the phone for those who would rather book themselves, especially outside opening hours."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Can I publish photos of clients?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Only with their explicit consent, ideally in writing. Even for photos without faces, such as nails or a haircut from behind, it is worth asking."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "What if a client does not turn up?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Reminders reduce missed appointments, and the cancellation rules are on the site and in the confirmation. For longer treatments we can add a card deposit as an extra."
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+    </script>
+    <script type="application/ld+json" data-lang="it">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Service",
+                "name": "Siti web per saloni",
+                "description": "Sito per saloni con listino dei servizi, galleria dei lavori e prenotazione online degli appuntamenti con promemoria. Da 1.000 €.",
+                "url": "https://rdd.software/it/salon-websites.html",
+                "inLanguage": "it",
+                "serviceType": "Siti web per saloni",
+                "audience": {
+                    "@type": "BusinessAudience",
+                    "name": "Per parrucchieri ed estetisti"
+                },
+                "provider": {
+                    "@id": "https://rdd.software/#business",
+                    "@type": "ProfessionalService",
+                    "name": "RDD Software",
+                    "url": "https://rdd.software/"
+                },
+                "offers": {
+                    "@type": "Offer",
+                    "priceCurrency": "EUR",
+                    "priceSpecification": {
+                        "@type": "PriceSpecification",
+                        "minPrice": 1000,
+                        "priceCurrency": "EUR"
+                    }
+                }
+            },
+            {
+                "@type": "FAQPage",
+                "inLanguage": "it",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "Uso già un’app di prenotazione. Posso tenerla?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Sì. Mettiamo il suo pulsante sul sito o ne integriamo il modulo, così i clienti prenotano come prima. Un sito nuovo non significa un sistema nuovo."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "I clienti continueranno a chiamare?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Alcuni sì, ed è normale. La prenotazione online libera il telefono per chi preferisce prenotare da solo, soprattutto fuori orario."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Posso pubblicare foto dei clienti?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Solo con il loro consenso esplicito, meglio se scritto. Anche per foto senza volto, come unghie o un taglio visto da dietro, conviene chiedere."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "E se un cliente non si presenta?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "I promemoria riducono gli appuntamenti persi e le regole di disdetta sono sul sito e nella conferma. Per i trattamenti più lunghi possiamo aggiungere un acconto con carta come extra."
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+    </script>
+    <script type="application/ld+json" data-lang="de">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Service",
+                "name": "Websites für Salons",
+                "description": "Salon-Website mit Preisliste, Galerie Ihrer Arbeiten und Online-Terminbuchung mit Erinnerungen. Ab 1.000 €. Kostenlose Beratung.",
+                "url": "https://rdd.software/de/salon-websites.html",
+                "inLanguage": "de",
+                "serviceType": "Websites für Salons",
+                "audience": {
+                    "@type": "BusinessAudience",
+                    "name": "Für Friseur- und Kosmetiksalons"
+                },
+                "provider": {
+                    "@id": "https://rdd.software/#business",
+                    "@type": "ProfessionalService",
+                    "name": "RDD Software",
+                    "url": "https://rdd.software/"
+                },
+                "offers": {
+                    "@type": "Offer",
+                    "priceCurrency": "EUR",
+                    "priceSpecification": {
+                        "@type": "PriceSpecification",
+                        "minPrice": 1000,
+                        "priceCurrency": "EUR"
+                    }
+                }
+            },
+            {
+                "@type": "FAQPage",
+                "inLanguage": "de",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "Ich nutze bereits eine Buchungs-App. Kann ich sie behalten?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Ja. Wir setzen ihren Button auf die Website oder binden ihr Formular ein, sodass Kunden wie bisher buchen. Eine neue Website heißt nicht neues System."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Rufen Kunden trotzdem noch an?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Manche schon, und das ist in Ordnung. Online-Buchung entlastet das Telefon für alle, die lieber selbst buchen, besonders außerhalb der Öffnungszeiten."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Darf ich Fotos von Kunden veröffentlichen?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Nur mit ihrer ausdrücklichen Einwilligung, am besten schriftlich. Auch bei Fotos ohne Gesicht, etwa Nägel oder eine Frisur von hinten, lohnt es sich zu fragen."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Was, wenn ein Kunde nicht erscheint?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Erinnerungen senken die Zahl verpasster Termine, und die Stornoregeln stehen auf der Website und in der Bestätigung. Für längere Behandlungen können wir als Extra eine Anzahlung per Karte einrichten."
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+    </script>
+
+    <!-- language (hr / en / it / de) - runs before render so only one language is shown
+    ================================================== -->
+    <script src="js/i18n.js?v=3"></script>
+    <!-- light / dark theme - runs before render so the page does not flash -->
+    <script src="js/theme.js?v=2"></script>
+
+    <!-- favicons
+    ================================================== -->
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="manifest" href="site.webmanifest">
+</head>
+
+<body id="top">
+
+
+
+
+<!-- # page wrap
+================================================== -->
+<div class="s-pagewrap">
+
+    <div class="circles">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+
+    <!-- ## site header
+    ================================================== -->
+    <header class="s-header">
+
+        <div class="header-mobile">
+            <span class="mobile-home-link"><a href="index.html">RDD.</a></span>
+            <div class="lang-menu">
+                <button type="button" class="lang-menu__toggle" aria-haspopup="true" aria-expanded="false"
+                        aria-label="Jezik: HR" data-aria-label-hr="Jezik: HR" data-aria-label-en="Language: EN" data-aria-label-it="Lingua: IT" data-aria-label-de="Sprache: DE"><span data-lang="hr">HR</span><span data-lang="en">EN</span><span data-lang="it">IT</span><span data-lang="de">DE</span><svg class="lang-menu__chevron" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <div class="lang-switch" role="group" aria-label="Jezik" data-aria-label-hr="Jezik" data-aria-label-en="Language" data-aria-label-it="Lingua" data-aria-label-de="Sprache">
+                    <button type="button" class="lang-switch__btn" data-set-lang="hr"><span class="lang-switch__code">HR</span><span class="lang-switch__name">Hrvatski</span></button>
+                    <span class="lang-switch__sep">/</span>
+                    <button type="button" class="lang-switch__btn" data-set-lang="en"><span class="lang-switch__code">EN</span><span class="lang-switch__name">English</span></button>
+                    <span class="lang-switch__sep">/</span>
+                    <button type="button" class="lang-switch__btn" data-set-lang="it"><span class="lang-switch__code">IT</span><span class="lang-switch__name">Italiano</span></button>
+                    <span class="lang-switch__sep">/</span>
+                    <button type="button" class="lang-switch__btn" data-set-lang="de"><span class="lang-switch__code">DE</span><span class="lang-switch__name">Deutsch</span></button>
+                </div>
+            </div>
+            <button type="button" class="theme-toggle" data-toggle-theme aria-pressed="false"
+                    aria-label="Tamna ili svijetla tema" data-aria-label-hr="Tamna ili svijetla tema" data-aria-label-en="Dark or light theme" data-aria-label-it="Tema scuro o chiaro" data-aria-label-de="Dunkles oder helles Design" title="Tamna ili svijetla tema" data-title-hr="Tamna ili svijetla tema" data-title-en="Dark or light theme" data-title-it="Tema scuro o chiaro" data-title-de="Dunkles oder helles Design">
+                <svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+                <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.6A8.5 8.5 0 0 1 9.4 3.8a8.5 8.5 0 1 0 10.8 10.8z"/></svg>
+            </button>
+            <a class="mobile-menu-toggle" href="#0"><span>Menu</span></a>
+        </div>
+
+        <div class="row wide main-nav-wrap">
+            <nav class="column lg-12 main-nav">
+                <ul>
+                    <li><a href="index.html" class="home-link">RDD.</a></li>
+                    <li><a href="index.html#about"><span data-lang="hr">O nama</span><span data-lang="en">About</span><span data-lang="it">Chi siamo</span><span data-lang="de">Über uns</span></a></li>
+                    <li><a href="index.html#works"><span data-lang="hr">Projekti</span><span data-lang="en">Works</span><span data-lang="it">Progetti</span><span data-lang="de">Projekte</span></a></li>
+                    <li><a href="pricing.html"><span data-lang="hr">Cjenik</span><span data-lang="en">Pricing</span><span data-lang="it">Prezzi</span><span data-lang="de">Preise</span></a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="index.html#contact"><span data-lang="hr">Kontakt</span><span data-lang="en">Say Hello</span><span data-lang="it">Contatti</span><span data-lang="de">Kontakt</span></a></li>
+                    <li class="lang-switch-item">
+                        <div class="lang-switch" role="group" aria-label="Jezik" data-aria-label-hr="Jezik" data-aria-label-en="Language" data-aria-label-it="Lingua" data-aria-label-de="Sprache">
+                            <button type="button" class="lang-switch__btn" data-set-lang="hr"><span class="lang-switch__code">HR</span><span class="lang-switch__name">Hrvatski</span></button>
+                            <span class="lang-switch__sep">/</span>
+                            <button type="button" class="lang-switch__btn" data-set-lang="en"><span class="lang-switch__code">EN</span><span class="lang-switch__name">English</span></button>
+                            <span class="lang-switch__sep">/</span>
+                            <button type="button" class="lang-switch__btn" data-set-lang="it"><span class="lang-switch__code">IT</span><span class="lang-switch__name">Italiano</span></button>
+                            <span class="lang-switch__sep">/</span>
+                            <button type="button" class="lang-switch__btn" data-set-lang="de"><span class="lang-switch__code">DE</span><span class="lang-switch__name">Deutsch</span></button>
+                        </div>
+                    </li>
+                    <li class="theme-toggle-item">
+                        <button type="button" class="theme-toggle" data-toggle-theme aria-pressed="false"
+                                aria-label="Tamna ili svijetla tema" data-aria-label-hr="Tamna ili svijetla tema" data-aria-label-en="Dark or light theme" data-aria-label-it="Tema scuro o chiaro" data-aria-label-de="Dunkles oder helles Design" title="Tamna ili svijetla tema" data-title-hr="Tamna ili svijetla tema" data-title-en="Dark or light theme" data-title-it="Tema scuro o chiaro" data-title-de="Dunkles oder helles Design">
+                            <svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+                            <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.6A8.5 8.5 0 0 1 9.4 3.8a8.5 8.5 0 1 0 10.8 10.8z"/></svg>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+    </header> <!-- end s-header -->
+
+
+    <!-- ## main content
+    ==================================================- -->
+    <main class="s-content">
+
+        <!-- ### intro
+        ================================================== -->
+        <section class="s-intro">
+
+            <div class="row intro-content" style="min-height: 0;">
+
+                <div class="column">
+                    <div class="text-pretitle with-line">
+                        <span data-lang="hr">Za frizerske i kozmetičke salone</span><span data-lang="en">For hair and beauty salons</span><span data-lang="it">Per parrucchieri ed estetisti</span><span data-lang="de">Für Friseur- und Kosmetiksalons</span>
+                    </div>
+
+                    <h1 class="text-huge-title" data-lang="hr">
+                        Web stranice <br>
+                        za frizerske <br>
+                        i kozmetičke salone. <br>
+                    </h1>
+                    <h1 class="text-huge-title" data-lang="en">
+                        Websites <br>
+                        for hair and <br>
+                        beauty salons. <br>
+                    </h1>
+                    <h1 class="text-huge-title" data-lang="it">
+                        Siti web <br>
+                        per parrucchieri <br>
+                        e centri estetici. <br>
+                    </h1>
+                    <h1 class="text-huge-title" data-lang="de">
+                        Websites <br>
+                        für Friseur- und <br>
+                        Kosmetiksalons. <br>
+                    </h1>
+                </div>
+
+            </div>
+
+        </section> <!-- end s-intro -->
+
+
+        <!-- ### salon-websites
+        ================================================== -->
+        <section class="s-page target-section">
+
+            <div class="row">
+                <div class="column lg-12">
+
+                    <div class="page-body" data-lang="hr">
+                        <p class="page-lead">Dok radite, ne možete se javljati na telefon. A klijenti se žele naručiti kad njima odgovara, često navečer. Stranica s cjenikom i online naručivanjem prima rezervacije i kad ste zauzeti, pa manje prekidate posao, a raspored se puni sam.</p>
+
+                        <div class="intro-cta">
+                            <a href="index.html#booking" class="btn btn--primary">Rezervirajte besplatne konzultacije</a>
+                            <a href="index.html#contact" class="btn btn--stroke">Zatražite ponudu</a>
+                        </div>
+
+                        <h2>Što stranica ima</h2>
+                        <ul class="feature-grid">
+                            <li>
+                                <h3>Online naručivanje</h3>
+                                <p>Klijent odabire uslugu, osobu i slobodan termin. Termin stiže u vaš kalendar, a klijent dobiva potvrdu e-mailom.</p>
+                            </li>
+                            <li>
+                                <h3>Podsjetnici</h3>
+                                <p>Automatski podsjetnik dan prije termina smanjuje propuštene dolaske, a klijent u njemu može otkazati ili promijeniti termin.</p>
+                            </li>
+                            <li>
+                                <h3>Cjenik usluga</h3>
+                                <p>Sve usluge s trajanjem i cijenom, složene po vrstama. Kad promijenite cijene, mijenja se na jednom mjestu.</p>
+                            </li>
+                            <li>
+                                <h3>Galerija radova</h3>
+                                <p>Frizure, nokti, šminka i tretmani u velikim fotografijama, objavljeni uz pristanak klijenata.</p>
+                            </li>
+                            <li>
+                                <h3>Tim i radno vrijeme</h3>
+                                <p>Tko radi koje usluge i kada, s fotografijama tima, da se klijent naruči kod osobe koju želi.</p>
+                            </li>
+                            <li>
+                                <h3>Lokalno na Googleu</h3>
+                                <p>Osnovna optimizacija za vaš kvart i grad i pomoć oko Google Business profila, da vas nađu kad traže salon u blizini.</p>
+                            </li>
+                        </ul>
+
+                        <h2>Cijena</h2>
+                        <table class="price-table">
+                            <thead><tr><th>Stavka</th><th>Cijena</th></tr></thead>
+                            <tbody>
+                            <tr><td>Web stranica s cjenikom usluga, galerijom, timom i do 4 jezika, postavljanje i objava (2–4 tjedna)</td><td class="price-table__price">od 1.000&nbsp;€</td></tr>
+                            <tr><td><a href="maintenance.html">Održavanje</a>: hosting, ažuriranja, promjene cjenika i radnog vremena, do 3 manja zahvata mjesečno</td><td class="price-table__price">od 50&nbsp;€ / mj.</td></tr>
+                            <tr><td>Dodatno: online naručivanje s podsjetnicima, poklon bonovi, plaćanje karticom</td><td class="price-table__price">u ponudi</td></tr>
+                            </tbody>
+                        </table>
+                        <p class="page-note">Cijene su konačne jer obrt nije u sustavu PDV-a. Točan iznos dobivate u pisanoj ponudi, ovisno o broju usluga, djelatnika, jezika i dodataka.</p>
+
+                        <h2>Česta pitanja</h2>
+                        <div class="faq">
+                            <details class="faq__item">
+                                <summary class="faq__question">Već koristim aplikaciju za naručivanje. Mogu li je zadržati?</summary>
+                                <div class="faq__answer"><p>Da. Na stranicu stavimo gumb ili ugradimo njezin obrazac, pa klijenti naručuju kao i dosad. Nova stranica ne znači novi sustav.</p></div>
+                            </details>
+                            <details class="faq__item">
+                                <summary class="faq__question">Hoće li klijenti i dalje zvati?</summary>
+                                <div class="faq__answer"><p>Neki hoće i to je u redu. Online naručivanje rasterećuje telefon za one koji se radije naručuju sami, osobito izvan radnog vremena.</p></div>
+                            </details>
+                            <details class="faq__item">
+                                <summary class="faq__question">Smijem li objaviti fotografije klijenata?</summary>
+                                <div class="faq__answer"><p>Samo uz njihov izričit pristanak, najbolje pisani. I za fotografije bez lica, poput noktiju ili frizure s leđa, isplati se pitati.</p></div>
+                            </details>
+                            <details class="faq__item">
+                                <summary class="faq__question">Što ako se klijent ne pojavi?</summary>
+                                <div class="faq__answer"><p>Podsjetnici smanjuju broj propuštenih termina, a pravila otkazivanja stoje na stranici i u potvrdi. Za duže tretmane kao dodatak možemo uvesti predujam karticom.</p></div>
+                            </details>
+                        </div>
+
+                        <h2>Pročitajte i</h2>
+                        <ul class="page-related">
+                            <li><a href="web-development.html">Izrada web stranica i web trgovina &rarr;</a></li>
+                            <li><a href="maintenance.html">Paketi održavanja: što je uključeno &rarr;</a></li>
+                            <li><a href="blog-gdpr-cookies.html">GDPR i kolačići za web stranicu male tvrtke &rarr;</a></li>
+                            <li><a href="how-we-work.html">Kako radimo: od prvog razgovora do objave &rarr;</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="page-body" data-lang="en">
+                        <p class="page-lead">While you work you cannot answer the phone, and clients want to book when it suits them, often in the evening. A website with your prices and online booking takes appointments even when you are busy, so you are interrupted less and your schedule fills itself.</p>
+
+                        <div class="intro-cta">
+                            <a href="index.html#booking" class="btn btn--primary">Book a free consultation</a>
+                            <a href="index.html#contact" class="btn btn--stroke">Request a quote</a>
+                        </div>
+
+                        <h2>What the website includes</h2>
+                        <ul class="feature-grid">
+                            <li>
+                                <h3>Online booking</h3>
+                                <p>Clients choose the service, the person and a free slot. The appointment goes into your calendar and the client gets an email confirmation.</p>
+                            </li>
+                            <li>
+                                <h3>Reminders</h3>
+                                <p>An automatic reminder the day before cuts no-shows, and clients can cancel or move the appointment from it.</p>
+                            </li>
+                            <li>
+                                <h3>Service price list</h3>
+                                <p>Every service with its duration and price, grouped by type. When prices change, you change them in one place.</p>
+                            </li>
+                            <li>
+                                <h3>Gallery of your work</h3>
+                                <p>Hair, nails, make-up and treatments in large photos, published with your clients’ consent.</p>
+                            </li>
+                            <li>
+                                <h3>Team and opening hours</h3>
+                                <p>Who does which services and when, with team photos, so clients can book with the person they want.</p>
+                            </li>
+                            <li>
+                                <h3>Local on Google</h3>
+                                <p>Basic optimisation for your neighbourhood and town and help with your Google Business profile, so people find you when they search for a salon nearby.</p>
+                            </li>
+                        </ul>
+
+                        <h2>Price</h2>
+                        <table class="price-table">
+                            <thead><tr><th>Item</th><th>Price</th></tr></thead>
+                            <tbody>
+                            <tr><td>Website with a service price list, gallery, team and up to 4 languages, set-up and launch (2–4 weeks)</td><td class="price-table__price">from €1,000</td></tr>
+                            <tr><td><a href="maintenance.html">Maintenance</a>: hosting, updates, price and opening hours changes, up to 3 small changes a month</td><td class="price-table__price">from €50 / month</td></tr>
+                            <tr><td>Extras: online booking with reminders, gift vouchers, card payment</td><td class="price-table__price">in the offer</td></tr>
+                            </tbody>
+                        </table>
+                        <p class="page-note">Prices are final because we are not registered for VAT. You get the exact amount in a written offer, depending on the number of services, staff, languages and extras.</p>
+
+                        <h2>Frequently asked questions</h2>
+                        <div class="faq">
+                            <details class="faq__item">
+                                <summary class="faq__question">I already use a booking app. Can I keep it?</summary>
+                                <div class="faq__answer"><p>Yes. We put its button on the site or embed its form, so clients book as before. A new website does not mean a new system.</p></div>
+                            </details>
+                            <details class="faq__item">
+                                <summary class="faq__question">Will clients still call?</summary>
+                                <div class="faq__answer"><p>Some will, and that is fine. Online booking frees up the phone for those who would rather book themselves, especially outside opening hours.</p></div>
+                            </details>
+                            <details class="faq__item">
+                                <summary class="faq__question">Can I publish photos of clients?</summary>
+                                <div class="faq__answer"><p>Only with their explicit consent, ideally in writing. Even for photos without faces, such as nails or a haircut from behind, it is worth asking.</p></div>
+                            </details>
+                            <details class="faq__item">
+                                <summary class="faq__question">What if a client does not turn up?</summary>
+                                <div class="faq__answer"><p>Reminders reduce missed appointments, and the cancellation rules are on the site and in the confirmation. For longer treatments we can add a card deposit as an extra.</p></div>
+                            </details>
+                        </div>
+
+                        <h2>Read next</h2>
+                        <ul class="page-related">
+                            <li><a href="web-development.html">Website &amp; online shop development &rarr;</a></li>
+                            <li><a href="maintenance.html">Maintenance packages: what is included &rarr;</a></li>
+                            <li><a href="blog-gdpr-cookies.html">GDPR and cookies for a small business website &rarr;</a></li>
+                            <li><a href="how-we-work.html">How we work: from the first call to launch &rarr;</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="page-body" data-lang="it">
+                        <p class="page-lead">Mentre lavori non puoi rispondere al telefono, e i clienti vogliono prenotare quando fa comodo a loro, spesso la sera. Un sito con listino e prenotazione online raccoglie appuntamenti anche quando sei occupato, così ti interrompi meno e l’agenda si riempie da sola.</p>
+
+                        <div class="intro-cta">
+                            <a href="index.html#booking" class="btn btn--primary">Prenota una consulenza gratuita</a>
+                            <a href="index.html#contact" class="btn btn--stroke">Richiedi un preventivo</a>
+                        </div>
+
+                        <h2>Cosa include il sito</h2>
+                        <ul class="feature-grid">
+                            <li>
+                                <h3>Prenotazione online</h3>
+                                <p>Il cliente sceglie il servizio, la persona e un orario libero. L’appuntamento entra nel tuo calendario e il cliente riceve una conferma via e-mail.</p>
+                            </li>
+                            <li>
+                                <h3>Promemoria</h3>
+                                <p>Un promemoria automatico il giorno prima riduce le assenze, e da lì il cliente può disdire o spostare l’appuntamento.</p>
+                            </li>
+                            <li>
+                                <h3>Listino dei servizi</h3>
+                                <p>Tutti i servizi con durata e prezzo, raggruppati per tipo. Quando cambi i prezzi, li cambi in un solo posto.</p>
+                            </li>
+                            <li>
+                                <h3>Galleria dei lavori</h3>
+                                <p>Acconciature, unghie, trucco e trattamenti in foto grandi, pubblicate con il consenso dei clienti.</p>
+                            </li>
+                            <li>
+                                <h3>Team e orari</h3>
+                                <p>Chi fa quali servizi e quando, con le foto del team, così il cliente prenota con la persona che preferisce.</p>
+                            </li>
+                            <li>
+                                <h3>Locale su Google</h3>
+                                <p>Ottimizzazione di base per il tuo quartiere e la tua città e aiuto con il profilo Google Business, così ti trovano quando cercano un salone vicino.</p>
+                            </li>
+                        </ul>
+
+                        <h2>Prezzo</h2>
+                        <table class="price-table">
+                            <thead><tr><th>Voce</th><th>Prezzo</th></tr></thead>
+                            <tbody>
+                            <tr><td>Sito web con listino dei servizi, galleria, team e fino a 4 lingue, configurazione e pubblicazione (2–4 settimane)</td><td class="price-table__price">da 1.000&nbsp;€</td></tr>
+                            <tr><td><a href="maintenance.html">Manutenzione</a>: hosting, aggiornamenti, modifiche di listino e orari, fino a 3 piccoli interventi al mese</td><td class="price-table__price">da 50&nbsp;€ / mese</td></tr>
+                            <tr><td>Extra: prenotazione online con promemoria, buoni regalo, pagamento con carta</td><td class="price-table__price">nell’offerta</td></tr>
+                            </tbody>
+                        </table>
+                        <p class="page-note">I prezzi sono finali perché non siamo soggetti a IVA. L’importo esatto è nell’offerta scritta, in base al numero di servizi, collaboratori, lingue ed extra.</p>
+
+                        <h2>Domande frequenti</h2>
+                        <div class="faq">
+                            <details class="faq__item">
+                                <summary class="faq__question">Uso già un’app di prenotazione. Posso tenerla?</summary>
+                                <div class="faq__answer"><p>Sì. Mettiamo il suo pulsante sul sito o ne integriamo il modulo, così i clienti prenotano come prima. Un sito nuovo non significa un sistema nuovo.</p></div>
+                            </details>
+                            <details class="faq__item">
+                                <summary class="faq__question">I clienti continueranno a chiamare?</summary>
+                                <div class="faq__answer"><p>Alcuni sì, ed è normale. La prenotazione online libera il telefono per chi preferisce prenotare da solo, soprattutto fuori orario.</p></div>
+                            </details>
+                            <details class="faq__item">
+                                <summary class="faq__question">Posso pubblicare foto dei clienti?</summary>
+                                <div class="faq__answer"><p>Solo con il loro consenso esplicito, meglio se scritto. Anche per foto senza volto, come unghie o un taglio visto da dietro, conviene chiedere.</p></div>
+                            </details>
+                            <details class="faq__item">
+                                <summary class="faq__question">E se un cliente non si presenta?</summary>
+                                <div class="faq__answer"><p>I promemoria riducono gli appuntamenti persi e le regole di disdetta sono sul sito e nella conferma. Per i trattamenti più lunghi possiamo aggiungere un acconto con carta come extra.</p></div>
+                            </details>
+                        </div>
+
+                        <h2>Leggi anche</h2>
+                        <ul class="page-related">
+                            <li><a href="web-development.html">Realizzazione di siti web e negozi online &rarr;</a></li>
+                            <li><a href="maintenance.html">Pacchetti di manutenzione: cosa è incluso &rarr;</a></li>
+                            <li><a href="blog-gdpr-cookies.html">GDPR e cookie per il sito di una piccola impresa &rarr;</a></li>
+                            <li><a href="how-we-work.html">Come lavoriamo: dal primo colloquio al lancio &rarr;</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="page-body" data-lang="de">
+                        <p class="page-lead">Während Sie arbeiten, können Sie nicht ans Telefon gehen, und Kunden möchten buchen, wann es ihnen passt, oft am Abend. Eine Website mit Preisliste und Online-Buchung nimmt Termine an, auch wenn Sie beschäftigt sind. So werden Sie seltener unterbrochen und der Kalender füllt sich von selbst.</p>
+
+                        <div class="intro-cta">
+                            <a href="index.html#booking" class="btn btn--primary">Kostenlose Beratung buchen</a>
+                            <a href="index.html#contact" class="btn btn--stroke">Angebot anfordern</a>
+                        </div>
+
+                        <h2>Was die Website enthält</h2>
+                        <ul class="feature-grid">
+                            <li>
+                                <h3>Online-Terminbuchung</h3>
+                                <p>Kunden wählen Leistung, Person und freien Termin. Der Termin landet in Ihrem Kalender, und der Kunde erhält eine Bestätigung per E-Mail.</p>
+                            </li>
+                            <li>
+                                <h3>Erinnerungen</h3>
+                                <p>Eine automatische Erinnerung am Vortag senkt die Zahl verpasster Termine, und Kunden können darüber absagen oder verschieben.</p>
+                            </li>
+                            <li>
+                                <h3>Preisliste</h3>
+                                <p>Alle Leistungen mit Dauer und Preis, nach Art geordnet. Wenn sich Preise ändern, ändern Sie sie an einer Stelle.</p>
+                            </li>
+                            <li>
+                                <h3>Galerie Ihrer Arbeiten</h3>
+                                <p>Frisuren, Nägel, Make-up und Behandlungen in großen Fotos, veröffentlicht mit Einwilligung Ihrer Kunden.</p>
+                            </li>
+                            <li>
+                                <h3>Team und Öffnungszeiten</h3>
+                                <p>Wer welche Leistungen wann anbietet, mit Teamfotos, damit Kunden bei der gewünschten Person buchen.</p>
+                            </li>
+                            <li>
+                                <h3>Lokal bei Google</h3>
+                                <p>Grundlegende Optimierung für Ihr Viertel und Ihre Stadt und Hilfe beim Google-Unternehmensprofil, damit man Sie bei der Suche nach einem Salon in der Nähe findet.</p>
+                            </li>
+                        </ul>
+
+                        <h2>Preis</h2>
+                        <table class="price-table">
+                            <thead><tr><th>Leistung</th><th>Preis</th></tr></thead>
+                            <tbody>
+                            <tr><td>Website mit Preisliste, Galerie, Team und bis zu 4 Sprachen, Einrichtung und Veröffentlichung (2–4 Wochen)</td><td class="price-table__price">ab 1.000&nbsp;€</td></tr>
+                            <tr><td><a href="maintenance.html">Wartung</a>: Hosting, Updates, Änderungen von Preisen und Öffnungszeiten, bis zu 3 kleine Änderungen pro Monat</td><td class="price-table__price">ab 50&nbsp;€ / Monat</td></tr>
+                            <tr><td>Extras: Online-Terminbuchung mit Erinnerungen, Geschenkgutscheine, Kartenzahlung</td><td class="price-table__price">im Angebot</td></tr>
+                            </tbody>
+                        </table>
+                        <p class="page-note">Die Preise sind Endpreise, da wir nicht umsatzsteuerpflichtig sind. Den genauen Betrag erhalten Sie im schriftlichen Angebot, je nach Anzahl der Leistungen, Mitarbeitenden, Sprachen und Extras.</p>
+
+                        <h2>Häufige Fragen</h2>
+                        <div class="faq">
+                            <details class="faq__item">
+                                <summary class="faq__question">Ich nutze bereits eine Buchungs-App. Kann ich sie behalten?</summary>
+                                <div class="faq__answer"><p>Ja. Wir setzen ihren Button auf die Website oder binden ihr Formular ein, sodass Kunden wie bisher buchen. Eine neue Website heißt nicht neues System.</p></div>
+                            </details>
+                            <details class="faq__item">
+                                <summary class="faq__question">Rufen Kunden trotzdem noch an?</summary>
+                                <div class="faq__answer"><p>Manche schon, und das ist in Ordnung. Online-Buchung entlastet das Telefon für alle, die lieber selbst buchen, besonders außerhalb der Öffnungszeiten.</p></div>
+                            </details>
+                            <details class="faq__item">
+                                <summary class="faq__question">Darf ich Fotos von Kunden veröffentlichen?</summary>
+                                <div class="faq__answer"><p>Nur mit ihrer ausdrücklichen Einwilligung, am besten schriftlich. Auch bei Fotos ohne Gesicht, etwa Nägel oder eine Frisur von hinten, lohnt es sich zu fragen.</p></div>
+                            </details>
+                            <details class="faq__item">
+                                <summary class="faq__question">Was, wenn ein Kunde nicht erscheint?</summary>
+                                <div class="faq__answer"><p>Erinnerungen senken die Zahl verpasster Termine, und die Stornoregeln stehen auf der Website und in der Bestätigung. Für längere Behandlungen können wir als Extra eine Anzahlung per Karte einrichten.</p></div>
+                            </details>
+                        </div>
+
+                        <h2>Weiterlesen</h2>
+                        <ul class="page-related">
+                            <li><a href="web-development.html">Website- und Onlineshop-Erstellung &rarr;</a></li>
+                            <li><a href="maintenance.html">Wartungspakete: was enthalten ist &rarr;</a></li>
+                            <li><a href="blog-gdpr-cookies.html">DSGVO und Cookies für kleine Unternehmen &rarr;</a></li>
+                            <li><a href="how-we-work.html">So arbeiten wir: vom ersten Gespräch zum Launch &rarr;</a></li>
+                        </ul>
+                    </div>
+
+                    <section class="project-cta">
+                        <h2 class="project-cta__title"><span data-lang="hr">Imate projekt na umu?</span><span data-lang="en">Have a project in mind?</span><span data-lang="it">Hai un progetto in mente?</span><span data-lang="de">Haben Sie ein Projekt geplant?</span></h2>
+                        <p class="project-cta__text"><span data-lang="hr">Javite nam se i besplatno ćemo procijeniti opseg i cijenu vašeg projekta.</span><span data-lang="en">Get in touch and we will estimate the scope and price of your project free of charge.</span><span data-lang="it">Contattaci e stimeremo gratuitamente portata e prezzo del tuo progetto.</span><span data-lang="de">Melden Sie sich, und wir schätzen Umfang und Preis Ihres Projekts kostenlos ein.</span></p>
+                        <div class="project-cta__actions">
+                            <a class="project-cta__btn project-cta__btn--primary" href="index.html#contact"><span data-lang="hr">Pošaljite upit</span><span data-lang="en">Send an enquiry</span><span data-lang="it">Invia una richiesta</span><span data-lang="de">Anfrage senden</span></a>
+                            <a class="project-cta__btn" href="index.html#booking"><span data-lang="hr">Rezervirajte konzultacije</span><span data-lang="en">Book a consultation</span><span data-lang="it">Prenota una consulenza</span><span data-lang="de">Beratung buchen</span></a>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+        </section> <!-- end s-page -->
+
+    </main> <!-- end s-content -->
+
+
+    <!-- ## footer
+    ================================================== -->
+    <footer class="s-footer">
+
+        <div class="footer-circles" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <div class="row ss-footer-nav-row">
+            <div class="column">
+                <nav class="ss-footer-nav" aria-label="RDD Software" data-aria-label-hr="Podnožje" data-aria-label-en="Footer" data-aria-label-it="Piè di pagina" data-aria-label-de="Fußzeile">
+                    <div class="ss-footer-nav__group">
+                        <h2 class="ss-footer-nav__title"><span data-lang="hr">Usluge</span><span data-lang="en">Services</span><span data-lang="it">Servizi</span><span data-lang="de">Leistungen</span></h2>
+                        <ul>
+                            <li><a href="services.html"><span data-lang="hr">Sve usluge</span><span data-lang="en">All services</span><span data-lang="it">Tutti i servizi</span><span data-lang="de">Alle Leistungen</span></a></li>
+                            <li><a href="web-development.html"><span data-lang="hr">Izrada web stranica</span><span data-lang="en">Website development</span><span data-lang="it">Realizzazione siti web</span><span data-lang="de">Website-Erstellung</span></a></li>
+                            <li><a href="mobile-apps.html"><span data-lang="hr">Mobilne aplikacije</span><span data-lang="en">Mobile apps</span><span data-lang="it">App mobile</span><span data-lang="de">Mobile Apps</span></a></li>
+                            <li><a href="custom-software.html"><span data-lang="hr">Softver po mjeri</span><span data-lang="en">Custom software</span><span data-lang="it">Software su misura</span><span data-lang="de">Individuelle Software</span></a></li>
+                            <li><a href="maintenance.html"><span data-lang="hr">Održavanje</span><span data-lang="en">Maintenance</span><span data-lang="it">Manutenzione</span><span data-lang="de">Wartung</span></a></li>
+                            <li><a href="pricing.html"><span data-lang="hr">Cjenik</span><span data-lang="en">Pricing</span><span data-lang="it">Prezzi</span><span data-lang="de">Preise</span></a></li>
+                        </ul>
+                    </div>
+                    <div class="ss-footer-nav__group">
+                        <h2 class="ss-footer-nav__title"><span data-lang="hr">Tvrtka</span><span data-lang="en">Company</span><span data-lang="it">Azienda</span><span data-lang="de">Unternehmen</span></h2>
+                        <ul>
+                            <li><a href="index.html#about"><span data-lang="hr">O nama</span><span data-lang="en">About us</span><span data-lang="it">Chi siamo</span><span data-lang="de">Über uns</span></a></li>
+                            <li><a href="index.html#works"><span data-lang="hr">Projekti</span><span data-lang="en">Projects</span><span data-lang="it">Progetti</span><span data-lang="de">Projekte</span></a></li>
+                            <li><a href="demos.html"><span data-lang="hr">Demo primjeri</span><span data-lang="en">Demos</span><span data-lang="it">Demo</span><span data-lang="de">Demos</span></a></li>
+                            <li><a href="how-we-work.html"><span data-lang="hr">Kako radimo</span><span data-lang="en">How we work</span><span data-lang="it">Come lavoriamo</span><span data-lang="de">So arbeiten wir</span></a></li>
+                            <li><a href="blog.html">Blog</a></li>
+                            <li><a href="index.html#contact"><span data-lang="hr">Kontakt</span><span data-lang="en">Contact</span><span data-lang="it">Contatti</span><span data-lang="de">Kontakt</span></a></li>
+                        </ul>
+                    </div>
+                    <div class="ss-footer-nav__group">
+                        <h2 class="ss-footer-nav__title"><span data-lang="hr">Pratite nas</span><span data-lang="en">Follow us</span><span data-lang="it">Seguici</span><span data-lang="de">Folgen Sie uns</span></h2>
+                        <ul>
+                            <li><a href="https://www.linkedin.com/company/106879536/" target="_blank" rel="noopener noreferrer"><svg class="ss-footer-nav__icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></li>
+                            <li><a href="mailto:info@rdd.software">info@rdd.software</a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="column ss-copyright">
+                <span>© Copyright RDD <script>document.write(/\d{4}/.exec(Date())[0] + ".")</script></span>
+                <span><a href="privacy.html" data-lang="hr">Izjava o privatnosti</a><a href="privacy.html" data-lang="en">Privacy Policy</a><a href="privacy.html" data-lang="it">Informativa sulla privacy</a><a href="privacy.html" data-lang="de">Datenschutzerklärung</a></span>
+                <span><a href="terms.html" data-lang="hr">Opći uvjeti poslovanja</a><a href="terms.html" data-lang="en">Terms and Conditions</a><a href="terms.html" data-lang="it">Condizioni generali</a><a href="terms.html" data-lang="de">AGB</a></span>
+                <span><a href="#0" data-consent-open data-lang="hr">Postavke kolačića</a><a href="#0" data-consent-open data-lang="en">Cookie settings</a><a href="#0" data-consent-open data-lang="it">Impostazioni cookie</a><a href="#0" data-consent-open data-lang="de">Cookie-Einstellungen</a></span>
+            </div>
+
+            <div class="ss-go-top">
+                <a class="smoothscroll" title="Na vrh" data-title-hr="Na vrh" data-title-en="Back to top" data-title-it="Torna su" data-title-de="Nach oben" aria-label="Na vrh" data-aria-label-hr="Na vrh" data-aria-label-en="Back to top" data-aria-label-it="Torna su" data-aria-label-de="Nach oben" href="#top">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill-rule="evenodd" clip-rule="evenodd">
+                        <path d="M11 2.206l-6.235 7.528-.765-.645 7.521-9 7.479 9-.764.646-6.236-7.53v21.884h-1v-21.883z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="column">
+                <p class="ss-legal">R.D.D., obrt za računalno programiranje, vl. Milan Trbojević &middot; Mihovilići 2b, 51000 Rijeka &middot; OIB 09887105714 &middot; <span data-lang="hr">upisan u Obrtni registar, MBO 98224476</span><span data-lang="en">registered in the Croatian Register of Crafts, MBO 98224476</span><span data-lang="it">iscritto al Registro croato dell'artigianato, MBO 98224476</span><span data-lang="de">eingetragen im kroatischen Gewerberegister, MBO 98224476</span> &middot; <span data-lang="hr">nije u sustavu PDV-a</span><span data-lang="en">not registered for VAT</span><span data-lang="it">non soggetto a IVA</span><span data-lang="de">nicht umsatzsteuerpflichtig</span> &middot; <a href="mailto:info@rdd.software">info@rdd.software</a></p>
+            </div>
+        </div>
+
+    </footer> <!-- end s-footer -->
+
+</div> <!-- end -s-pagewrap -->
+
+
+<!-- Java Script
+================================================== -->
+<script src="js/plugins.js?v=2"></script>
+<script src="js/main.js?v=2"></script>
+<!-- Google Analytics - loaded only after the visitor accepts cookies -->
+<script src="js/sticky-cta.js?v=2"></script>
+<script src="js/guide.js?v=2"></script>
+<script src="js/consent.js?v=3"></script>
+
+</body>
+</html>

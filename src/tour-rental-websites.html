@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html class="no-js" lang="hr"
+      data-title-hr="Web stranice za izlete, najam brodica i vozila - RDD Software"
+      data-title-en="Websites for tours, boat and vehicle rentals - RDD Software"
+      data-title-it="Siti web per escursioni e noleggio barche e veicoli - RDD Software"
+      data-title-de="Websites für Ausflüge, Boots- und Fahrzeugvermietung - RDD Software"
+      data-description-hr="Web stranica za izlete i najam s cijenama po sezoni, kalendarom slobodnih termina i rezervacijom bez provizije, na 4 jezika. Od 1.000 €."
+      data-description-en="A website for tours and rentals with seasonal prices, an availability calendar and commission-free booking, in 4 languages. From €1,000."
+      data-description-it="Sito per escursioni e noleggi con prezzi stagionali, calendario delle disponibilità e prenotazioni senza commissioni, in 4 lingue. Da 1.000 €."
+      data-description-de="Website für Ausflüge und Vermietung mit Saisonpreisen, Belegungskalender und provisionsfreier Buchung, in 4 Sprachen. Ab 1.000 €.">
+<head>
+
+    <!--- basic page needs
+    ================================================== -->
+    <meta charset="utf-8">
+    <title>Web stranice za izlete, najam brodica i vozila - RDD Software</title>
+
+    <!-- mobile specific metas
+    ================================================== -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Open Graph (for Facebook, LinkedIn, etc.) -->
+    <meta property="og:image" content="https://rdd.software/images/about-photo.jpg"/>
+    <meta property="og:type" content="website"/>
+
+    <!-- CSS
+    ================================================== -->
+    <link rel="preload" href="css/fonts/public-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="css/fonts/dm-serif-display-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/styles.css?v=5">
+    <link rel="stylesheet" href="css/i18n.css?v=8">
+    <link rel="stylesheet" href="css/theme.css?v=13">
+    <link rel="stylesheet" href="css/consent.css?v=3">
+    <link rel="stylesheet" href="css/guide.css?v=2">
+    <link rel="stylesheet" href="css/cta.css?v=2">
+    <link rel="stylesheet" href="css/home.css?v=11">
+    <link rel="stylesheet" href="css/pages.css?v=9">
+
+    <!-- structured data for search engines, one per language -->
+    <script type="application/ld+json" data-lang="hr">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Service",
+                "name": "Web stranice za izlete i najam",
+                "description": "Web stranica za izlete i najam s cijenama po sezoni, kalendarom slobodnih termina i rezervacijom bez provizije, na 4 jezika. Od 1.000 €.",
+                "url": "https://rdd.software/tour-rental-websites.html",
+                "inLanguage": "hr",
+                "serviceType": "Web stranice za izlete i najam",
+                "audience": {
+                    "@type": "BusinessAudience",
+                    "name": "Za izlete i najam"
+                },
+                "provider": {
+                    "@id": "https://rdd.software/#business",
+                    "@type": "ProfessionalService",
+                    "name": "RDD Software",
+                    "url": "https://rdd.software/"
+                },
+                "offers": {
+                    "@type": "Offer",
+                    "priceCurrency": "EUR",
+                    "priceSpecification": {
+                        "@type": "PriceSpecification",
+                        "minPrice": 1000,
+                        "priceCurrency": "EUR"
+                    }
+                }
+            },
+            {
+                "@type": "FAQPage",
+                "inLanguage": "hr",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "Prodajem i preko platformi za izlete. Treba li mi stranica?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Da, uz njih. Novi gosti vas i dalje nalaze na platformama, a oni koji vas nađu na Googleu, preko preporuke ili se vraćaju rezerviraju izravno, bez provizije."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Što kad je loše vrijeme?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Pravila za otkazivanje zbog vremena stoje na stranici i u potvrdi rezervacije, pa gost unaprijed zna dobiva li povrat ili novi termin."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Imam više brodica ili vozila. Kako to izgleda?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Svako dobiva svoju stranicu s fotografijama, cijenama i kalendarom, a na popisu ih gost može usporediti po kapacitetu i cijeni."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Mogu li primati plaćanje karticom?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Da, kao dodatak, preko pružatelja kartičnog plaćanja. Novac stiže izravno na vaš račun, a mi ga nikad ne držimo."
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+    </script>
+    <script type="application/ld+json" data-lang="en">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Service",
+                "name": "Websites for tours and rentals",
+                "description": "A website for tours and rentals with seasonal prices, an availability calendar and commission-free booking, in 4 languages. From €1,000.",
+                "url": "https://rdd.software/en/tour-rental-websites.html",
+                "inLanguage": "en",
+                "serviceType": "Websites for tours and rentals",
+                "audience": {
+                    "@type": "BusinessAudience",
+                    "name": "For tours and rentals"
+                },
+                "provider": {
+                    "@id": "https://rdd.software/#business",
+                    "@type": "ProfessionalService",
+                    "name": "RDD Software",
+                    "url": "https://rdd.software/"
+                },
+                "offers": {
+                    "@type": "Offer",
+                    "priceCurrency": "EUR",
+                    "priceSpecification": {
+                        "@type": "PriceSpecification",
+                        "minPrice": 1000,
+                        "priceCurrency": "EUR"
+                    }
+                }
+            },
+            {
+                "@type": "FAQPage",
+                "inLanguage": "en",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "I also sell through tour platforms. Do I need a website?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Yes, alongside them. New guests still find you on the platforms, while those who find you on Google, through a recommendation or come back book directly, without commission."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "What about bad weather?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "The rules for weather cancellations are on the site and in the booking confirmation, so guests know in advance whether they get a refund or a new date."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "I have several boats or vehicles. How does that look?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Each gets its own page with photos, prices and a calendar, and guests can compare them by capacity and price on the list."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Can I take card payments?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Yes, as an extra, through a card payment provider. The money goes straight to your account and never passes through us."
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+    </script>
+    <script type="application/ld+json" data-lang="it">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Service",
+                "name": "Siti web per escursioni e noleggi",
+                "description": "Sito per escursioni e noleggi con prezzi stagionali, calendario delle disponibilità e prenotazioni senza commissioni, in 4 lingue. Da 1.000 €.",
+                "url": "https://rdd.software/it/tour-rental-websites.html",
+                "inLanguage": "it",
+                "serviceType": "Siti web per escursioni e noleggi",
+                "audience": {
+                    "@type": "BusinessAudience",
+                    "name": "Per escursioni e noleggi"
+                },
+                "provider": {
+                    "@id": "https://rdd.software/#business",
+                    "@type": "ProfessionalService",
+                    "name": "RDD Software",
+                    "url": "https://rdd.software/"
+                },
+                "offers": {
+                    "@type": "Offer",
+                    "priceCurrency": "EUR",
+                    "priceSpecification": {
+                        "@type": "PriceSpecification",
+                        "minPrice": 1000,
+                        "priceCurrency": "EUR"
+                    }
+                }
+            },
+            {
+                "@type": "FAQPage",
+                "inLanguage": "it",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "Vendo anche tramite piattaforme di escursioni. Mi serve un sito?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Sì, insieme a loro. I nuovi ospiti ti trovano ancora sulle piattaforme, mentre chi ti trova su Google, tramite passaparola o ritorna prenota direttamente, senza commissioni."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "E in caso di maltempo?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Le regole di cancellazione per maltempo sono sul sito e nella conferma della prenotazione, così l’ospite sa in anticipo se riceve un rimborso o una nuova data."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Ho più barche o veicoli. Come funziona?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Ognuno ha la sua pagina con foto, prezzi e calendario, e nell’elenco l’ospite può confrontarli per capienza e prezzo."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Posso ricevere pagamenti con carta?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Sì, come extra, tramite un fornitore di pagamenti con carta. Il denaro arriva direttamente sul tuo conto e non passa mai da noi."
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+    </script>
+    <script type="application/ld+json" data-lang="de">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Service",
+                "name": "Websites für Ausflüge und Vermietung",
+                "description": "Website für Ausflüge und Vermietung mit Saisonpreisen, Belegungskalender und provisionsfreier Buchung, in 4 Sprachen. Ab 1.000 €.",
+                "url": "https://rdd.software/de/tour-rental-websites.html",
+                "inLanguage": "de",
+                "serviceType": "Websites für Ausflüge und Vermietung",
+                "audience": {
+                    "@type": "BusinessAudience",
+                    "name": "Für Ausflüge und Vermietung"
+                },
+                "provider": {
+                    "@id": "https://rdd.software/#business",
+                    "@type": "ProfessionalService",
+                    "name": "RDD Software",
+                    "url": "https://rdd.software/"
+                },
+                "offers": {
+                    "@type": "Offer",
+                    "priceCurrency": "EUR",
+                    "priceSpecification": {
+                        "@type": "PriceSpecification",
+                        "minPrice": 1000,
+                        "priceCurrency": "EUR"
+                    }
+                }
+            },
+            {
+                "@type": "FAQPage",
+                "inLanguage": "de",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "Ich verkaufe auch über Ausflugsplattformen. Brauche ich eine Website?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Ja, zusätzlich. Neue Gäste finden Sie weiterhin auf den Plattformen, während Gäste über Google, Empfehlungen oder Stammgäste direkt und ohne Provision buchen."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Was gilt bei schlechtem Wetter?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Die Regeln für wetterbedingte Absagen stehen auf der Website und in der Buchungsbestätigung, sodass Gäste vorher wissen, ob sie eine Erstattung oder einen neuen Termin bekommen."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Ich habe mehrere Boote oder Fahrzeuge. Wie sieht das aus?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Jedes bekommt eine eigene Seite mit Fotos, Preisen und Kalender, und in der Übersicht können Gäste sie nach Kapazität und Preis vergleichen."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Kann ich Kartenzahlungen annehmen?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Ja, als Extra, über einen Anbieter für Kartenzahlungen. Das Geld geht direkt auf Ihr Konto und läuft nie über uns."
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+    </script>
+
+    <!-- language (hr / en / it / de) - runs before render so only one language is shown
+    ================================================== -->
+    <script src="js/i18n.js?v=3"></script>
+    <!-- light / dark theme - runs before render so the page does not flash -->
+    <script src="js/theme.js?v=2"></script>
+
+    <!-- favicons
+    ================================================== -->
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="manifest" href="site.webmanifest">
+</head>
+
+<body id="top">
+
+
+
+
+<!-- # page wrap
+================================================== -->
+<div class="s-pagewrap">
+
+    <div class="circles">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+
+    <!-- ## site header
+    ================================================== -->
+    <header class="s-header">
+
+        <div class="header-mobile">
+            <span class="mobile-home-link"><a href="index.html">RDD.</a></span>
+            <div class="lang-menu">
+                <button type="button" class="lang-menu__toggle" aria-haspopup="true" aria-expanded="false"
+                        aria-label="Jezik: HR" data-aria-label-hr="Jezik: HR" data-aria-label-en="Language: EN" data-aria-label-it="Lingua: IT" data-aria-label-de="Sprache: DE"><span data-lang="hr">HR</span><span data-lang="en">EN</span><span data-lang="it">IT</span><span data-lang="de">DE</span><svg class="lang-menu__chevron" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <div class="lang-switch" role="group" aria-label="Jezik" data-aria-label-hr="Jezik" data-aria-label-en="Language" data-aria-label-it="Lingua" data-aria-label-de="Sprache">
+                    <button type="button" class="lang-switch__btn" data-set-lang="hr"><span class="lang-switch__code">HR</span><span class="lang-switch__name">Hrvatski</span></button>
+                    <span class="lang-switch__sep">/</span>
+                    <button type="button" class="lang-switch__btn" data-set-lang="en"><span class="lang-switch__code">EN</span><span class="lang-switch__name">English</span></button>
+                    <span class="lang-switch__sep">/</span>
+                    <button type="button" class="lang-switch__btn" data-set-lang="it"><span class="lang-switch__code">IT</span><span class="lang-switch__name">Italiano</span></button>
+                    <span class="lang-switch__sep">/</span>
+                    <button type="button" class="lang-switch__btn" data-set-lang="de"><span class="lang-switch__code">DE</span><span class="lang-switch__name">Deutsch</span></button>
+                </div>
+            </div>
+            <button type="button" class="theme-toggle" data-toggle-theme aria-pressed="false"
+                    aria-label="Tamna ili svijetla tema" data-aria-label-hr="Tamna ili svijetla tema" data-aria-label-en="Dark or light theme" data-aria-label-it="Tema scuro o chiaro" data-aria-label-de="Dunkles oder helles Design" title="Tamna ili svijetla tema" data-title-hr="Tamna ili svijetla tema" data-title-en="Dark or light theme" data-title-it="Tema scuro o chiaro" data-title-de="Dunkles oder helles Design">
+                <svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+                <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.6A8.5 8.5 0 0 1 9.4 3.8a8.5 8.5 0 1 0 10.8 10.8z"/></svg>
+            </button>
+            <a class="mobile-menu-toggle" href="#0"><span>Menu</span></a>
+        </div>
+
+        <div class="row wide main-nav-wrap">
+            <nav class="column lg-12 main-nav">
+                <ul>
+                    <li><a href="index.html" class="home-link">RDD.</a></li>
+                    <li><a href="index.html#about"><span data-lang="hr">O nama</span><span data-lang="en">About</span><span data-lang="it">Chi siamo</span><span data-lang="de">Über uns</span></a></li>
+                    <li><a href="index.html#works"><span data-lang="hr">Projekti</span><span data-lang="en">Works</span><span data-lang="it">Progetti</span><span data-lang="de">Projekte</span></a></li>
+                    <li><a href="pricing.html"><span data-lang="hr">Cjenik</span><span data-lang="en">Pricing</span><span data-lang="it">Prezzi</span><span data-lang="de">Preise</span></a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="index.html#contact"><span data-lang="hr">Kontakt</span><span data-lang="en">Say Hello</span><span data-lang="it">Contatti</span><span data-lang="de">Kontakt</span></a></li>
+                    <li class="lang-switch-item">
+                        <div class="lang-switch" role="group" aria-label="Jezik" data-aria-label-hr="Jezik" data-aria-label-en="Language" data-aria-label-it="Lingua" data-aria-label-de="Sprache">
+                            <button type="button" class="lang-switch__btn" data-set-lang="hr"><span class="lang-switch__code">HR</span><span class="lang-switch__name">Hrvatski</span></button>
+                            <span class="lang-switch__sep">/</span>
+                            <button type="button" class="lang-switch__btn" data-set-lang="en"><span class="lang-switch__code">EN</span><span class="lang-switch__name">English</span></button>
+                            <span class="lang-switch__sep">/</span>
+                            <button type="button" class="lang-switch__btn" data-set-lang="it"><span class="lang-switch__code">IT</span><span class="lang-switch__name">Italiano</span></button>
+                            <span class="lang-switch__sep">/</span>
+                            <button type="button" class="lang-switch__btn" data-set-lang="de"><span class="lang-switch__code">DE</span><span class="lang-switch__name">Deutsch</span></button>
+                        </div>
+                    </li>
+                    <li class="theme-toggle-item">
+                        <button type="button" class="theme-toggle" data-toggle-theme aria-pressed="false"
+                                aria-label="Tamna ili svijetla tema" data-aria-label-hr="Tamna ili svijetla tema" data-aria-label-en="Dark or light theme" data-aria-label-it="Tema scuro o chiaro" data-aria-label-de="Dunkles oder helles Design" title="Tamna ili svijetla tema" data-title-hr="Tamna ili svijetla tema" data-title-en="Dark or light theme" data-title-it="Tema scuro o chiaro" data-title-de="Dunkles oder helles Design">
+                            <svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+                            <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.6A8.5 8.5 0 0 1 9.4 3.8a8.5 8.5 0 1 0 10.8 10.8z"/></svg>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+    </header> <!-- end s-header -->
+
+
+    <!-- ## main content
+    ==================================================- -->
+    <main class="s-content">
+
+        <!-- ### intro
+        ================================================== -->
+        <section class="s-intro">
+
+            <div class="row intro-content" style="min-height: 0;">
+
+                <div class="column">
+                    <div class="text-pretitle with-line">
+                        <span data-lang="hr">Za izlete i najam</span><span data-lang="en">For tours and rentals</span><span data-lang="it">Per escursioni e noleggi</span><span data-lang="de">Für Ausflüge und Vermietung</span>
+                    </div>
+
+                    <h1 class="text-huge-title" data-lang="hr">
+                        Web stranice <br>
+                        za izlete <br>
+                        i najam. <br>
+                    </h1>
+                    <h1 class="text-huge-title" data-lang="en">
+                        Websites <br>
+                        for tours <br>
+                        and rentals. <br>
+                    </h1>
+                    <h1 class="text-huge-title" data-lang="it">
+                        Siti web <br>
+                        per escursioni <br>
+                        e noleggi. <br>
+                    </h1>
+                    <h1 class="text-huge-title" data-lang="de">
+                        Websites <br>
+                        für Ausflüge <br>
+                        und Vermietung. <br>
+                    </h1>
+                </div>
+
+            </div>
+
+        </section> <!-- end s-intro -->
+
+
+        <!-- ### tour-rental-websites
+        ================================================== -->
+        <section class="s-page target-section">
+
+            <div class="row">
+                <div class="column lg-12">
+
+                    <div class="page-body" data-lang="hr">
+                        <p class="page-lead">Izlet brodom, najam brodice, skutera, bicikla ili automobila: gosti biraju na mobitelu, često dan ranije ili istog jutra. Ako na vašoj stranici odmah vide ponudu, cijenu i slobodne termine na svom jeziku, rezervirat će kod vas, bez posrednika i provizije.</p>
+
+                        <div class="intro-cta">
+                            <a href="index.html#booking" class="btn btn--primary">Rezervirajte besplatne konzultacije</a>
+                            <a href="index.html#contact" class="btn btn--stroke">Zatražite ponudu</a>
+                        </div>
+
+                        <h2>Što stranica ima</h2>
+                        <ul class="feature-grid">
+                            <li>
+                                <h3>Ponuda s cijenama</h3>
+                                <p>Svaki izlet ili vozilo na svojoj stranici: fotografije, trajanje ili kapacitet, što je uključeno i cijena po sezoni.</p>
+                            </li>
+                            <li>
+                                <h3>Slobodni termini</h3>
+                                <p>Kalendar za svaki izlet ili vozilo pokazuje što je slobodno. Zauzete termine upisujete sami ili ih povežemo s vašim sustavom.</p>
+                            </li>
+                            <li>
+                                <h3>Rezervacija bez provizije</h3>
+                                <p>Upit s datumom, brojem osoba i cijenom stiže vama na e-mail. Kao dodatak, gost može odmah platiti predujam karticom.</p>
+                            </li>
+                            <li>
+                                <h3>Na jezicima vaših gostiju</h3>
+                                <p>Hrvatski, engleski, talijanski i njemački, a po potrebi i drugi jezici. Gost stranicu otvara na svom jeziku.</p>
+                            </li>
+                            <li>
+                                <h3>Mjesto polaska i karta</h3>
+                                <p>Točno mjesto polaska ili preuzimanja, upute i karta, da gost stigne na vrijeme i ne zove vas da pita gdje ste.</p>
+                            </li>
+                            <li>
+                                <h3>Jasni uvjeti</h3>
+                                <p>Depozit, potrebne dozvole, što je uključeno i što se događa kod lošeg vremena, napisano jednostavno na svakom jeziku.</p>
+                            </li>
+                        </ul>
+
+                        <h2>Cijena</h2>
+                        <table class="price-table">
+                            <thead><tr><th>Stavka</th><th>Cijena</th></tr></thead>
+                            <tbody>
+                            <tr><td>Web stranica s ponudom, cijenama po sezoni, kalendarom slobodnih termina, upitom za rezervaciju i do 4 jezika, postavljanje i objava (2–4 tjedna)</td><td class="price-table__price">od 1.000&nbsp;€</td></tr>
+                            <tr><td><a href="maintenance.html">Održavanje</a>: hosting, ažuriranja, promjene cijena i termina, do 3 manja zahvata mjesečno</td><td class="price-table__price">od 50&nbsp;€ / mj.</td></tr>
+                            <tr><td>Dodatno: online plaćanje predujma ili cijele rezervacije, povezivanje s vašim sustavom za rezervacije</td><td class="price-table__price">u ponudi</td></tr>
+                            </tbody>
+                        </table>
+                        <p class="page-note">Cijene su konačne jer obrt nije u sustavu PDV-a. Točan iznos dobivate u pisanoj ponudi, ovisno o broju izleta ili vozila, jezika i dodataka.</p>
+
+                        <h2>Česta pitanja</h2>
+                        <div class="faq">
+                            <details class="faq__item">
+                                <summary class="faq__question">Prodajem i preko platformi za izlete. Treba li mi stranica?</summary>
+                                <div class="faq__answer"><p>Da, uz njih. Novi gosti vas i dalje nalaze na platformama, a oni koji vas nađu na Googleu, preko preporuke ili se vraćaju rezerviraju izravno, bez provizije.</p></div>
+                            </details>
+                            <details class="faq__item">
+                                <summary class="faq__question">Što kad je loše vrijeme?</summary>
+                                <div class="faq__answer"><p>Pravila za otkazivanje zbog vremena stoje na stranici i u potvrdi rezervacije, pa gost unaprijed zna dobiva li povrat ili novi termin.</p></div>
+                            </details>
+                            <details class="faq__item">
+                                <summary class="faq__question">Imam više brodica ili vozila. Kako to izgleda?</summary>
+                                <div class="faq__answer"><p>Svako dobiva svoju stranicu s fotografijama, cijenama i kalendarom, a na popisu ih gost može usporediti po kapacitetu i cijeni.</p></div>
+                            </details>
+                            <details class="faq__item">
+                                <summary class="faq__question">Mogu li primati plaćanje karticom?</summary>
+                                <div class="faq__answer"><p>Da, kao dodatak, preko pružatelja kartičnog plaćanja. Novac stiže izravno na vaš račun, a mi ga nikad ne držimo.</p></div>
+                            </details>
+                        </div>
+
+                        <h2>Pročitajte i</h2>
+                        <ul class="page-related">
+                            <li><a href="apartment-websites.html">Web stranice za apartmane &rarr;</a></li>
+                            <li><a href="web-development.html">Izrada web stranica i web trgovina &rarr;</a></li>
+                            <li><a href="maintenance.html">Paketi održavanja: što je uključeno &rarr;</a></li>
+                            <li><a href="how-we-work.html">Kako radimo: od prvog razgovora do objave &rarr;</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="page-body" data-lang="en">
+                        <p class="page-lead">A boat trip, or renting a boat, scooter, bike or car: guests choose on their phone, often the day before or that same morning. If your website shows them the offer, price and free dates straight away, in their language, they book with you, with no middleman and no commission.</p>
+
+                        <div class="intro-cta">
+                            <a href="index.html#booking" class="btn btn--primary">Book a free consultation</a>
+                            <a href="index.html#contact" class="btn btn--stroke">Request a quote</a>
+                        </div>
+
+                        <h2>What the website includes</h2>
+                        <ul class="feature-grid">
+                            <li>
+                                <h3>Your offer with prices</h3>
+                                <p>Each tour or vehicle on its own page: photos, duration or capacity, what is included and the price by season.</p>
+                            </li>
+                            <li>
+                                <h3>Free dates</h3>
+                                <p>A calendar for each tour or vehicle shows what is free. You mark booked dates yourself or we connect them to your system.</p>
+                            </li>
+                            <li>
+                                <h3>Commission-free booking</h3>
+                                <p>A request with the date, number of people and price reaches you by email. As an extra, guests can pay a deposit by card straight away.</p>
+                            </li>
+                            <li>
+                                <h3>In your guests' languages</h3>
+                                <p>Croatian, English, Italian and German, plus other languages if you need them. Guests open the site in their own language.</p>
+                            </li>
+                            <li>
+                                <h3>Meeting point and map</h3>
+                                <p>The exact departure or pick-up point, directions and a map, so guests arrive on time and do not call to ask where you are.</p>
+                            </li>
+                            <li>
+                                <h3>Clear terms</h3>
+                                <p>Deposit, required licences, what is included and what happens in bad weather, written simply in every language.</p>
+                            </li>
+                        </ul>
+
+                        <h2>Price</h2>
+                        <table class="price-table">
+                            <thead><tr><th>Item</th><th>Price</th></tr></thead>
+                            <tbody>
+                            <tr><td>Website with your offer, seasonal prices, availability calendar, booking request and up to 4 languages, set-up and launch (2–4 weeks)</td><td class="price-table__price">from €1,000</td></tr>
+                            <tr><td><a href="maintenance.html">Maintenance</a>: hosting, updates, price and date changes, up to 3 small changes a month</td><td class="price-table__price">from €50 / month</td></tr>
+                            <tr><td>Extras: online payment of a deposit or the full booking, connecting your booking system</td><td class="price-table__price">in the offer</td></tr>
+                            </tbody>
+                        </table>
+                        <p class="page-note">Prices are final because we are not registered for VAT. You get the exact amount in a written offer, depending on the number of tours or vehicles, languages and extras.</p>
+
+                        <h2>Frequently asked questions</h2>
+                        <div class="faq">
+                            <details class="faq__item">
+                                <summary class="faq__question">I also sell through tour platforms. Do I need a website?</summary>
+                                <div class="faq__answer"><p>Yes, alongside them. New guests still find you on the platforms, while those who find you on Google, through a recommendation or come back book directly, without commission.</p></div>
+                            </details>
+                            <details class="faq__item">
+                                <summary class="faq__question">What about bad weather?</summary>
+                                <div class="faq__answer"><p>The rules for weather cancellations are on the site and in the booking confirmation, so guests know in advance whether they get a refund or a new date.</p></div>
+                            </details>
+                            <details class="faq__item">
+                                <summary class="faq__question">I have several boats or vehicles. How does that look?</summary>
+                                <div class="faq__answer"><p>Each gets its own page with photos, prices and a calendar, and guests can compare them by capacity and price on the list.</p></div>
+                            </details>
+                            <details class="faq__item">
+                                <summary class="faq__question">Can I take card payments?</summary>
+                                <div class="faq__answer"><p>Yes, as an extra, through a card payment provider. The money goes straight to your account and never passes through us.</p></div>
+                            </details>
+                        </div>
+
+                        <h2>Read next</h2>
+                        <ul class="page-related">
+                            <li><a href="apartment-websites.html">Websites for holiday apartments &rarr;</a></li>
+                            <li><a href="web-development.html">Website &amp; online shop development &rarr;</a></li>
+                            <li><a href="maintenance.html">Maintenance packages: what is included &rarr;</a></li>
+                            <li><a href="how-we-work.html">How we work: from the first call to launch &rarr;</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="page-body" data-lang="it">
+                        <p class="page-lead">Una gita in barca, o il noleggio di una barca, uno scooter, una bici o un’auto: gli ospiti scelgono sul telefono, spesso il giorno prima o la mattina stessa. Se il tuo sito mostra subito offerta, prezzo e date libere nella loro lingua, prenotano da te, senza intermediari né commissioni.</p>
+
+                        <div class="intro-cta">
+                            <a href="index.html#booking" class="btn btn--primary">Prenota una consulenza gratuita</a>
+                            <a href="index.html#contact" class="btn btn--stroke">Richiedi un preventivo</a>
+                        </div>
+
+                        <h2>Cosa include il sito</h2>
+                        <ul class="feature-grid">
+                            <li>
+                                <h3>L’offerta con i prezzi</h3>
+                                <p>Ogni escursione o veicolo ha la sua pagina: foto, durata o capienza, cosa è incluso e il prezzo per stagione.</p>
+                            </li>
+                            <li>
+                                <h3>Date libere</h3>
+                                <p>Un calendario per ogni escursione o veicolo mostra cosa è libero. Le date occupate le segni tu o le colleghiamo al tuo sistema.</p>
+                            </li>
+                            <li>
+                                <h3>Prenotazioni senza commissioni</h3>
+                                <p>La richiesta con data, numero di persone e prezzo ti arriva via e-mail. Come extra, l’ospite può pagare subito un acconto con carta.</p>
+                            </li>
+                            <li>
+                                <h3>Nelle lingue dei tuoi ospiti</h3>
+                                <p>Croato, inglese, italiano e tedesco, e altre lingue se servono. Gli ospiti aprono il sito nella loro lingua.</p>
+                            </li>
+                            <li>
+                                <h3>Punto di partenza e mappa</h3>
+                                <p>Il punto esatto di partenza o di ritiro, indicazioni e mappa, così l’ospite arriva puntuale e non ti chiama per chiedere dove sei.</p>
+                            </li>
+                            <li>
+                                <h3>Condizioni chiare</h3>
+                                <p>Cauzione, patenti richieste, cosa è incluso e cosa succede in caso di maltempo, scritto in modo semplice in ogni lingua.</p>
+                            </li>
+                        </ul>
+
+                        <h2>Prezzo</h2>
+                        <table class="price-table">
+                            <thead><tr><th>Voce</th><th>Prezzo</th></tr></thead>
+                            <tbody>
+                            <tr><td>Sito web con offerta, prezzi stagionali, calendario delle disponibilità, richiesta di prenotazione e fino a 4 lingue, configurazione e pubblicazione (2–4 settimane)</td><td class="price-table__price">da 1.000&nbsp;€</td></tr>
+                            <tr><td><a href="maintenance.html">Manutenzione</a>: hosting, aggiornamenti, modifiche di prezzi e date, fino a 3 piccoli interventi al mese</td><td class="price-table__price">da 50&nbsp;€ / mese</td></tr>
+                            <tr><td>Extra: pagamento online dell’acconto o dell’intera prenotazione, collegamento del tuo sistema di prenotazione</td><td class="price-table__price">nell’offerta</td></tr>
+                            </tbody>
+                        </table>
+                        <p class="page-note">I prezzi sono finali perché non siamo soggetti a IVA. L’importo esatto è nell’offerta scritta, in base al numero di escursioni o veicoli, lingue ed extra.</p>
+
+                        <h2>Domande frequenti</h2>
+                        <div class="faq">
+                            <details class="faq__item">
+                                <summary class="faq__question">Vendo anche tramite piattaforme di escursioni. Mi serve un sito?</summary>
+                                <div class="faq__answer"><p>Sì, insieme a loro. I nuovi ospiti ti trovano ancora sulle piattaforme, mentre chi ti trova su Google, tramite passaparola o ritorna prenota direttamente, senza commissioni.</p></div>
+                            </details>
+                            <details class="faq__item">
+                                <summary class="faq__question">E in caso di maltempo?</summary>
+                                <div class="faq__answer"><p>Le regole di cancellazione per maltempo sono sul sito e nella conferma della prenotazione, così l’ospite sa in anticipo se riceve un rimborso o una nuova data.</p></div>
+                            </details>
+                            <details class="faq__item">
+                                <summary class="faq__question">Ho più barche o veicoli. Come funziona?</summary>
+                                <div class="faq__answer"><p>Ognuno ha la sua pagina con foto, prezzi e calendario, e nell’elenco l’ospite può confrontarli per capienza e prezzo.</p></div>
+                            </details>
+                            <details class="faq__item">
+                                <summary class="faq__question">Posso ricevere pagamenti con carta?</summary>
+                                <div class="faq__answer"><p>Sì, come extra, tramite un fornitore di pagamenti con carta. Il denaro arriva direttamente sul tuo conto e non passa mai da noi.</p></div>
+                            </details>
+                        </div>
+
+                        <h2>Leggi anche</h2>
+                        <ul class="page-related">
+                            <li><a href="apartment-websites.html">Siti per appartamenti turistici &rarr;</a></li>
+                            <li><a href="web-development.html">Realizzazione di siti web e negozi online &rarr;</a></li>
+                            <li><a href="maintenance.html">Pacchetti di manutenzione: cosa è incluso &rarr;</a></li>
+                            <li><a href="how-we-work.html">Come lavoriamo: dal primo colloquio al lancio &rarr;</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="page-body" data-lang="de">
+                        <p class="page-lead">Eine Bootstour oder die Miete von Boot, Roller, Fahrrad oder Auto: Gäste wählen auf dem Handy, oft am Vortag oder am selben Morgen. Zeigt Ihre Website sofort Angebot, Preis und freie Termine in ihrer Sprache, buchen sie bei Ihnen, ohne Vermittler und ohne Provision.</p>
+
+                        <div class="intro-cta">
+                            <a href="index.html#booking" class="btn btn--primary">Kostenlose Beratung buchen</a>
+                            <a href="index.html#contact" class="btn btn--stroke">Angebot anfordern</a>
+                        </div>
+
+                        <h2>Was die Website enthält</h2>
+                        <ul class="feature-grid">
+                            <li>
+                                <h3>Ihr Angebot mit Preisen</h3>
+                                <p>Jeder Ausflug und jedes Fahrzeug auf einer eigenen Seite: Fotos, Dauer oder Kapazität, Leistungen und Preis je Saison.</p>
+                            </li>
+                            <li>
+                                <h3>Freie Termine</h3>
+                                <p>Ein Kalender je Ausflug oder Fahrzeug zeigt, was frei ist. Belegte Termine tragen Sie selbst ein, oder wir binden Ihr System an.</p>
+                            </li>
+                            <li>
+                                <h3>Buchung ohne Provision</h3>
+                                <p>Die Anfrage mit Datum, Personenzahl und Preis kommt per E-Mail zu Ihnen. Als Extra zahlen Gäste gleich eine Anzahlung per Karte.</p>
+                            </li>
+                            <li>
+                                <h3>In den Sprachen Ihrer Gäste</h3>
+                                <p>Kroatisch, Englisch, Italienisch und Deutsch, bei Bedarf auch weitere Sprachen. Gäste öffnen die Seite in ihrer eigenen Sprache.</p>
+                            </li>
+                            <li>
+                                <h3>Treffpunkt und Karte</h3>
+                                <p>Der genaue Abfahrts- oder Abholort, Wegbeschreibung und Karte, damit Gäste pünktlich da sind und nicht anrufen müssen.</p>
+                            </li>
+                            <li>
+                                <h3>Klare Bedingungen</h3>
+                                <p>Kaution, nötige Führerscheine, Leistungen und was bei schlechtem Wetter gilt, einfach erklärt in jeder Sprache.</p>
+                            </li>
+                        </ul>
+
+                        <h2>Preis</h2>
+                        <table class="price-table">
+                            <thead><tr><th>Leistung</th><th>Preis</th></tr></thead>
+                            <tbody>
+                            <tr><td>Website mit Angebot, Saisonpreisen, Belegungskalender, Buchungsanfrage und bis zu 4 Sprachen, Einrichtung und Veröffentlichung (2–4 Wochen)</td><td class="price-table__price">ab 1.000&nbsp;€</td></tr>
+                            <tr><td><a href="maintenance.html">Wartung</a>: Hosting, Updates, Änderungen von Preisen und Terminen, bis zu 3 kleine Änderungen pro Monat</td><td class="price-table__price">ab 50&nbsp;€ / Monat</td></tr>
+                            <tr><td>Extras: Online-Zahlung der Anzahlung oder der ganzen Buchung, Anbindung Ihres Buchungssystems</td><td class="price-table__price">im Angebot</td></tr>
+                            </tbody>
+                        </table>
+                        <p class="page-note">Die Preise sind Endpreise, da wir nicht umsatzsteuerpflichtig sind. Den genauen Betrag erhalten Sie im schriftlichen Angebot, je nach Anzahl der Ausflüge oder Fahrzeuge, Sprachen und Extras.</p>
+
+                        <h2>Häufige Fragen</h2>
+                        <div class="faq">
+                            <details class="faq__item">
+                                <summary class="faq__question">Ich verkaufe auch über Ausflugsplattformen. Brauche ich eine Website?</summary>
+                                <div class="faq__answer"><p>Ja, zusätzlich. Neue Gäste finden Sie weiterhin auf den Plattformen, während Gäste über Google, Empfehlungen oder Stammgäste direkt und ohne Provision buchen.</p></div>
+                            </details>
+                            <details class="faq__item">
+                                <summary class="faq__question">Was gilt bei schlechtem Wetter?</summary>
+                                <div class="faq__answer"><p>Die Regeln für wetterbedingte Absagen stehen auf der Website und in der Buchungsbestätigung, sodass Gäste vorher wissen, ob sie eine Erstattung oder einen neuen Termin bekommen.</p></div>
+                            </details>
+                            <details class="faq__item">
+                                <summary class="faq__question">Ich habe mehrere Boote oder Fahrzeuge. Wie sieht das aus?</summary>
+                                <div class="faq__answer"><p>Jedes bekommt eine eigene Seite mit Fotos, Preisen und Kalender, und in der Übersicht können Gäste sie nach Kapazität und Preis vergleichen.</p></div>
+                            </details>
+                            <details class="faq__item">
+                                <summary class="faq__question">Kann ich Kartenzahlungen annehmen?</summary>
+                                <div class="faq__answer"><p>Ja, als Extra, über einen Anbieter für Kartenzahlungen. Das Geld geht direkt auf Ihr Konto und läuft nie über uns.</p></div>
+                            </details>
+                        </div>
+
+                        <h2>Weiterlesen</h2>
+                        <ul class="page-related">
+                            <li><a href="apartment-websites.html">Websites für Ferienwohnungen &rarr;</a></li>
+                            <li><a href="web-development.html">Website- und Onlineshop-Erstellung &rarr;</a></li>
+                            <li><a href="maintenance.html">Wartungspakete: was enthalten ist &rarr;</a></li>
+                            <li><a href="how-we-work.html">So arbeiten wir: vom ersten Gespräch zum Launch &rarr;</a></li>
+                        </ul>
+                    </div>
+
+                    <section class="project-cta">
+                        <h2 class="project-cta__title"><span data-lang="hr">Imate projekt na umu?</span><span data-lang="en">Have a project in mind?</span><span data-lang="it">Hai un progetto in mente?</span><span data-lang="de">Haben Sie ein Projekt geplant?</span></h2>
+                        <p class="project-cta__text"><span data-lang="hr">Javite nam se i besplatno ćemo procijeniti opseg i cijenu vašeg projekta.</span><span data-lang="en">Get in touch and we will estimate the scope and price of your project free of charge.</span><span data-lang="it">Contattaci e stimeremo gratuitamente portata e prezzo del tuo progetto.</span><span data-lang="de">Melden Sie sich, und wir schätzen Umfang und Preis Ihres Projekts kostenlos ein.</span></p>
+                        <div class="project-cta__actions">
+                            <a class="project-cta__btn project-cta__btn--primary" href="index.html#contact"><span data-lang="hr">Pošaljite upit</span><span data-lang="en">Send an enquiry</span><span data-lang="it">Invia una richiesta</span><span data-lang="de">Anfrage senden</span></a>
+                            <a class="project-cta__btn" href="index.html#booking"><span data-lang="hr">Rezervirajte konzultacije</span><span data-lang="en">Book a consultation</span><span data-lang="it">Prenota una consulenza</span><span data-lang="de">Beratung buchen</span></a>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+        </section> <!-- end s-page -->
+
+    </main> <!-- end s-content -->
+
+
+    <!-- ## footer
+    ================================================== -->
+    <footer class="s-footer">
+
+        <div class="footer-circles" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <div class="row ss-footer-nav-row">
+            <div class="column">
+                <nav class="ss-footer-nav" aria-label="RDD Software" data-aria-label-hr="Podnožje" data-aria-label-en="Footer" data-aria-label-it="Piè di pagina" data-aria-label-de="Fußzeile">
+                    <div class="ss-footer-nav__group">
+                        <h2 class="ss-footer-nav__title"><span data-lang="hr">Usluge</span><span data-lang="en">Services</span><span data-lang="it">Servizi</span><span data-lang="de">Leistungen</span></h2>
+                        <ul>
+                            <li><a href="services.html"><span data-lang="hr">Sve usluge</span><span data-lang="en">All services</span><span data-lang="it">Tutti i servizi</span><span data-lang="de">Alle Leistungen</span></a></li>
+                            <li><a href="web-development.html"><span data-lang="hr">Izrada web stranica</span><span data-lang="en">Website development</span><span data-lang="it">Realizzazione siti web</span><span data-lang="de">Website-Erstellung</span></a></li>
+                            <li><a href="mobile-apps.html"><span data-lang="hr">Mobilne aplikacije</span><span data-lang="en">Mobile apps</span><span data-lang="it">App mobile</span><span data-lang="de">Mobile Apps</span></a></li>
+                            <li><a href="custom-software.html"><span data-lang="hr">Softver po mjeri</span><span data-lang="en">Custom software</span><span data-lang="it">Software su misura</span><span data-lang="de">Individuelle Software</span></a></li>
+                            <li><a href="maintenance.html"><span data-lang="hr">Održavanje</span><span data-lang="en">Maintenance</span><span data-lang="it">Manutenzione</span><span data-lang="de">Wartung</span></a></li>
+                            <li><a href="pricing.html"><span data-lang="hr">Cjenik</span><span data-lang="en">Pricing</span><span data-lang="it">Prezzi</span><span data-lang="de">Preise</span></a></li>
+                        </ul>
+                    </div>
+                    <div class="ss-footer-nav__group">
+                        <h2 class="ss-footer-nav__title"><span data-lang="hr">Tvrtka</span><span data-lang="en">Company</span><span data-lang="it">Azienda</span><span data-lang="de">Unternehmen</span></h2>
+                        <ul>
+                            <li><a href="index.html#about"><span data-lang="hr">O nama</span><span data-lang="en">About us</span><span data-lang="it">Chi siamo</span><span data-lang="de">Über uns</span></a></li>
+                            <li><a href="index.html#works"><span data-lang="hr">Projekti</span><span data-lang="en">Projects</span><span data-lang="it">Progetti</span><span data-lang="de">Projekte</span></a></li>
+                            <li><a href="demos.html"><span data-lang="hr">Demo primjeri</span><span data-lang="en">Demos</span><span data-lang="it">Demo</span><span data-lang="de">Demos</span></a></li>
+                            <li><a href="how-we-work.html"><span data-lang="hr">Kako radimo</span><span data-lang="en">How we work</span><span data-lang="it">Come lavoriamo</span><span data-lang="de">So arbeiten wir</span></a></li>
+                            <li><a href="blog.html">Blog</a></li>
+                            <li><a href="index.html#contact"><span data-lang="hr">Kontakt</span><span data-lang="en">Contact</span><span data-lang="it">Contatti</span><span data-lang="de">Kontakt</span></a></li>
+                        </ul>
+                    </div>
+                    <div class="ss-footer-nav__group">
+                        <h2 class="ss-footer-nav__title"><span data-lang="hr">Pratite nas</span><span data-lang="en">Follow us</span><span data-lang="it">Seguici</span><span data-lang="de">Folgen Sie uns</span></h2>
+                        <ul>
+                            <li><a href="https://www.linkedin.com/company/106879536/" target="_blank" rel="noopener noreferrer"><svg class="ss-footer-nav__icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></li>
+                            <li><a href="mailto:info@rdd.software">info@rdd.software</a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="column ss-copyright">
+                <span>© Copyright RDD <script>document.write(/\d{4}/.exec(Date())[0] + ".")</script></span>
+                <span><a href="privacy.html" data-lang="hr">Izjava o privatnosti</a><a href="privacy.html" data-lang="en">Privacy Policy</a><a href="privacy.html" data-lang="it">Informativa sulla privacy</a><a href="privacy.html" data-lang="de">Datenschutzerklärung</a></span>
+                <span><a href="terms.html" data-lang="hr">Opći uvjeti poslovanja</a><a href="terms.html" data-lang="en">Terms and Conditions</a><a href="terms.html" data-lang="it">Condizioni generali</a><a href="terms.html" data-lang="de">AGB</a></span>
+                <span><a href="#0" data-consent-open data-lang="hr">Postavke kolačića</a><a href="#0" data-consent-open data-lang="en">Cookie settings</a><a href="#0" data-consent-open data-lang="it">Impostazioni cookie</a><a href="#0" data-consent-open data-lang="de">Cookie-Einstellungen</a></span>
+            </div>
+
+            <div class="ss-go-top">
+                <a class="smoothscroll" title="Na vrh" data-title-hr="Na vrh" data-title-en="Back to top" data-title-it="Torna su" data-title-de="Nach oben" aria-label="Na vrh" data-aria-label-hr="Na vrh" data-aria-label-en="Back to top" data-aria-label-it="Torna su" data-aria-label-de="Nach oben" href="#top">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill-rule="evenodd" clip-rule="evenodd">
+                        <path d="M11 2.206l-6.235 7.528-.765-.645 7.521-9 7.479 9-.764.646-6.236-7.53v21.884h-1v-21.883z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="column">
+                <p class="ss-legal">R.D.D., obrt za računalno programiranje, vl. Milan Trbojević &middot; Mihovilići 2b, 51000 Rijeka &middot; OIB 09887105714 &middot; <span data-lang="hr">upisan u Obrtni registar, MBO 98224476</span><span data-lang="en">registered in the Croatian Register of Crafts, MBO 98224476</span><span data-lang="it">iscritto al Registro croato dell'artigianato, MBO 98224476</span><span data-lang="de">eingetragen im kroatischen Gewerberegister, MBO 98224476</span> &middot; <span data-lang="hr">nije u sustavu PDV-a</span><span data-lang="en">not registered for VAT</span><span data-lang="it">non soggetto a IVA</span><span data-lang="de">nicht umsatzsteuerpflichtig</span> &middot; <a href="mailto:info@rdd.software">info@rdd.software</a></p>
+            </div>
+        </div>
+
+    </footer> <!-- end s-footer -->
+
+</div> <!-- end -s-pagewrap -->
+
+
+<!-- Java Script
+================================================== -->
+<script src="js/plugins.js?v=2"></script>
+<script src="js/main.js?v=2"></script>
+<!-- Google Analytics - loaded only after the visitor accepts cookies -->
+<script src="js/sticky-cta.js?v=2"></script>
+<script src="js/guide.js?v=2"></script>
+<script src="js/consent.js?v=3"></script>
+
+</body>
+</html>
