@@ -215,7 +215,7 @@ def render(text, page, lang, pages):
             return url
         if re.match(r'^(#|[a-z][a-z0-9+.-]*:|/)', url, re.I):
             return url                  # anchor, absolute URL, mailto:, tel:, /path
-        if re.split(r'[#?]', url, 1)[0] in pages:
+        if re.split(r'[#?]', url, maxsplit=1)[0] in pages:
             return url                  # another page: the same language folder has it
         return '../' + url              # css, js, images, downloads live in the root
 
