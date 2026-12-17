@@ -42,6 +42,6 @@ for page in sorted(pages):
         if not os.path.exists(file):
             print('%s: missing %s' % (page, url)); problems += 1
         elif anchor and file.endswith('.html') and anchor not in ids_of(file):
-            print('%s: no #%s in %s' % (page, anchor, os.path.relpath(file, ROOT))); problems += 1
+            print('%s: no #%s in %s' % (page, anchor, os.path.relpath(file, ROOT).replace(os.sep, '/'))); problems += 1
 print('%d pages checked, %d problems' % (len(pages), problems))
 sys.exit(1 if problems else 0)

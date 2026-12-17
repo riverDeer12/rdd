@@ -140,10 +140,13 @@ class PostToLinkedInTest(unittest.TestCase):
                 return FakeResponse('', {'x-restli-id': 'urn:li:share:42'})
             return FakeResponse('')
 
-        with tempfile.NamedTemporaryFile(suffix='.jpg') as image:
-            image.write(b'\xff\xd8 fake jpeg')
-            image.flush()
-            a = dict(ARTICLE, image=image.name)
+        # A closed file in a temporary folder: Windows will not let the code
+        # open a NamedTemporaryFile a second time while the test holds it.
+        with tempfile.TemporaryDirectory() as folder:
+            image = os.path.join(folder, 'image.jpg')
+            with open(image, 'wb') as f:
+                f.write(b'\xff\xd8 fake jpeg')
+            a = dict(ARTICLE, image=image)
             with mock.patch.object(linkedin_post.urllib.request, 'urlopen', fake_urlopen), \
                     mock.patch.dict(os.environ, {'LINKEDIN_VERSION': '202601'}):
                 post_id = linkedin_post.post_to_linkedin(a, 'dummy-token', '123')
