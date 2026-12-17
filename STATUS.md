@@ -17,6 +17,7 @@
 - 2026-12-09 Tehnička dokumentacija i korisnički priručnik; unit testovi za build alate, izvore i skripte (u CI-ju)
 
 ## Čeka
+- Na vlasniku: pregled i spajanje članka „Brzina web stranice: zašto je važna i kako je provjeriti” (PR #30)
 - Na vlasniku: izjave klijenata i pristanci za objavu
 - Na vlasniku: brojke za odjeljak „Rezultat” na stranicama projekata
 - Na vlasniku: odluka o e-mail pretplati na blog (vanjski servis)

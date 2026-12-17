@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://rdd.software/en/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Website speed: why it matters and how to check it</title>
+      <link>https://rdd.software/en/blog-website-speed.html</link>
+      <guid isPermaLink="true">https://rdd.software/en/blog-website-speed.html</guid>
+      <pubDate>Thu, 17 Dec 2026 07:00:00 +0000</pubDate>
+      <description>How to check your website speed in five minutes, what LCP, INP and CLS mean and what most often slows down small business websites.</description>
+    </item>
+    <item>
       <title>Automating repetitive work in a small business</title>
       <link>https://rdd.software/en/blog-small-business-automation.html</link>
       <guid isPermaLink="true">https://rdd.software/en/blog-small-business-automation.html</guid>

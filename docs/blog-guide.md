@@ -202,9 +202,9 @@ Published:
 - [x] Kako pripremiti tekstove i fotografije za novu web stranicu (blog-website-content)
 - [x] Lokalni SEO: kako da vas pronađu kupci iz vašeg grada (blog-local-seo)
 - [x] Automatizacija ponavljajućih poslova u malom poduzeću (blog-small-business-automation) → custom-software.html
+- [x] Brzina web stranice: zašto je važna i kako je provjeriti (blog-website-speed) → web-development.html, maintenance.html
 
 Next, in this order (→ service page the article leads to):
-- [ ] Brzina web stranice: zašto je važna i kako je provjeriti → web-development.html (održavanje)
 - [ ] Višejezična web stranica: kada se isplati i kako je napraviti dobro → web-development.html
 - [ ] Digitalizacija malog poduzeća: od Excel tablica do vlastite aplikacije → custom-software.html (analiza procesa od 600 €)
 - [ ] Softver po mjeri ili gotovo rješenje: kako odlučiti → custom-software.html
