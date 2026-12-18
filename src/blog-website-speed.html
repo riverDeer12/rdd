@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html class="no-js" lang="hr"
+      data-title-hr="Brzina web stranice: zašto je važna i kako je provjeriti - RDD Software"
+      data-title-en="Website speed: why it matters and how to check it - RDD Software"
+      data-title-it="Velocità del sito web: perché conta e come controllarla - RDD Software"
+      data-title-de="Website-Ladezeit: warum sie zählt und wie man sie prüft - RDD Software"
+      data-description-hr="Zašto spora stranica gubi posjetitelje i bolju poziciju na Googleu, kako brzinu provjeriti za pet minuta i što najčešće usporava stranice malih tvrtki."
+      data-description-en="Why a slow website loses visitors and search ranking, how to check its speed in five minutes and what most often slows down small business sites."
+      data-description-it="Perché un sito lento perde visitatori e posizioni su Google, come controllarne la velocità in cinque minuti e cosa rallenta i siti delle piccole imprese."
+      data-description-de="Warum eine langsame Website Besucher und Ranking kostet, wie Sie die Ladezeit in fünf Minuten prüfen und was Websites kleiner Firmen am häufigsten bremst.">
+<head>
+
+    <!--- basic page needs
+    ================================================== -->
+    <meta charset="utf-8">
+    <title>Brzina web stranice: zašto je važna i kako je provjeriti - RDD Software</title>
+
+    <!-- mobile specific metas
+    ================================================== -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Open Graph (for Facebook, LinkedIn, etc.) -->
+    <meta property="og:image" content="https://rdd.software/images/og/blog-website-speed-hr.jpg" data-content-hr="https://rdd.software/images/og/blog-website-speed-hr.jpg" data-content-en="https://rdd.software/images/og/blog-website-speed-en.jpg" data-content-it="https://rdd.software/images/og/blog-website-speed-it.jpg" data-content-de="https://rdd.software/images/og/blog-website-speed-de.jpg"/>
+    <meta property="og:type" content="article"/>
+
+    <!-- CSS
+    ================================================== -->
+    <link rel="preload" href="css/fonts/public-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="css/fonts/dm-serif-display-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/styles.css?v=5">
+    <link rel="stylesheet" href="css/i18n.css?v=8">
+    <link rel="stylesheet" href="css/theme.css?v=13">
+    <link rel="stylesheet" href="css/consent.css?v=3">
+    <link rel="stylesheet" href="css/guide.css?v=2">
+    <link rel="stylesheet" href="css/cta.css?v=2">
+    <link rel="stylesheet" href="css/home.css?v=11">
+    <link rel="stylesheet" href="css/pages.css?v=9">
+
+    <!-- structured data for search engines, one per language -->
+    <script type="application/ld+json" data-lang="hr">
+    {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "Brzina web stranice: zašto je važna i kako je provjeriti",
+        "description": "Zašto spora stranica gubi posjetitelje i bolju poziciju na Googleu, kako brzinu provjeriti za pet minuta i što najčešće usporava stranice malih tvrtki.",
+        "inLanguage": "hr",
+        "datePublished": "2026-12-17",
+        "dateModified": "2026-12-17",
+        "author": {
+            "@type": "Person",
+            "name": "Milan Trbojević"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "RDD Software",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "https://rdd.software/android-chrome-512x512.png"
+            }
+        },
+        "image": "https://rdd.software/images/og/blog-website-speed-hr.jpg",
+        "mainEntityOfPage": "https://rdd.software/blog-website-speed.html"
+    }
+    </script>
+    <script type="application/ld+json" data-lang="en">
+    {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "Website speed: why it matters and how to check it",
+        "description": "Why a slow website loses visitors and search ranking, how to check its speed in five minutes and what most often slows down small business sites.",
+        "inLanguage": "en",
+        "datePublished": "2026-12-17",
+        "dateModified": "2026-12-17",
+        "author": {
+            "@type": "Person",
+            "name": "Milan Trbojević"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "RDD Software",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "https://rdd.software/android-chrome-512x512.png"
+            }
+        },
+        "image": "https://rdd.software/images/og/blog-website-speed-en.jpg",
+        "mainEntityOfPage": "https://rdd.software/en/blog-website-speed.html"
+    }
+    </script>
+    <script type="application/ld+json" data-lang="it">
+    {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "Velocità del sito web: perché conta e come controllarla",
+        "description": "Perché un sito lento perde visitatori e posizioni su Google, come controllarne la velocità in cinque minuti e cosa rallenta i siti delle piccole imprese.",
+        "inLanguage": "it",
+        "datePublished": "2026-12-17",
+        "dateModified": "2026-12-17",
+        "author": {
+            "@type": "Person",
+            "name": "Milan Trbojević"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "RDD Software",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "https://rdd.software/android-chrome-512x512.png"
+            }
+        },
+        "image": "https://rdd.software/images/og/blog-website-speed-it.jpg",
+        "mainEntityOfPage": "https://rdd.software/it/blog-website-speed.html"
+    }
+    </script>
+    <script type="application/ld+json" data-lang="de">
+    {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "Website-Geschwindigkeit: warum sie wichtig ist und wie Sie sie prüfen",
+        "description": "Warum eine langsame Website Besucher und Ranking kostet, wie Sie die Ladezeit in fünf Minuten prüfen und was Websites kleiner Firmen am häufigsten bremst.",
+        "inLanguage": "de",
+        "datePublished": "2026-12-17",
+        "dateModified": "2026-12-17",
+        "author": {
+            "@type": "Person",
+            "name": "Milan Trbojević"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "RDD Software",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "https://rdd.software/android-chrome-512x512.png"
+            }
+        },
+        "image": "https://rdd.software/images/og/blog-website-speed-de.jpg",
+        "mainEntityOfPage": "https://rdd.software/de/blog-website-speed.html"
+    }
+    </script>
+
+    <!-- language (hr / en / it / de) - runs before render so only one language is shown
+    ================================================== -->
+    <script src="js/i18n.js?v=3"></script>
+    <!-- light / dark theme - runs before render so the page does not flash -->
+    <script src="js/theme.js?v=2"></script>
+
+    <!-- favicons
+    ================================================== -->
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="manifest" href="site.webmanifest">
+</head>
+
+<body id="top">
+
+
+
+
+<!-- # page wrap
+================================================== -->
+<div class="s-pagewrap">
+
+    <div class="circles">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+
+    <!-- ## site header
+    ================================================== -->
+    <header class="s-header">
+
+        <div class="header-mobile">
+            <span class="mobile-home-link"><a href="index.html">RDD.</a></span>
+            <div class="lang-menu">
+                <button type="button" class="lang-menu__toggle" aria-haspopup="true" aria-expanded="false"
+                        aria-label="Jezik: HR" data-aria-label-hr="Jezik: HR" data-aria-label-en="Language: EN" data-aria-label-it="Lingua: IT" data-aria-label-de="Sprache: DE"><span data-lang="hr">HR</span><span data-lang="en">EN</span><span data-lang="it">IT</span><span data-lang="de">DE</span><svg class="lang-menu__chevron" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <div class="lang-switch" role="group" aria-label="Jezik" data-aria-label-hr="Jezik" data-aria-label-en="Language" data-aria-label-it="Lingua" data-aria-label-de="Sprache">
+                    <button type="button" class="lang-switch__btn" data-set-lang="hr"><span class="lang-switch__code">HR</span><span class="lang-switch__name">Hrvatski</span></button>
+                    <span class="lang-switch__sep">/</span>
+                    <button type="button" class="lang-switch__btn" data-set-lang="en"><span class="lang-switch__code">EN</span><span class="lang-switch__name">English</span></button>
+                    <span class="lang-switch__sep">/</span>
+                    <button type="button" class="lang-switch__btn" data-set-lang="it"><span class="lang-switch__code">IT</span><span class="lang-switch__name">Italiano</span></button>
+                    <span class="lang-switch__sep">/</span>
+                    <button type="button" class="lang-switch__btn" data-set-lang="de"><span class="lang-switch__code">DE</span><span class="lang-switch__name">Deutsch</span></button>
+                </div>
+            </div>
+            <button type="button" class="theme-toggle" data-toggle-theme aria-pressed="false"
+                    aria-label="Tamna ili svijetla tema" data-aria-label-hr="Tamna ili svijetla tema" data-aria-label-en="Dark or light theme" data-aria-label-it="Tema scuro o chiaro" data-aria-label-de="Dunkles oder helles Design" title="Tamna ili svijetla tema" data-title-hr="Tamna ili svijetla tema" data-title-en="Dark or light theme" data-title-it="Tema scuro o chiaro" data-title-de="Dunkles oder helles Design">
+                <svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+                <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.6A8.5 8.5 0 0 1 9.4 3.8a8.5 8.5 0 1 0 10.8 10.8z"/></svg>
+            </button>
+            <a class="mobile-menu-toggle" href="#0"><span>Menu</span></a>
+        </div>
+
+        <div class="row wide main-nav-wrap">
+            <nav class="column lg-12 main-nav">
+                <ul>
+                    <li><a href="index.html" class="home-link">RDD.</a></li>
+                    <li><a href="index.html#about"><span data-lang="hr">O nama</span><span data-lang="en">About</span><span data-lang="it">Chi siamo</span><span data-lang="de">Über uns</span></a></li>
+                    <li><a href="index.html#works"><span data-lang="hr">Projekti</span><span data-lang="en">Works</span><span data-lang="it">Progetti</span><span data-lang="de">Projekte</span></a></li>
+                    <li><a href="pricing.html"><span data-lang="hr">Cjenik</span><span data-lang="en">Pricing</span><span data-lang="it">Prezzi</span><span data-lang="de">Preise</span></a></li>
+                    <li class="current"><a href="blog.html">Blog</a></li>
+                    <li><a href="index.html#contact"><span data-lang="hr">Kontakt</span><span data-lang="en">Say Hello</span><span data-lang="it">Contatti</span><span data-lang="de">Kontakt</span></a></li>
+                    <li class="lang-switch-item">
+                        <div class="lang-switch" role="group" aria-label="Jezik" data-aria-label-hr="Jezik" data-aria-label-en="Language" data-aria-label-it="Lingua" data-aria-label-de="Sprache">
+                            <button type="button" class="lang-switch__btn" data-set-lang="hr"><span class="lang-switch__code">HR</span><span class="lang-switch__name">Hrvatski</span></button>
+                            <span class="lang-switch__sep">/</span>
+                            <button type="button" class="lang-switch__btn" data-set-lang="en"><span class="lang-switch__code">EN</span><span class="lang-switch__name">English</span></button>
+                            <span class="lang-switch__sep">/</span>
+                            <button type="button" class="lang-switch__btn" data-set-lang="it"><span class="lang-switch__code">IT</span><span class="lang-switch__name">Italiano</span></button>
+                            <span class="lang-switch__sep">/</span>
+                            <button type="button" class="lang-switch__btn" data-set-lang="de"><span class="lang-switch__code">DE</span><span class="lang-switch__name">Deutsch</span></button>
+                        </div>
+                    </li>
+                    <li class="theme-toggle-item">
+                        <button type="button" class="theme-toggle" data-toggle-theme aria-pressed="false"
+                                aria-label="Tamna ili svijetla tema" data-aria-label-hr="Tamna ili svijetla tema" data-aria-label-en="Dark or light theme" data-aria-label-it="Tema scuro o chiaro" data-aria-label-de="Dunkles oder helles Design" title="Tamna ili svijetla tema" data-title-hr="Tamna ili svijetla tema" data-title-en="Dark or light theme" data-title-it="Tema scuro o chiaro" data-title-de="Dunkles oder helles Design">
+                            <svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+                            <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.6A8.5 8.5 0 0 1 9.4 3.8a8.5 8.5 0 1 0 10.8 10.8z"/></svg>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+    </header> <!-- end s-header -->
+
+
+    <!-- ## main content
+    ==================================================- -->
+    <main class="s-content">
+
+        <!-- ### intro
+        ================================================== -->
+        <section class="s-intro">
+
+            <div class="row intro-content" style="min-height: 0;">
+
+                <div class="column">
+                    <div class="text-pretitle with-line">
+                        Blog
+                    </div>
+
+                    <h1 class="article-title" data-lang="hr">Brzina web stranice: zašto je važna i kako je provjeriti</h1>
+                    <h1 class="article-title" data-lang="en">Website speed: why it matters and how to check it</h1>
+                    <h1 class="article-title" data-lang="it">Velocità del sito web: perché conta e come controllarla</h1>
+                    <h1 class="article-title" data-lang="de">Website-Geschwindigkeit: warum sie wichtig ist und wie Sie sie prüfen</h1>
+
+                    <p class="article-meta" data-lang="hr"><time datetime="2026-12-17">17. prosinca 2026.</time><span>Milan Trbojević</span><span>5 min čitanja</span></p>
+                    <p class="article-meta" data-lang="en"><time datetime="2026-12-17">17 December 2026</time><span>Milan Trbojević</span><span>5 min read</span></p>
+                    <p class="article-meta" data-lang="it"><time datetime="2026-12-17">17 dicembre 2026</time><span>Milan Trbojević</span><span>5 min di lettura</span></p>
+                    <p class="article-meta" data-lang="de"><time datetime="2026-12-17">17. Dezember 2026</time><span>Milan Trbojević</span><span>5 Min. Lesezeit</span></p>
+
+                    <img class="article-cover" data-lang="hr" src="images/og/blog-website-speed-hr.webp" width="1200" height="630" decoding="async" alt="">
+                    <img class="article-cover" data-lang="en" src="images/og/blog-website-speed-en.webp" width="1200" height="630" decoding="async" alt="">
+                    <img class="article-cover" data-lang="it" src="images/og/blog-website-speed-it.webp" width="1200" height="630" decoding="async" alt="">
+                    <img class="article-cover" data-lang="de" src="images/og/blog-website-speed-de.webp" width="1200" height="630" decoding="async" alt="">
+                </div>
+
+            </div>
+
+        </section> <!-- end s-intro -->
+
+
+        <!-- ### article
+        ================================================== -->
+        <section class="s-page target-section">
+
+            <div class="row">
+                <div class="column lg-12">
+
+                    <article class="article page-body" data-lang="hr">
+                        <p class="page-lead">
+                            Posjetitelj koji otvori vašu stranicu na mobitelu, u tramvaju ili na slabom signalu, ne čeka dugo. Ako se u nekoliko sekundi ništa ne pojavi, vraća se na rezultate pretrage i otvara sljedeću stranicu.
+                            U ovom članku objašnjavamo zašto je brzina važna, kako je sami provjeriti za pet minuta i što najčešće usporava stranice malih tvrtki.
+                        </p>
+
+                        <h2>Zašto je brzina važna</h2>
+                        <ul>
+                            <li><strong>Posjetitelji odustaju.</strong> Spora stranica djeluje kao zapušten izlog: i kad su ponuda i cijene dobre, prvi dojam je loš, a drugog često nema.</li>
+                            <li><strong>Google je mjeri.</strong> Iskustvo na stranici, uključujući brzinu, jedan je od signala koje Google uzima u obzir. Brzina neće slab sadržaj dovesti na vrh, ali između dvije slične stranice sporija ima lošije izglede. Više o tome kako vas pronalaze kupci iz vašeg grada pisali smo u članku <a href="blog-local-seo.html">Lokalni SEO</a>.</li>
+                            <li><strong>Mobitel nije računalo.</strong> Stranica koja se u uredu na brzom internetu otvori trenutno, na mobitelu s mobilnim podacima može se učitavati puno dulje.</li>
+                            <li><strong>Plaćate svaki klik.</strong> Ako oglašavate stranicu, a ona se sporo otvara, platili ste i klik posjetitelja koji je otišao prije nego što je išta vidio.</li>
+                        </ul>
+
+                        <h2>Kako provjeriti brzinu za pet minuta</h2>
+                        <ol>
+                            <li>Otvorite besplatni Googleov alat <a href="https://pagespeed.web.dev/" rel="noopener">PageSpeed Insights</a>, upišite adresu stranice i pokrenite test. Gledajte rezultat za mobitele, ne samo za računalo.</li>
+                            <li>Ako stranica ima dovoljno posjeta, na vrhu ćete vidjeti kako je doživljavaju stvarni posjetitelji. Ispod je laboratorijski test s popisom konkretnih prijedloga.</li>
+                            <li>Isprobajte i ono što je najvažnije: otvorite stranicu na svom mobitelu preko mobilnih podataka, a ne preko uredskog Wi-Fija.</li>
+                            <li>Ako koristite Google Search Console, izvješće <em>Core Web Vitals</em> pokazuje koje točno stranice imaju problem.</li>
+                            <li>Ne testirajte samo naslovnu stranicu. Provjerite i stranicu s galerijom, cjenikom ili proizvodima, jer su one često najteže.</li>
+                        </ol>
+
+                        <h2>Što znače tri glavna broja</h2>
+                        <p>Google brzinu i stabilnost stranice opisuje s tri mjere, takozvanim Core Web Vitals:</p>
+                        <table class="price-table">
+                            <thead>
+                                <tr><th>Mjera</th><th>Što mjeri</th><th>Dobro je</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>LCP</td><td>kada se pojavi najveći dio sadržaja, obično glavna slika ili naslov</td><td>do 2,5 sekunde</td></tr>
+                                <tr><td>INP</td><td>koliko brzo stranica reagira na dodir ili klik</td><td>do 200 milisekundi</td></tr>
+                                <tr><td>CLS</td><td>koliko se sadržaj pomiče dok se stranica učitava</td><td>do 0,1</td></tr>
+                            </tbody>
+                        </table>
+                        <p>Ne trebate loviti savršenih 100 bodova. Cilj je da sve tri mjere za mobitele budu zelene. Razlika između 92 i 100 bodova posjetitelju se ne vidi, a razlika između dvije i osam sekundi itekako.</p>
+
+                        <h2>Što najčešće usporava stranicu male tvrtke</h2>
+                        <ul>
+                            <li><strong>Prevelike fotografije.</strong> Najčešći uzrok. Fotografija s fotoaparata ili mobitela od nekoliko megabajta prikazuje se u okviru širokom par stotina piksela. Treba je smanjiti na stvarnu veličinu i spremiti u moderan format kao što je WebP.</li>
+                            <li><strong>Previše dodataka i skripti.</strong> Chat, dva alata za analitiku, slider, ugrađeni feed s društvenih mreža i dodaci koji se više ne koriste. Svaki od njih dodaje kod koji preglednik mora preuzeti prije nego što stranica proradi.</li>
+                            <li><strong>Previše fontova.</strong> Tri obitelji fontova u pet debljina izgledaju nevino, ali svaka se preuzima zasebno.</li>
+                            <li><strong>Video ili karta koji se učitavaju odmah.</strong> Video u pozadini naslovne stranice ili ugrađena karta na dnu stranice mogu se učitati tek kad ih posjetitelj zaista treba.</li>
+                            <li><strong>Spor hosting i stranica bez predmemorije.</strong> Najjeftiniji hosting često znači server koji dijelite s mnogo drugih stranica. Kako odabrati hosting, objasnili smo u članku <a href="blog-domain-hosting.html">Domena i hosting</a>.</li>
+                            <li><strong>Zastarjeli sustav i dodaci.</strong> Neažurirana tema ili dodatak često su i sporiji i manje sigurni.</li>
+                        </ul>
+
+                        <h2>Što možete napraviti sami</h2>
+                        <p>Dio posla ne traži programera. Prije nego što stavite novu fotografiju, smanjite je, primjerice na 1600 piksela širine, i provjerite da nema više od nekoliko stotina kilobajta. Obrišite dodatke i ugrađene sadržaje koje nitko ne koristi. Ako vam je netko nekad dodao tri alata za praćenje posjeta, vjerojatno vam treba jedan.</p>
+                        <p>Nakon svake veće promjene ponovno pokrenite test. Tako odmah znate je li nova galerija ili novi dodatak usporio stranicu.</p>
+
+                        <p>Ako stranicu sami uređujete u nekom sustavu za upravljanje sadržajem, provjerite i postavke slika. Mnogi sustavi znaju sami napraviti manje verzije fotografija za mobitele, ali to mora biti uključeno, a fotografije koje su stavljene prije toga ponekad treba ponovno obraditi.</p>
+
+                        <div class="article-tip">
+                            <p><strong>Savjet:</strong> zapišite rezultat testa za mobitele danas i ponovite ga jednom mjesečno. Spora stranica rijetko postane spora preko noći. Obično se uspori malo po malo, sa svakom novom fotografijom i dodatkom, pa je redovita provjera najlakši način da to na vrijeme uočite.</p>
+                        </div>
+
+                        <h2>Kada pozvati programera</h2>
+                        <p>Ako su mjere i nakon toga crvene, uzrok je obično u temi, kodu ili hostingu, i tu je potreban netko tko će pogledati što se točno događa pri učitavanju. Brzinu provjeravamo i u sklopu <a href="maintenance.html">održavanja</a>: paket za web stranice počinje od 50&nbsp;€ mjesečno i uključuje do tri manje izmjene mjesečno. Veći zahvati naplaćuju se po satu, 45&nbsp;€ po satu.</p>
+                        <p>Kod nove stranice brzina se planira od prvog dana: optimizirane slike, malo vanjskih skripti i kod bez suvišnih biblioteka. Više o tome na stranici <a href="web-development.html">Izrada web stranica</a>, a sve cijene su u <a href="pricing.html">cjeniku</a>.</p>
+
+                        <h2>Zaključak</h2>
+                        <p>Brzu stranicu posjetitelj ne primijeti, a sporu primijeti odmah. Provjera traje pet minuta, a najčešći uzroci, prevelike fotografije i suvišni dodaci, često se riješe bez velikog troška.</p>
+                        <p>Ako vam test pokaže crvene brojke i ne znate odakle krenuti, <a href="index.html#booking">rezervirajte besplatne konzultacije od 30 minuta</a> i zajedno ćemo pogledati što usporava vašu stranicu.</p>
+
+                        <p class="article-author">Milan Trbojević vlasnik je RDD Softwarea iz Rijeke. Od 2021. s malim timom izrađuje web stranice, web trgovine i aplikacije za klijente diljem Europe.</p>
+
+                        <h2>Pročitajte i</h2>
+                        <ul class="page-related">
+                            <li><a href="blog-website-maintenance.html">Održavanje web stranice: što uključuje i kada se isplati &rarr;</a></li>
+                            <li><a href="blog-local-seo.html">Lokalni SEO: kako da vas pronađu kupci iz vašeg grada &rarr;</a></li>
+                            <li><a href="maintenance.html">Paketi održavanja: što je uključeno &rarr;</a></li>
+                        </ul>
+                    </article>
+
+                    <article class="article page-body" data-lang="en">
+                        <p class="page-lead">
+                            Someone who opens your website on a phone, on a bus or with a weak signal will not wait long. If nothing appears within a few seconds, they go back to the search results and open the next site.
+                            In this article we explain why speed matters, how to check it yourself in five minutes and what most often slows down small business websites.
+                        </p>
+
+                        <h2>Why speed matters</h2>
+                        <ul>
+                            <li><strong>Visitors give up.</strong> A slow site feels like a neglected shop window: even when your offer and prices are good, the first impression is poor, and there is often no second one.</li>
+                            <li><strong>Google measures it.</strong> Page experience, speed included, is one of the signals Google takes into account. Speed will not lift weak content to the top, but between two similar pages the slower one has worse odds. We wrote more about being found by customers in your area in <a href="blog-local-seo.html">Local SEO</a>.</li>
+                            <li><strong>A phone is not a desktop.</strong> A page that opens instantly on fast office internet can take much longer on a phone using mobile data.</li>
+                            <li><strong>You pay for every click.</strong> If you advertise your site and it loads slowly, you have paid for visitors who left before they saw anything.</li>
+                        </ul>
+
+                        <h2>How to check your speed in five minutes</h2>
+                        <ol>
+                            <li>Open Google's free tool <a href="https://pagespeed.web.dev/" rel="noopener">PageSpeed Insights</a>, enter your address and run the test. Look at the mobile result, not only the desktop one.</li>
+                            <li>If your site gets enough visits, the top part shows how real visitors experience it. Below it is a lab test with a list of concrete suggestions.</li>
+                            <li>Then try what matters most: open the site on your own phone over mobile data, not over the office Wi-Fi.</li>
+                            <li>If you use Google Search Console, the <em>Core Web Vitals</em> report shows exactly which pages have a problem.</li>
+                            <li>Do not test only the home page. Check the gallery, price list or product pages too, as they are often the heaviest.</li>
+                        </ol>
+
+                        <h2>What the three main numbers mean</h2>
+                        <p>Google describes a page's speed and stability with three measures, the so-called Core Web Vitals:</p>
+                        <table class="price-table">
+                            <thead>
+                                <tr><th>Measure</th><th>What it measures</th><th>Good</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>LCP</td><td>when the largest piece of content appears, usually the main image or heading</td><td>up to 2.5 seconds</td></tr>
+                                <tr><td>INP</td><td>how quickly the page responds to a tap or click</td><td>up to 200 milliseconds</td></tr>
+                                <tr><td>CLS</td><td>how much the content jumps around while the page loads</td><td>up to 0.1</td></tr>
+                            </tbody>
+                        </table>
+                        <p>You do not need to chase a perfect score of 100. The goal is to have all three mobile measures in the green. Visitors cannot tell 92 from 100, but they certainly notice the difference between two seconds and eight.</p>
+
+                        <h2>What most often slows down a small business website</h2>
+                        <ul>
+                            <li><strong>Oversized photos.</strong> The most common cause. A photo of several megabytes straight from a camera or phone is shown in a box a few hundred pixels wide. It should be resized to the size it is shown at and saved in a modern format such as WebP.</li>
+                            <li><strong>Too many plugins and scripts.</strong> A chat widget, two analytics tools, a slider, an embedded social media feed and plugins nobody uses any more. Each one adds code the browser has to download before the page works.</li>
+                            <li><strong>Too many fonts.</strong> Three font families in five weights look harmless, but each one is downloaded separately.</li>
+                            <li><strong>Videos or maps that load straight away.</strong> A background video on the home page or a map at the bottom of the page can load only when the visitor actually needs it.</li>
+                            <li><strong>Slow hosting and no caching.</strong> The cheapest hosting often means a server shared with many other sites. We explain how to choose hosting in <a href="blog-domain-hosting.html">Domain and hosting</a>.</li>
+                            <li><strong>An outdated system and plugins.</strong> An old theme or plugin is often both slower and less secure.</li>
+                        </ul>
+
+                        <h2>What you can do yourself</h2>
+                        <p>Some of this needs no developer. Before you upload a new photo, resize it, for example to 1600 pixels wide, and make sure it is no more than a few hundred kilobytes. Remove plugins and embeds nobody uses. If someone once added three visitor tracking tools, you probably need one.</p>
+                        <p>Run the test again after every bigger change. That way you know straight away whether a new gallery or plugin has slowed the site down.</p>
+
+                        <p>If you edit the site yourself in a content management system, check its image settings too. Many systems can create smaller versions of photos for phones on their own, but this has to be switched on, and photos uploaded before that sometimes need to be processed again.</p>
+
+                        <div class="article-tip">
+                            <p><strong>Tip:</strong> write down your mobile score today and repeat the test once a month. A site rarely becomes slow overnight. It usually slows down little by little, with every new photo and plugin, so a regular check is the easiest way to catch it in time.</p>
+                        </div>
+
+                        <h2>When to call a developer</h2>
+                        <p>If the measures are still red after that, the cause is usually in the theme, the code or the hosting, and you need someone to look at what exactly happens while the page loads. We also check speed as part of <a href="maintenance.html">maintenance</a>: the website package starts from €50 a month and includes up to three small changes a month. Bigger work is billed by the hour, at €45 an hour.</p>
+                        <p>For a new website, speed is planned from day one: optimised images, few external scripts and code without unnecessary libraries. Read more on our <a href="web-development.html">website development</a> page; all prices are in the <a href="pricing.html">price list</a>.</p>
+
+                        <h2>Conclusion</h2>
+                        <p>Visitors do not notice a fast site, but they notice a slow one immediately. The check takes five minutes, and the most common causes, oversized photos and unnecessary plugins, can often be fixed without much cost.</p>
+                        <p>If the test shows red numbers and you are not sure where to start, <a href="index.html#booking">book a free 30-minute consultation</a> and we will look at what is slowing your site down together.</p>
+
+                        <p class="article-author">Milan Trbojević owns RDD Software in Rijeka, Croatia. Since 2021 he and a small team have built websites, online shops and apps for clients across Europe.</p>
+
+                        <h2>Read next</h2>
+                        <ul class="page-related">
+                            <li><a href="blog-website-maintenance.html">Website maintenance: what it covers and when it pays off &rarr;</a></li>
+                            <li><a href="blog-local-seo.html">Local SEO: how to get found by customers in your town &rarr;</a></li>
+                            <li><a href="maintenance.html">Maintenance packages: what is included &rarr;</a></li>
+                        </ul>
+                    </article>
+
+                    <article class="article page-body" data-lang="it">
+                        <p class="page-lead">
+                            Chi apre il tuo sito dal telefono, in autobus o con poco segnale, non aspetta a lungo. Se in pochi secondi non compare nulla, torna ai risultati di ricerca e apre il sito successivo.
+                            In questo articolo spieghiamo perché la velocità conta, come controllarla da solo in cinque minuti e cosa rallenta più spesso i siti delle piccole imprese.
+                        </p>
+
+                        <h2>Perché la velocità conta</h2>
+                        <ul>
+                            <li><strong>I visitatori rinunciano.</strong> Un sito lento sembra una vetrina trascurata: anche se offerta e prezzi sono buoni, la prima impressione è negativa e spesso non ce n'è una seconda.</li>
+                            <li><strong>Google la misura.</strong> L'esperienza sulla pagina, velocità compresa, è uno dei segnali che Google considera. La velocità non porta in cima un contenuto debole, ma tra due pagine simili quella più lenta parte svantaggiata. Di come farti trovare dai clienti della tua zona abbiamo parlato in <a href="blog-local-seo.html">SEO locale</a>.</li>
+                            <li><strong>Il telefono non è un computer.</strong> Una pagina che in ufficio, con una connessione veloce, si apre subito, sul telefono con i dati mobili può metterci molto di più.</li>
+                            <li><strong>Paghi ogni clic.</strong> Se pubblicizzi il sito e si apre lentamente, hai pagato anche il clic di chi se n'è andato prima di vedere qualcosa.</li>
+                        </ul>
+
+                        <h2>Come controllare la velocità in cinque minuti</h2>
+                        <ol>
+                            <li>Apri lo strumento gratuito di Google <a href="https://pagespeed.web.dev/" rel="noopener">PageSpeed Insights</a>, inserisci l'indirizzo e avvia il test. Guarda il risultato per dispositivi mobili, non solo quello per computer.</li>
+                            <li>Se il sito ha abbastanza visite, in alto vedi come lo vivono i visitatori reali. Sotto c'è un test di laboratorio con un elenco di suggerimenti concreti.</li>
+                            <li>Poi prova la cosa più importante: apri il sito dal tuo telefono con i dati mobili, non con il Wi-Fi dell'ufficio.</li>
+                            <li>Se usi Google Search Console, il rapporto <em>Core Web Vitals</em> mostra esattamente quali pagine hanno un problema.</li>
+                            <li>Non testare solo la home page. Controlla anche la galleria, il listino o le pagine dei prodotti, che spesso sono le più pesanti.</li>
+                        </ol>
+
+                        <h2>Cosa significano i tre numeri principali</h2>
+                        <p>Google descrive velocità e stabilità di una pagina con tre misure, i cosiddetti Core Web Vitals:</p>
+                        <table class="price-table">
+                            <thead>
+                                <tr><th>Misura</th><th>Cosa misura</th><th>Buono</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>LCP</td><td>quando compare il contenuto più grande, di solito l'immagine principale o il titolo</td><td>fino a 2,5 secondi</td></tr>
+                                <tr><td>INP</td><td>quanto velocemente la pagina risponde a un tocco o a un clic</td><td>fino a 200 millisecondi</td></tr>
+                                <tr><td>CLS</td><td>quanto si sposta il contenuto mentre la pagina si carica</td><td>fino a 0,1</td></tr>
+                            </tbody>
+                        </table>
+                        <p>Non serve inseguire il punteggio perfetto di 100. L'obiettivo è avere tutte e tre le misure per dispositivi mobili in verde. Tra 92 e 100 il visitatore non nota differenze, tra due e otto secondi invece sì.</p>
+
+                        <h2>Cosa rallenta più spesso il sito di una piccola impresa</h2>
+                        <ul>
+                            <li><strong>Foto troppo grandi.</strong> La causa più comune. Una foto di diversi megabyte presa dalla fotocamera o dal telefono viene mostrata in un riquadro largo poche centinaia di pixel. Va ridimensionata alla misura reale e salvata in un formato moderno come WebP.</li>
+                            <li><strong>Troppi plugin e script.</strong> Chat, due strumenti di analisi, uno slider, un feed social incorporato e plugin che nessuno usa più. Ognuno aggiunge codice che il browser deve scaricare prima che la pagina funzioni.</li>
+                            <li><strong>Troppi font.</strong> Tre famiglie di caratteri in cinque spessori sembrano innocue, ma ognuna viene scaricata separatamente.</li>
+                            <li><strong>Video o mappe che si caricano subito.</strong> Un video di sfondo in home page o una mappa in fondo alla pagina possono caricarsi solo quando il visitatore ne ha davvero bisogno.</li>
+                            <li><strong>Hosting lento e nessuna cache.</strong> L'hosting più economico spesso significa un server condiviso con molti altri siti. Come scegliere l'hosting lo spieghiamo in <a href="blog-domain-hosting.html">Dominio e hosting</a>.</li>
+                            <li><strong>Sistema e plugin non aggiornati.</strong> Un tema o un plugin vecchio è spesso più lento e anche meno sicuro.</li>
+                        </ul>
+
+                        <h2>Cosa puoi fare da solo</h2>
+                        <p>Una parte del lavoro non richiede uno sviluppatore. Prima di caricare una nuova foto, ridimensionala, per esempio a 1600 pixel di larghezza, e verifica che non superi qualche centinaio di kilobyte. Elimina plugin e contenuti incorporati che nessuno usa. Se qualcuno a suo tempo ha aggiunto tre strumenti per contare le visite, probabilmente te ne basta uno.</p>
+                        <p>Dopo ogni modifica importante ripeti il test. Così sai subito se la nuova galleria o il nuovo plugin hanno rallentato il sito.</p>
+
+                        <p>Se modifichi il sito da solo in un sistema di gestione dei contenuti, controlla anche le impostazioni delle immagini. Molti sistemi sanno creare da soli versioni più piccole delle foto per i telefoni, ma la funzione va attivata, e le foto caricate prima a volte vanno rielaborate.</p>
+
+                        <div class="article-tip">
+                            <p><strong>Consiglio:</strong> annota oggi il punteggio per dispositivi mobili e ripeti il test una volta al mese. Un sito raramente diventa lento da un giorno all'altro. Di solito rallenta poco alla volta, con ogni nuova foto e ogni plugin, e un controllo regolare è il modo più semplice per accorgersene in tempo.</p>
+                        </div>
+
+                        <h2>Quando chiamare uno sviluppatore</h2>
+                        <p>Se dopo questi passi le misure restano rosse, la causa di solito è nel tema, nel codice o nell'hosting, e serve qualcuno che guardi cosa succede esattamente durante il caricamento. Controlliamo la velocità anche nell'ambito della <a href="maintenance.html">manutenzione</a>: il pacchetto per siti web parte da 50&nbsp;€ al mese e comprende fino a tre piccole modifiche al mese. Gli interventi più grandi si pagano a ore, 45&nbsp;€ all'ora.</p>
+                        <p>Per un sito nuovo la velocità si pianifica dal primo giorno: immagini ottimizzate, pochi script esterni e codice senza librerie superflue. Trovi di più nella pagina <a href="web-development.html">Realizzazione di siti web</a>, e tutti i prezzi sono nel <a href="pricing.html">listino</a>.</p>
+
+                        <h2>Conclusione</h2>
+                        <p>Un sito veloce il visitatore non lo nota, uno lento lo nota subito. Il controllo richiede cinque minuti e le cause più comuni, foto troppo grandi e plugin superflui, spesso si risolvono senza grandi costi.</p>
+                        <p>Se il test mostra numeri rossi e non sai da dove cominciare, <a href="index.html#booking">prenota una consulenza gratuita di 30 minuti</a> e vedremo insieme cosa rallenta il tuo sito.</p>
+
+                        <p class="article-author">Milan Trbojević è il titolare di RDD Software di Fiume (Rijeka), in Croazia. Dal 2021 realizza con un piccolo team siti web, negozi online e app per clienti in tutta Europa.</p>
+
+                        <h2>Leggi anche</h2>
+                        <ul class="page-related">
+                            <li><a href="blog-website-maintenance.html">Manutenzione del sito web: cosa comprende e quando conviene &rarr;</a></li>
+                            <li><a href="blog-local-seo.html">SEO locale: come farti trovare dai clienti della tua città &rarr;</a></li>
+                            <li><a href="maintenance.html">Pacchetti di manutenzione: cosa è incluso &rarr;</a></li>
+                        </ul>
+                    </article>
+
+                    <article class="article page-body" data-lang="de">
+                        <p class="page-lead">
+                            Wer Ihre Website auf dem Handy öffnet, im Bus oder bei schwachem Empfang, wartet nicht lange. Erscheint nach ein paar Sekunden nichts, geht es zurück zu den Suchergebnissen und zur nächsten Seite.
+                            In diesem Artikel erklären wir, warum die Ladezeit wichtig ist, wie Sie sie in fünf Minuten selbst prüfen und was die Websites kleiner Unternehmen am häufigsten ausbremst.
+                        </p>
+
+                        <h2>Warum die Geschwindigkeit wichtig ist</h2>
+                        <ul>
+                            <li><strong>Besucher springen ab.</strong> Eine langsame Website wirkt wie ein vernachlässigtes Schaufenster: Auch wenn Angebot und Preise stimmen, ist der erste Eindruck schlecht, und einen zweiten gibt es oft nicht.</li>
+                            <li><strong>Google misst sie.</strong> Die Nutzererfahrung auf der Seite, einschließlich der Ladezeit, ist eines der Signale, die Google berücksichtigt. Schnelligkeit bringt schwache Inhalte nicht nach oben, aber von zwei ähnlichen Seiten hat die langsamere schlechtere Karten. Wie Kunden aus Ihrer Umgebung Sie finden, haben wir im Artikel <a href="blog-local-seo.html">Lokales SEO</a> beschrieben.</li>
+                            <li><strong>Das Handy ist kein Desktop.</strong> Eine Seite, die im Büro mit schnellem Internet sofort da ist, kann auf dem Handy mit mobilen Daten deutlich länger brauchen.</li>
+                            <li><strong>Sie zahlen jeden Klick.</strong> Wenn Sie für Ihre Website werben und sie langsam lädt, haben Sie auch für Besucher bezahlt, die gegangen sind, bevor sie etwas gesehen haben.</li>
+                        </ul>
+
+                        <h2>So prüfen Sie die Ladezeit in fünf Minuten</h2>
+                        <ol>
+                            <li>Öffnen Sie das kostenlose Google-Tool <a href="https://pagespeed.web.dev/" rel="noopener">PageSpeed Insights</a>, geben Sie Ihre Adresse ein und starten Sie den Test. Achten Sie auf das Ergebnis für Mobilgeräte, nicht nur auf das für Desktop.</li>
+                            <li>Hat Ihre Website genug Besuche, sehen Sie oben, wie echte Besucher sie erleben. Darunter steht ein Labortest mit konkreten Vorschlägen.</li>
+                            <li>Probieren Sie dann das Wichtigste aus: Öffnen Sie die Website auf Ihrem eigenen Handy über mobile Daten, nicht über das WLAN im Büro.</li>
+                            <li>Wenn Sie die Google Search Console nutzen, zeigt der Bericht <em>Core Web Vitals</em> genau, welche Seiten ein Problem haben.</li>
+                            <li>Testen Sie nicht nur die Startseite. Prüfen Sie auch Galerie, Preisliste oder Produktseiten, denn die sind oft am schwersten.</li>
+                        </ol>
+
+                        <h2>Was die drei wichtigsten Werte bedeuten</h2>
+                        <p>Google beschreibt Geschwindigkeit und Stabilität einer Seite mit drei Werten, den sogenannten Core Web Vitals:</p>
+                        <table class="price-table">
+                            <thead>
+                                <tr><th>Wert</th><th>Was er misst</th><th>Gut</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>LCP</td><td>wann der größte Inhalt erscheint, meist das Hauptbild oder die Überschrift</td><td>bis 2,5 Sekunden</td></tr>
+                                <tr><td>INP</td><td>wie schnell die Seite auf Tippen oder Klicken reagiert</td><td>bis 200 Millisekunden</td></tr>
+                                <tr><td>CLS</td><td>wie stark sich Inhalte beim Laden verschieben</td><td>bis 0,1</td></tr>
+                            </tbody>
+                        </table>
+                        <p>Sie müssen nicht die perfekte Punktzahl 100 jagen. Ziel ist, dass alle drei Werte für Mobilgeräte im grünen Bereich liegen. Zwischen 92 und 100 Punkten merkt ein Besucher keinen Unterschied, zwischen zwei und acht Sekunden sehr wohl.</p>
+
+                        <h2>Was die Website eines kleinen Unternehmens am häufigsten bremst</h2>
+                        <ul>
+                            <li><strong>Zu große Fotos.</strong> Die häufigste Ursache. Ein Foto mit mehreren Megabyte direkt aus Kamera oder Handy wird in einem Rahmen von ein paar hundert Pixeln Breite angezeigt. Es sollte auf die tatsächliche Größe verkleinert und in einem modernen Format wie WebP gespeichert werden.</li>
+                            <li><strong>Zu viele Plugins und Skripte.</strong> Chat, zwei Analysetools, ein Slider, ein eingebetteter Social-Media-Feed und Plugins, die niemand mehr nutzt. Jedes davon bringt Code mit, den der Browser laden muss, bevor die Seite funktioniert.</li>
+                            <li><strong>Zu viele Schriften.</strong> Drei Schriftfamilien in fünf Stärken wirken harmlos, aber jede wird einzeln geladen.</li>
+                            <li><strong>Videos oder Karten, die sofort laden.</strong> Ein Hintergrundvideo auf der Startseite oder eine Karte unten auf der Seite können erst dann laden, wenn der Besucher sie wirklich braucht.</li>
+                            <li><strong>Langsames Hosting ohne Caching.</strong> Das billigste Hosting bedeutet oft einen Server, den Sie mit sehr vielen anderen Websites teilen. Wie Sie Hosting auswählen, erklären wir im Artikel <a href="blog-domain-hosting.html">Domain und Hosting</a>.</li>
+                            <li><strong>Veraltetes System und veraltete Plugins.</strong> Ein altes Theme oder Plugin ist oft langsamer und zugleich unsicherer.</li>
+                        </ul>
+
+                        <h2>Was Sie selbst tun können</h2>
+                        <p>Einiges geht ohne Entwickler. Verkleinern Sie ein neues Foto, bevor Sie es hochladen, zum Beispiel auf 1600 Pixel Breite, und achten Sie darauf, dass es nicht mehr als ein paar hundert Kilobyte hat. Entfernen Sie Plugins und eingebettete Inhalte, die niemand nutzt. Wenn jemand irgendwann drei Tools zur Besucherzählung eingebaut hat, brauchen Sie wahrscheinlich eines.</p>
+                        <p>Wiederholen Sie den Test nach jeder größeren Änderung. So wissen Sie sofort, ob eine neue Galerie oder ein neues Plugin die Website verlangsamt hat.</p>
+
+                        <p>Wenn Sie die Website selbst in einem Content-Management-System pflegen, prüfen Sie auch die Bildeinstellungen. Viele Systeme erstellen kleinere Fotoversionen für Handys selbst, aber das muss eingeschaltet sein, und vorher hochgeladene Fotos müssen manchmal neu verarbeitet werden.</p>
+
+                        <div class="article-tip">
+                            <p><strong>Tipp:</strong> Notieren Sie heute Ihren Wert für Mobilgeräte und wiederholen Sie den Test einmal im Monat. Eine Website wird selten über Nacht langsam. Meist wird sie Stück für Stück langsamer, mit jedem neuen Foto und Plugin, und eine regelmäßige Prüfung ist der einfachste Weg, das rechtzeitig zu bemerken.</p>
+                        </div>
+
+                        <h2>Wann Sie einen Entwickler brauchen</h2>
+                        <p>Sind die Werte danach immer noch rot, liegt die Ursache meist im Theme, im Code oder beim Hosting, und es braucht jemanden, der sich genau ansieht, was beim Laden passiert. Die Ladezeit prüfen wir auch im Rahmen der <a href="maintenance.html">Wartung</a>: Das Paket für Websites beginnt ab 50&nbsp;€ im Monat und umfasst bis zu drei kleine Änderungen pro Monat. Größere Arbeiten werden nach Stunden abgerechnet, 45&nbsp;€ pro Stunde.</p>
+                        <p>Bei einer neuen Website wird die Geschwindigkeit vom ersten Tag an eingeplant: optimierte Bilder, wenige externe Skripte und Code ohne überflüssige Bibliotheken. Mehr dazu auf der Seite <a href="web-development.html">Website-Erstellung</a>, alle Preise finden Sie in der <a href="pricing.html">Preisliste</a>.</p>
+
+                        <h2>Fazit</h2>
+                        <p>Eine schnelle Website bemerkt niemand, eine langsame sofort. Die Prüfung dauert fünf Minuten, und die häufigsten Ursachen, zu große Fotos und überflüssige Plugins, lassen sich oft ohne großen Aufwand beheben.</p>
+                        <p>Zeigt der Test rote Werte und Sie wissen nicht, wo Sie anfangen sollen, <a href="index.html#booking">buchen Sie eine kostenlose 30-minütige Beratung</a>, und wir sehen uns gemeinsam an, was Ihre Website bremst.</p>
+
+                        <p class="article-author">Milan Trbojević ist Inhaber von RDD Software in Rijeka, Kroatien. Seit 2021 entwickelt er mit einem kleinen Team Websites, Onlineshops und Apps für Kunden in ganz Europa.</p>
+
+                        <h2>Weiterlesen</h2>
+                        <ul class="page-related">
+                            <li><a href="blog-website-maintenance.html">Website-Wartung: was dazugehört und wann sie sich lohnt &rarr;</a></li>
+                            <li><a href="blog-local-seo.html">Lokales SEO: So finden Sie Kunden aus Ihrer Stadt &rarr;</a></li>
+                            <li><a href="maintenance.html">Wartungspakete: was enthalten ist &rarr;</a></li>
+                        </ul>
+                    </article>
+
+                    <section class="project-cta">
+                        <h2 class="project-cta__title"><span data-lang="hr">Imate projekt na umu?</span><span data-lang="en">Have a project in mind?</span><span data-lang="it">Hai un progetto in mente?</span><span data-lang="de">Haben Sie ein Projekt geplant?</span></h2>
+                        <p class="project-cta__text"><span data-lang="hr">Javite nam se i besplatno ćemo procijeniti opseg i cijenu vašeg projekta.</span><span data-lang="en">Get in touch and we will estimate the scope and price of your project free of charge.</span><span data-lang="it">Contattaci e stimeremo gratuitamente portata e prezzo del tuo progetto.</span><span data-lang="de">Melden Sie sich, und wir schätzen Umfang und Preis Ihres Projekts kostenlos ein.</span></p>
+                        <div class="project-cta__actions">
+                            <a class="project-cta__btn project-cta__btn--primary" href="index.html#contact"><span data-lang="hr">Pošaljite upit</span><span data-lang="en">Send an enquiry</span><span data-lang="it">Invia una richiesta</span><span data-lang="de">Anfrage senden</span></a>
+                            <a class="project-cta__btn" href="index.html#booking"><span data-lang="hr">Rezervirajte konzultacije</span><span data-lang="en">Book a consultation</span><span data-lang="it">Prenota una consulenza</span><span data-lang="de">Beratung buchen</span></a>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+        </section> <!-- end s-page -->
+
+    </main> <!-- end s-content -->
+
+
+    <!-- ## footer
+    ================================================== -->
+    <footer class="s-footer">
+
+        <div class="footer-circles" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <div class="row ss-footer-nav-row">
+            <div class="column">
+                <nav class="ss-footer-nav" aria-label="RDD Software" data-aria-label-hr="Podnožje" data-aria-label-en="Footer" data-aria-label-it="Piè di pagina" data-aria-label-de="Fußzeile">
+                    <div class="ss-footer-nav__group">
+                        <h2 class="ss-footer-nav__title"><span data-lang="hr">Usluge</span><span data-lang="en">Services</span><span data-lang="it">Servizi</span><span data-lang="de">Leistungen</span></h2>
+                        <ul>
+                            <li><a href="services.html"><span data-lang="hr">Sve usluge</span><span data-lang="en">All services</span><span data-lang="it">Tutti i servizi</span><span data-lang="de">Alle Leistungen</span></a></li>
+                            <li><a href="web-development.html"><span data-lang="hr">Izrada web stranica</span><span data-lang="en">Website development</span><span data-lang="it">Realizzazione siti web</span><span data-lang="de">Website-Erstellung</span></a></li>
+                            <li><a href="mobile-apps.html"><span data-lang="hr">Mobilne aplikacije</span><span data-lang="en">Mobile apps</span><span data-lang="it">App mobile</span><span data-lang="de">Mobile Apps</span></a></li>
+                            <li><a href="custom-software.html"><span data-lang="hr">Softver po mjeri</span><span data-lang="en">Custom software</span><span data-lang="it">Software su misura</span><span data-lang="de">Individuelle Software</span></a></li>
+                            <li><a href="maintenance.html"><span data-lang="hr">Održavanje</span><span data-lang="en">Maintenance</span><span data-lang="it">Manutenzione</span><span data-lang="de">Wartung</span></a></li>
+                            <li><a href="pricing.html"><span data-lang="hr">Cjenik</span><span data-lang="en">Pricing</span><span data-lang="it">Prezzi</span><span data-lang="de">Preise</span></a></li>
+                        </ul>
+                    </div>
+                    <div class="ss-footer-nav__group">
+                        <h2 class="ss-footer-nav__title"><span data-lang="hr">Tvrtka</span><span data-lang="en">Company</span><span data-lang="it">Azienda</span><span data-lang="de">Unternehmen</span></h2>
+                        <ul>
+                            <li><a href="index.html#about"><span data-lang="hr">O nama</span><span data-lang="en">About us</span><span data-lang="it">Chi siamo</span><span data-lang="de">Über uns</span></a></li>
+                            <li><a href="index.html#works"><span data-lang="hr">Projekti</span><span data-lang="en">Projects</span><span data-lang="it">Progetti</span><span data-lang="de">Projekte</span></a></li>
+                            <li><a href="demos.html"><span data-lang="hr">Demo primjeri</span><span data-lang="en">Demos</span><span data-lang="it">Demo</span><span data-lang="de">Demos</span></a></li>
+                            <li><a href="how-we-work.html"><span data-lang="hr">Kako radimo</span><span data-lang="en">How we work</span><span data-lang="it">Come lavoriamo</span><span data-lang="de">So arbeiten wir</span></a></li>
+                            <li><a href="blog.html">Blog</a></li>
+                            <li><a href="index.html#contact"><span data-lang="hr">Kontakt</span><span data-lang="en">Contact</span><span data-lang="it">Contatti</span><span data-lang="de">Kontakt</span></a></li>
+                        </ul>
+                    </div>
+                    <div class="ss-footer-nav__group">
+                        <h2 class="ss-footer-nav__title"><span data-lang="hr">Pratite nas</span><span data-lang="en">Follow us</span><span data-lang="it">Seguici</span><span data-lang="de">Folgen Sie uns</span></h2>
+                        <ul>
+                            <li><a href="https://www.linkedin.com/company/106879536/" target="_blank" rel="noopener noreferrer"><svg class="ss-footer-nav__icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></li>
+                            <li><a href="mailto:info@rdd.software">info@rdd.software</a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="column ss-copyright">
+                <span>© Copyright RDD <script>document.write(/\d{4}/.exec(Date())[0] + ".")</script></span>
+                <span><a href="privacy.html" data-lang="hr">Izjava o privatnosti</a><a href="privacy.html" data-lang="en">Privacy Policy</a><a href="privacy.html" data-lang="it">Informativa sulla privacy</a><a href="privacy.html" data-lang="de">Datenschutzerklärung</a></span>
+                <span><a href="terms.html" data-lang="hr">Opći uvjeti poslovanja</a><a href="terms.html" data-lang="en">Terms and Conditions</a><a href="terms.html" data-lang="it">Condizioni generali</a><a href="terms.html" data-lang="de">AGB</a></span>
+                <span><a href="#0" data-consent-open data-lang="hr">Postavke kolačića</a><a href="#0" data-consent-open data-lang="en">Cookie settings</a><a href="#0" data-consent-open data-lang="it">Impostazioni cookie</a><a href="#0" data-consent-open data-lang="de">Cookie-Einstellungen</a></span>
+            </div>
+
+            <div class="ss-go-top">
+                <a class="smoothscroll" title="Na vrh" data-title-hr="Na vrh" data-title-en="Back to top" data-title-it="Torna su" data-title-de="Nach oben" aria-label="Na vrh" data-aria-label-hr="Na vrh" data-aria-label-en="Back to top" data-aria-label-it="Torna su" data-aria-label-de="Nach oben" href="#top">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill-rule="evenodd" clip-rule="evenodd">
+                        <path d="M11 2.206l-6.235 7.528-.765-.645 7.521-9 7.479 9-.764.646-6.236-7.53v21.884h-1v-21.883z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="column">
+                <p class="ss-legal">R.D.D., obrt za računalno programiranje, vl. Milan Trbojević &middot; Mihovilići 2b, 51000 Rijeka &middot; OIB 09887105714 &middot; <span data-lang="hr">upisan u Obrtni registar, MBO 98224476</span><span data-lang="en">registered in the Croatian Register of Crafts, MBO 98224476</span><span data-lang="it">iscritto al Registro croato dell'artigianato, MBO 98224476</span><span data-lang="de">eingetragen im kroatischen Gewerberegister, MBO 98224476</span> &middot; <span data-lang="hr">nije u sustavu PDV-a</span><span data-lang="en">not registered for VAT</span><span data-lang="it">non soggetto a IVA</span><span data-lang="de">nicht umsatzsteuerpflichtig</span> &middot; <a href="mailto:info@rdd.software">info@rdd.software</a></p>
+            </div>
+        </div>
+
+    </footer> <!-- end s-footer -->
+
+</div> <!-- end -s-pagewrap -->
+
+
+<!-- Java Script
+================================================== -->
+<script src="js/plugins.js?v=2"></script>
+<script src="js/main.js?v=2"></script>
+<!-- Google Analytics - loaded only after the visitor accepts cookies -->
+<script src="js/sticky-cta.js?v=2"></script>
+<script src="js/guide.js?v=2"></script>
+<script src="js/consent.js?v=3"></script>
+
+</body>
+</html>

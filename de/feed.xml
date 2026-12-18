@@ -7,6 +7,13 @@
     <language>de</language>
     <atom:link href="https://rdd.software/de/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Website-Geschwindigkeit: warum sie wichtig ist und wie Sie sie prüfen</title>
+      <link>https://rdd.software/de/blog-website-speed.html</link>
+      <guid isPermaLink="true">https://rdd.software/de/blog-website-speed.html</guid>
+      <pubDate>Thu, 17 Dec 2026 07:00:00 +0000</pubDate>
+      <description>Wie Sie die Ladezeit Ihrer Website in fünf Minuten prüfen, was LCP, INP und CLS bedeuten und was Websites kleiner Unternehmen am häufigsten bremst.</description>
+    </item>
+    <item>
       <title>Wiederkehrende Aufgaben im kleinen Betrieb automatisieren</title>
       <link>https://rdd.software/de/blog-small-business-automation.html</link>
       <guid isPermaLink="true">https://rdd.software/de/blog-small-business-automation.html</guid>
