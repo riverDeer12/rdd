@@ -358,8 +358,9 @@ biti prijavljen na GitHub i otvoriti repozitorij stranice.
 
 ### Novi članak na blogu: pregled i objava
 
-**Čemu služi:** novi članak (na sva četiri jezika) priprema se automatski, ali na stranicu
-izlazi tek kad ga vi odobrite.
+**Čemu služi:** novi članak (na sva četiri jezika) priprema se i objavljuje automatski.
+Od 18. 12. 2026. pull request se spaja odmah nakon provjera, bez čekanja na vaše odobrenje,
+a vi članak pregledate na stranici.
 
 **Kako stiže:**
 
@@ -369,19 +370,17 @@ izlazi tek kad ga vi odobrite.
    vaš pregled*). GitHub vam zbog toga šalje e-mail, ako su vam uključene obavijesti za
    spominjanja (GitHub → Settings → Notifications).
 
-**Kako ga objaviti:**
+**Kako ga pregledati:**
 
 1. Otvorite pull request iz e-maila ili s kartice **Pull requests** u repozitoriju.
-2. U opisu pročitajte uvodni odlomak, a na kartici **Files changed** pregledajte članak.
-   Hrvatski tekst je u dijelovima označenima s `data-lang="hr"`.
-3. Ako ste zadovoljni, kliknite **Merge pull request**, a zatim **Confirm merge**.
-4. Članak se objavljuje automatski za nekoliko minuta (vidi [Kako provjeriti je li promjena vidljiva](#kako-provjeriti-je-li-promjena-vidljiva-na-stranici)).
+2. U opisu pročitajte uvodni odlomak i poveznicu na članak.
+3. Pull request je već spojen ili će biti za nekoliko minuta; ne trebate ništa kliknuti.
+4. Članak je na stranici nekoliko minuta nakon spajanja (vidi [Kako provjeriti je li promjena vidljiva](#kako-provjeriti-je-li-promjena-vidljiva-na-stranici)).
 
 > Slika: pull request „Blog: …” s komentarom koji spominje vlasnika i gumbom „Merge pull request”.
 
-**Ako nešto treba promijeniti:** napišite komentar na pull requestu. Komentar sam po sebi ne
-mijenja članak: izmjene mora napraviti onaj tko članak priprema, a vi zatim ponovno pregledate.
-**Ako članak ne želite objaviti:** kliknite **Close pull request**.
+**Ako nešto treba promijeniti ili članak ne želite na stranici:** javite to Claudeu (u razgovoru
+ili komentarom na pull requestu). Ispravak ili uklanjanje članka ide kao novi pull request.
 
 **Nakon objave, LinkedIn:** kad je članak vidljiv na rdd.software, sustav ga pokušava sam
 objaviti na LinkedIn stranici tvrtke. Ako to nije moguće (automatska objava nije uključena ili

@@ -75,7 +75,8 @@ Konvencije rada:
 
 - Promjene stranice (izvori, CSS, JS, alati) commitaju se izravno na `master`.
 - Blog članci idu na granu `blog/<slug>` i u pull request prema `master`;
-  objavljuju se tek kad vlasnik spoji PR (detalji u [blog-guide.md](blog-guide.md)).
+  PR se spaja odmah nakon provjera (trajno dopuštenje vlasnika od 18. 12. 2026.;
+  detalji u [blog-guide.md](blog-guide.md)).
 - GitHub Actions nakon pusha na `master` pokreće build, commita generirane
   datoteke i traži novu objavu na GitHub Pages ([poglavlje 8](#8-build-i-deploy)).
 
@@ -498,7 +499,7 @@ tekstove za sva četiri jezika i engleski kao rezervu. Gdje se koristi
 | --- | --- | --- | --- | --- |
 | `build.yml` („Build pages”) | push na `master` koji mijenja `src/**`, `tools/**` ili sam workflow; ručno (`workflow_dispatch`) | checkout → `python3 tools/build.py` → `python3 tools/check_links.py` → ako ima promjena, commit „Build pages from src/” kao `github-actions[bot]` i push → `gh api --method POST repos/<repo>/pages/builds` | `contents: write`, `pages: write` | `github.token` (kao `GH_TOKEN`) |
 | `linkedin.yml` („LinkedIn”) | push na `master` koji mijenja `src/blog-*.html` | checkout (`fetch-depth: 0`) → novi članci = `git diff --diff-filter=A` između `before` i `GITHUB_SHA` → čekanje da `https://rdd.software/<slug>.html` vrati 200 (do 40 × 15 s) → `python3 tools/linkedin_post.py` samo za članke koji su dostupni; ostali se ne objavljuju, a run završava s greškom koja ih navodi | `contents: read`, `issues: write` | `LINKEDIN_ACCESS_TOKEN`, `LINKEDIN_ORG_ID`, `github.token` (kao `GITHUB_TOKEN`) |
-| `blog-email.yml` („Blog e-mail”) | `pull_request` (`opened`, `reopened`) prema `master`, samo ako grana počinje s `blog/` | komentar na PR koji spominje vlasnika repozitorija, s uputom kako pregledati i spojiti članak; GitHub zbog spominjanja šalje e-mail | `pull-requests: write` | `github.token` (kao `GH_TOKEN`) |
+| `blog-email.yml` („Blog e-mail”) | `pull_request` (`opened`, `reopened`) prema `master`, samo ako grana počinje s `blog/` | komentar na PR koji spominje vlasnika repozitorija i javlja da se članak objavljuje automatski; GitHub zbog spominjanja šalje e-mail | `pull-requests: write` | `github.token` (kao `GH_TOKEN`) |
 | `site-check.yml` („Site check”) | ponedjeljkom u 05:17 UTC (`17 5 * * 1`); ručno | Python 3.12 → `python3 tools/site_check.py --report report.md` (`continue-on-error`) → otvara issue „Provjera stranice: nešto ne radi” sa spominjanjem vlasnika, dodaje komentar u već otvoreni ili ga zatvara kad sve ponovno radi | `contents: read`, `issues: write` | `github.token` (kao `GH_TOKEN`) |
 
 Napomena: push napravljen s `GITHUB_TOKEN` ne pokreće druge workflowe, zato
@@ -515,7 +516,8 @@ repozitorij javan.
 
 ### 6.3 Blog e-mail i pisanje članaka
 
-`blog-email.yml` obavještava vlasnika da članak čeka pregled. Samo pisanje
+`blog-email.yml` obavještava vlasnika da je novi članak pripremljen i da se
+objavljuje automatski. Samo pisanje
 članka (prema [blog-guide.md](blog-guide.md) i rasporedu iz `blog_day.py`)
 ne radi nijedan workflow u repozitoriju; prema `docs/blog-schedule.md` i
 docstringu `blog_day.py` to radi „tjedna rutina” izvan repozitorija koja
