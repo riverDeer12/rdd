@@ -1,8 +1,9 @@
 # RDD Software blog: how articles are written
 
 One article a week, on a day picked by `tools/blog_day.py`. Each article is
-prepared on its own branch and opened as a pull request; it goes live only
-when Milan merges it. This file is the brief for whoever writes the next one,
+prepared on its own branch, opened as a pull request and merged right away
+once the checks pass (Milan's standing permission of 18 December 2026); he
+reads it on the live site and asks for changes if needed. This file is the brief for whoever writes the next one,
 person or Claude.
 
 ## Steps
@@ -40,6 +41,12 @@ person or Claude.
 10. Commit on a branch `blog/<slug>`, push it and open a pull request into
    `master` titled `Blog: <Croatian title>`, with the Croatian lead paragraph
    and the list of languages in the description. Never push to `master`.
+11. Wait until the checks on the pull request pass, then merge it
+   (`gh api -X PUT repos/riverDeer12/rdd/pulls/<n>/merge -f merge_method=merge`
+   or the Merge button). After the merge, wait for "Build pages" and
+   "pages build and deployment" to succeed and open the article on
+   rdd.software in all four languages. If the merge is refused, leave the pull
+   request open and say so.
 
 ## Facts you may use
 

@@ -1,4 +1,5 @@
-# Lets Milan know by e-mail when a new blog article is waiting for review:
+# Lets Milan know by e-mail when a new blog article has been prepared (it is
+# merged and published right away once the checks pass):
 # when a pull request from a blog/... branch is opened, this posts a comment
 # that mentions him. GitHub e-mails @mentions (Settings > Notifications >
 # "Participating, @mentions and custom": Email), and since the comment comes
@@ -26,10 +27,8 @@ jobs:
           OWNER: ${{ github.repository_owner }}
         run: |
           cat > comment.md <<MSG
-          @${OWNER} novi članak čeka vaš pregled.
+          @${OWNER} novi članak je pripremljen i objavljuje se automatski: pull request se spaja čim prođu provjere, a članak je na stranici za par minuta.
 
-          **Kako objaviti:** otvorite karticu **Files changed** i pročitajte članak, a kad ste zadovoljni kliknite **Merge pull request**. Članak se objavljuje automatski za par minuta.
-
-          Ako nešto treba promijeniti, napišite komentar ovdje ili zatvorite pull request ako članak ne želite objaviti.
+          Pročitajte ga na stranici ili na kartici **Files changed**. Ako nešto treba promijeniti ili članak ne želite na stranici, napišite komentar ovdje ili javite Claudeu, pa ide ispravak kao novi pull request.
           MSG
           gh pr comment "$PR" --body-file comment.md
