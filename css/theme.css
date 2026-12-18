@@ -59,6 +59,12 @@ html[data-theme="light"] .price-amount {
     color: var(--color-2-dark);
 }
 
+/* index.html: the booking note sits on a tinted panel, where the light grey
+   text falls just short of 4.5:1 */
+html[data-theme="light"] .contact-booking__note {
+    color: var(--color-text);
+}
+
 html[data-theme="light"] .text-pretitle.with-line::before {
     background-color: rgba(0, 0, 0, .4);
 }
