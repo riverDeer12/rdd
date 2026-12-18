@@ -9,12 +9,12 @@
 - **Zadnje ažurirano:** 2026-12-18
 
 ## Zadnje isporučeno
+- 2026-12-18 Dizajnerski audit (Impeccable): kontrast napomene uz rezervaciju u svijetloj temi; Topple bez tvrdnje da je Android na Google Playu
 - 2026-12-18 Blog: Brzina web stranice: zašto je važna i kako je provjeriti (PR #30)
 - 2026-12-18 Topple: uklonjen gumb za Google Play (Android je još u zatvorenom testiranju, poveznica je javno vraćala 404) (PR #30)
 - 2026-12-17 Testovi i provjera poveznica rade i na Windowsu (PR #29)
 - 2026-12-13 Linkovi na nove stranice za djelatnosti sa stranica za Rijeku, čišćenje i izradu web stranica
 - 2026-12-13 build.py: uklonjeno upozorenje za Python 3.14 (re.split s maxsplit)
-- 2026-12-13 Stranice za restorane, salone te izlete i najam; stranica „Kako radimo”; odjeljak „Za vašu djelatnost” na uslugama
 
 ## Čeka
 - Na vlasniku: ručna objava na LinkedInu za blog članke (issuei #17–#31; automatska objava nema pristupne podatke)
