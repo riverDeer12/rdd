@@ -9,12 +9,12 @@
 - **Zadnje ažurirano:** 2026-12-18
 
 ## Zadnje isporučeno
+- 2026-12-18 Mobitel: manje praznog prostora ispod velikog naslova; gumb „Pomoć” više ne prekriva podnožje stranica projekata
 - 2026-12-18 Dizajnerski audit (Impeccable): kontrast napomene uz rezervaciju u svijetloj temi; Topple bez tvrdnje da je Android na Google Playu
 - 2026-12-18 Blog: Brzina web stranice: zašto je važna i kako je provjeriti (PR #30)
 - 2026-12-18 Topple: uklonjen gumb za Google Play (Android je još u zatvorenom testiranju, poveznica je javno vraćala 404) (PR #30)
 - 2026-12-17 Testovi i provjera poveznica rade i na Windowsu (PR #29)
 - 2026-12-13 Linkovi na nove stranice za djelatnosti sa stranica za Rijeku, čišćenje i izradu web stranica
-- 2026-12-13 build.py: uklonjeno upozorenje za Python 3.14 (re.split s maxsplit)
 
 ## Čeka
 - Na vlasniku: ručna objava na LinkedInu za blog članke (issuei #17–#31; automatska objava nema pristupne podatke)
@@ -22,6 +22,7 @@
 - Na vlasniku: izjave klijenata i pristanci za objavu
 - Na vlasniku: brojke za odjeljak „Rezultat” na stranicama projekata
 - Na vlasniku: odluka o e-mail pretplati na blog (vanjski servis)
+- Na vlasniku: odluka o ujednačavanju dizajna stranica projekata s ostatkom stranice (nalaz audita)
 - Topple: vratiti gumb za Google Play kad Android izađe u produkciju (zatvoreno testiranje, 12 testera kroz 14 dana)
 
 ## Klijent

@@ -378,6 +378,14 @@ a:visited {
     border-top: 1px solid var(--border);
 }
 
+/* phones: room below the footer so the round "Help" button (css/guide.css)
+   does not cover the company details when scrolled to the end */
+@media screen and (max-width: 900px) {
+    .back-footer {
+        padding-bottom: 72px;
+    }
+}
+
 .gallery-carousel {
     position: relative;      /* the phone layout overlays the arrows on the images */
     display: flex;

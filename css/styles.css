@@ -3332,6 +3332,11 @@ img.u-pull-left {
         --text-huge-multiplier: .58;
     }
 
+    /* less empty space between the big title and the page content */
+    .intro-content {
+        padding-bottom: var(--vspace-1);
+    }
+
     .intro-scrolldown {
         right: 2.4rem;
     }
