@@ -467,6 +467,69 @@ def read_next(out, page, lang):
 
 
 # --------------------------------------------------------------------
+# client testimonials on the home page, from src/testimonials.json; with an
+# empty list nothing is written, not even the heading. The repository is
+# public, so only statements the client has confirmed belong in that file.
+# --------------------------------------------------------------------
+TESTIMONIALS = re.compile(r'[ \t]*<!-- testimonials: .*?-->\n')
+TESTIMONIALS_TITLE = {'hr': 'Što kažu klijenti', 'en': 'What clients say',
+                      'it': 'Cosa dicono i clienti', 'de': 'Was Kunden sagen'}
+
+
+def load_testimonials():
+    path = os.path.join(SRC, 'testimonials.json')
+    if not os.path.exists(path):
+        return []
+    entries = json.loads(read_text(path))
+    for number, entry in enumerate(entries, 1):
+        where = 'testimonials.json, entry %d' % number
+        for key in ('name', 'company'):
+            if not str(entry.get(key) or '').strip():
+                raise ValueError('%s: "%s" is missing' % (where, key))
+        for key in ('quote', 'role'):
+            for lang in LANGS:
+                if not str((entry.get(key) or {}).get(lang) or '').strip():
+                    raise ValueError('%s: "%s" is missing in %s' % (where, key, lang))
+        try:
+            confirmed = datetime.date.fromisoformat(entry.get('confirmed') or '')
+        except (TypeError, ValueError):
+            raise ValueError('%s: "confirmed" must be the date (YYYY-MM-DD) the client confirmed the text' % where)
+        if confirmed > datetime.date.today():
+            raise ValueError('%s: "confirmed" is in the future' % where)
+        if entry.get('project') and not os.path.exists(os.path.join(SRC, entry['project'])):
+            raise ValueError('%s: no page %s' % (where, entry['project']))
+    return entries
+
+
+def testimonials(out, page, lang, entries):
+    if page != 'index.html':
+        return out
+    items = ''
+    for entry in entries:
+        company = html.escape(entry['company'])
+        if entry.get('project'):
+            company = '<a href="%s">%s</a>' % (html.escape(entry['project']), company)
+        items += (
+            '                        <figure class="testimonial">\n'
+            '                            <blockquote><p>%s</p></blockquote>\n'
+            '                            <figcaption><strong>%s</strong><span>%s, %s</span></figcaption>\n'
+            '                        </figure>\n'
+        ) % (html.escape(entry['quote'][lang]), html.escape(entry['name']),
+             html.escape(entry['role'][lang]), company)
+    section = '' if not items else (
+        '        <section id="testimonials" class="s-testimonials target-section">\n'
+        '            <div class="row">\n'
+        '                <div class="column lg-12">\n'
+        '                    <h2 class="text-pretitle">%s</h2>\n'
+        '                    <div class="testimonial-list">\n%s'
+        '                    </div>\n'
+        '                </div>\n'
+        '            </div>\n'
+        '        </section>\n\n') % (TESTIMONIALS_TITLE[lang], items)
+    return TESTIMONIALS.sub(lambda m: section, out, count=1)
+
+
+# --------------------------------------------------------------------
 # the author: his name on the blog links to author.html, which lists
 # every article
 # --------------------------------------------------------------------
@@ -582,6 +645,7 @@ def write_sitemap(pages, changed):
 
 def main():
     pages = sorted(f for f in os.listdir(SRC) if f.endswith('.html'))
+    entries = load_testimonials()
     changed = set()
     written = 0
     for page in pages:
@@ -591,7 +655,7 @@ def main():
             # the copyright year, written at build time instead of with document.write
             out = out.replace(COPYRIGHT_SCRIPT, '%d.' % datetime.date.today().year)
             out = project_data(read_next(breadcrumbs(out, page, lang), page, lang), page, lang)
-            out = author_links(out, page, lang)
+            out = testimonials(author_links(out, page, lang), page, lang, entries)
             folder = ROOT if lang == DEFAULT_LANG else os.path.join(ROOT, lang)
             os.makedirs(folder, exist_ok=True)
             target = os.path.join(folder, page)
