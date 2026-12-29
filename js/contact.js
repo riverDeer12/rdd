@@ -92,7 +92,8 @@
             company: fields.namedItem('company').value.trim(),
             type: fields.namedItem('cf-type').value,
             budget: fields.namedItem('cf-budget').value,
-            message: fields.namedItem('message').value.trim()
+            message: fields.namedItem('message').value.trim(),
+            source: fields.namedItem('cf-source').value
         };
 
         if (!data.name || !data.message || !emailInput.checkValidity() || !data.email) {
@@ -112,6 +113,7 @@
             'Vrsta projekta': data.type || '-',
             'Okvirni budžet': data.budget || '-',
             'Poruka': data.message,
+            'Kako su nas našli': data.source || '-',
             'Jezik posjetitelja': lang().toUpperCase()
         };
 

@@ -806,6 +806,10 @@
                                 <label for="cf-message"><span data-lang="hr">Poruka</span><span data-lang="en">Message</span><span data-lang="it">Messaggio</span><span data-lang="de">Nachricht</span> <span class="contact-form__req" aria-hidden="true">*</span></label>
                                 <textarea id="cf-message" name="message" required maxlength="5000" data-ph-hr="Ukratko opišite projekt ili pitanje…" data-ph-en="Briefly describe your project or question…" data-ph-it="Descrivi brevemente il progetto o la domanda…" data-ph-de="Beschreiben Sie kurz Ihr Projekt oder Ihre Frage…" placeholder="Ukratko opišite projekt ili pitanje…"></textarea>
                             </div>
+                            <div class="form-field contact-form__full">
+                                <label for="cf-source"><span data-lang="hr">Kako ste nas našli? <span class="contact-form__opt">(neobavezno)</span></span><span data-lang="en">How did you find us? <span class="contact-form__opt">(optional)</span></span><span data-lang="it">Come ci hai trovato? <span class="contact-form__opt">(facoltativo)</span></span><span data-lang="de">Wie haben Sie uns gefunden? <span class="contact-form__opt">(optional)</span></span></label>
+                                <div class="contact-select"><select id="cf-source" name="cf-source"><option value="" data-label-hr="Odaberite…" data-label-en="Choose…" data-label-it="Scegli…" data-label-de="Bitte wählen…">Odaberite…</option><option value="Google ili druga tražilica" data-label-hr="Google ili druga tražilica" data-label-en="Google or another search engine" data-label-it="Google o un altro motore di ricerca" data-label-de="Google oder eine andere Suchmaschine">Google ili druga tražilica</option><option value="AI alat" data-label-hr="AI alat (npr. ChatGPT)" data-label-en="An AI tool (e.g. ChatGPT)" data-label-it="Uno strumento di IA (es. ChatGPT)" data-label-de="Ein KI-Tool (z. B. ChatGPT)">AI alat (npr. ChatGPT)</option><option value="LinkedIn ili druga društvena mreža" data-label-hr="LinkedIn ili druga društvena mreža" data-label-en="LinkedIn or another social network" data-label-it="LinkedIn o un altro social network" data-label-de="LinkedIn oder ein anderes soziales Netzwerk">LinkedIn ili druga društvena mreža</option><option value="Preporuka" data-label-hr="Preporuka" data-label-en="Recommendation" data-label-it="Passaparola" data-label-de="Empfehlung">Preporuka</option><option value="Projekt koji smo izradili" data-label-hr="Projekt koji ste izradili" data-label-en="A project you built" data-label-it="Un progetto realizzato da voi" data-label-de="Ein Projekt von Ihnen">Projekt koji ste izradili</option><option value="Nešto drugo" data-label-hr="Nešto drugo" data-label-en="Something else" data-label-it="Altro" data-label-de="Etwas anderes">Nešto drugo</option></select><svg class="contact-select__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div>
+                            </div>
                             </div>
 
                             <div class="contact-form__hp" aria-hidden="true">
@@ -814,7 +818,7 @@
                             </div>
 
                             <div class="contact-form__actions">
-                                <p class="contact-form__privacy"><span data-lang="hr">Vaše podatke koristimo samo za odgovor na upit, u skladu s <a href="privacy.html">Izjavom o privatnosti</a>.</span><span data-lang="en">We use your details only to reply to your enquiry, in line with our <a href="privacy.html">Privacy Policy</a>.</span><span data-lang="it">Usiamo i tuoi dati solo per rispondere alla richiesta, in conformità all'<a href="privacy.html">Informativa sulla privacy</a>.</span><span data-lang="de">Wir verwenden Ihre Daten nur zur Beantwortung Ihrer Anfrage gemäß unserer <a href="privacy.html">Datenschutzerklärung</a>.</span></p>
+                                <p class="contact-form__privacy"><span data-lang="hr">Vaše podatke koristimo za odgovor na upit, u skladu s <a href="privacy.html">Izjavom o privatnosti</a>.</span><span data-lang="en">We use your details to reply to your enquiry, in line with our <a href="privacy.html">Privacy Policy</a>.</span><span data-lang="it">Usiamo i tuoi dati per rispondere alla richiesta, in conformità all'<a href="privacy.html">Informativa sulla privacy</a>.</span><span data-lang="de">Wir verwenden Ihre Daten zur Beantwortung Ihrer Anfrage gemäß unserer <a href="privacy.html">Datenschutzerklärung</a>.</span></p>
                                 <button type="submit" class="contact-form__submit"><span data-lang="hr">Pošalji upit</span><span data-lang="en">Send enquiry</span><span data-lang="it">Invia richiesta</span><span data-lang="de">Anfrage senden</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
                             </div>
 
@@ -919,7 +923,7 @@
 ================================================== -->
 <script src="js/plugins.js?v=2"></script>
 <script src="js/main.js?v=2"></script>
-<script src="js/contact.js?v=3"></script>
+<script src="js/contact.js?v=4"></script>
 <script src="js/booking.js?v=2"></script>
 <!-- Google Analytics - loaded only after the visitor accepts cookies -->
 <script src="js/guide.js?v=2"></script>

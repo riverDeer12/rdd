@@ -273,7 +273,9 @@ index.html#booking (booking.js) ──► Cal.com inline embed (učitava se tek 
 
 - **`contact.js`**: obrazac `#contact-form` šalje JSON na FormSubmit
   (`ENDPOINT`, nasumični alias umjesto adrese). Nazivi polja u e-mailu su
-  hrvatski. Provjera: ime, ispravan e-mail i poruka. Skriveno polje `_honey`
+  hrvatski. Provjera: ime, ispravan e-mail i poruka. Neobavezno
+  polje `cf-source` („Kako ste nas našli?”) stiže samo u e-mailu, ne u
+  Analytics. Skriveno polje `_honey`
   (`#cf-hp`) služi protiv spama. Uspjeh šalje `generate_lead`.
   `applyEstimate()` jednom pročita i obriše `rdd-estimate`, odabere vrstu
   projekta (`cf-type`, `<select>`) i budžet (`cf-budget`, radio gumbi) ako

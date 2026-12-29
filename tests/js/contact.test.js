@@ -24,6 +24,7 @@ function contactPage(lang, options) {
     const fields = {
         name: field('name', o.values.name), email: email, company: field('company', o.values.company),
         'cf-type': select, 'cf-budget': budget, message: field('message', o.values.message),
+        'cf-source': field('cf-source', o.values.source),
         _honey: field('_honey', ''),
     };
     const submit = { disabled: false, innerHTML: '<span>Send</span>', textContent: '' };
@@ -133,6 +134,7 @@ test('a valid enquiry is sent with Croatian field names and the visitor language
     assert.equal(payload['Vrsta projekta'], 'Web stranica');
     assert.equal(payload['Okvirni budžet'], '-');
     assert.equal(payload['Poruka'], 'Hallo');
+    assert.equal(payload['Kako su nas našli'], '-');
     assert.equal(payload['Jezik posjetitelja'], 'DE');
     assert.equal(payload._subject, 'Novi upit s rdd.software: Ana Example');
     assert.match(payload._autoresponse, /^Vielen Dank für Ihre Anfrage!/);
@@ -145,6 +147,14 @@ test('a valid enquiry is sent with Croatian field names and the visitor language
     assert.equal(p.submit.innerHTML, '<span>Send</span>');
     assert.deepEqual(JSON.parse(JSON.stringify(p.tracked)),
         [['generate_lead', { method: 'contact_form', project_type: 'Web stranica', budget: 'none' }]]);
+});
+
+test('how the visitor found us goes into the email, not into Analytics', async () => {
+    const p = contactPage('hr', { values: { name: 'Ana', email: 'ana@example.com', message: 'Bok', source: 'Preporuka' } });
+    p.submitForm();
+    assert.equal(p.requests[0].payload['Kako su nas našli'], 'Preporuka');
+    await h.flush();
+    assert.ok(!JSON.stringify(p.tracked).includes('Preporuka'));
 });
 
 test('a refused or failed sending shows the error and keeps the form filled', async () => {

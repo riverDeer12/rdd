@@ -234,7 +234,8 @@ izborniku i svi gumbi **Pošaljite upit** / **Zatražite ponudu** vode ovamo).
 4. Po želji odaberite **Okvirni budžet**: **Još ne znam**, **Do 1.000 €**,
    **1.000 – 3.000 €**, **3.000 – 10.000 €** ili **Više od 10.000 €**.
 5. U **Poruka** ukratko opišite projekt ili pitanje (obavezno).
-6. Kliknite **Pošalji upit**. Dok se šalje, na gumbu piše **Šaljem…**
+6. Po želji odaberite **Kako ste nas našli? (neobavezno)**.
+7. Kliknite **Pošalji upit**. Dok se šalje, na gumbu piše **Šaljem…**
 
 > Slika: ispunjen kontakt obrazac i poruka o uspješnom slanju ispod gumba.
 
