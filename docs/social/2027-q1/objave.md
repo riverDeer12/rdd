@@ -279,20 +279,21 @@ Koji biste posao prvi predali programu?
 Slika: `images/apex.jpg`
 
 ```text
-Osobni trener često vodi klijente u tablici, termine u porukama, a plaćene treninge u glavi.
+„Prije smo termine i kredite za treninge vodili u Excel tablicama i porukama. Sada je sve u jednoj aplikaciji, a tjedno uštedimo oko pet sati administracije.”
 
-Apex Performance Fit to spaja u jednu platformu.
+Gabriel Mihelčić, vlasnik, Apex Performance
 
-Trener upravlja klijentima, kreditima za treninge i rasporedom, a otkazivanje odobri ili odbije bez dopisivanja.
+Što se promijenilo u praksi:
+• trener na jednom mjestu vodi klijente, kredite i raspored
+• otkazivanje odobri ili odbije bez dopisivanja
+• sportaš sam rezervira termin i prati raspored i tjelesne mjere
 
-Sportaš rezervira termin i prati raspored i tjelesne mjere.
-
-Radi u pregledniku te kao aplikacija za iPhone, iPad i Android. Ovdje aplikacija ima smisla jer je ljudi otvaraju redovito, oko svakog treninga.
+Apex Performance Fit radi u pregledniku te kao aplikacija za iPhone, iPad i Android. Ovdje aplikacija ima smisla jer je ljudi otvaraju redovito, oko svakog treninga.
 
 Pogledajte projekt:
 https://rdd.software/apex-performance-details.html?utm_source=linkedin&utm_medium=social&utm_campaign=2027-q1&utm_content=apex
 
-Ako termine vodite u porukama: što vam se najčešće izgubi?
+Koliko sati tjedno vama odlazi na dogovaranje termina?
 ```
 
 ### G5 · Google · petak, 5. 2. 2027. u 09:00
