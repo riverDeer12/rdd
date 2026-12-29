@@ -1,1 +1,92 @@
-[]
+[
+  {
+    "quote": {
+      "hr": "Prije smo termine i kredite za treninge vodili u Excel tablicama i porukama. Sada je sve u jednoj aplikaciji, a tjedno uštedimo oko pet sati administracije.",
+      "en": "We used to keep track of appointments and training credits in Excel spreadsheets and messages. Now everything is in one app, and we save about five hours of admin a week.",
+      "it": "Prima gestivamo appuntamenti e crediti per gli allenamenti con fogli Excel e messaggi. Ora è tutto in un'unica app e risparmiamo circa cinque ore di amministrazione a settimana.",
+      "de": "Früher haben wir Termine und Trainingsguthaben in Excel-Tabellen und Nachrichten verwaltet. Jetzt ist alles in einer App, und wir sparen pro Woche rund fünf Stunden Verwaltungsaufwand."
+    },
+    "name": "Gabriel Mihelčić",
+    "role": {
+      "hr": "vlasnik",
+      "en": "Owner",
+      "it": "titolare",
+      "de": "Inhaber"
+    },
+    "company": "Apex Performance",
+    "project": "apex-performance-details.html",
+    "confirmed": "2026-12-29"
+  },
+  {
+    "quote": {
+      "hr": "Trebala nam je trgovina s kartičnim plaćanjem i dostavom u paketomate. Od pokretanja nam je najviše pomoglo što je cijeli proces od narudžbe do otpreme potpuno automatiziran.",
+      "en": "We needed a shop with card payments and parcel locker delivery. What has helped us most since launch is that the whole process, from order to dispatch, is fully automated.",
+      "it": "Ci serviva un negozio con pagamento con carta e consegna nei locker. Dal lancio, ciò che ci ha aiutato di più è che l'intero processo, dall'ordine alla spedizione, è completamente automatizzato.",
+      "de": "Wir brauchten einen Shop mit Kartenzahlung und Lieferung an Paketautomaten. Seit dem Start hilft uns am meisten, dass der gesamte Ablauf von der Bestellung bis zum Versand vollständig automatisiert ist."
+    },
+    "name": "Nicola Capobianco",
+    "role": {
+      "hr": "vlasnik brenda ReViv Plus",
+      "en": "Owner of the ReViv Plus brand",
+      "it": "titolare del marchio ReViv Plus",
+      "de": "Inhaber der Marke ReViv Plus"
+    },
+    "company": "Capobianco d.o.o.",
+    "project": "reviv-plus-details.html",
+    "confirmed": "2026-12-29"
+  },
+  {
+    "quote": {
+      "hr": "Trebala nam je platforma za suradnju akademske zajednice i gospodarstva. Danas nam služi za povezivanje studenata, istraživača i tvrtki na konkretnim projektima i praksama.",
+      "en": "We needed a platform for collaboration between academia and business. Today we use it to connect students, researchers and companies on specific projects and internships.",
+      "it": "Ci serviva una piattaforma per la collaborazione tra mondo accademico e imprese. Oggi la usiamo per mettere in contatto studenti, ricercatori e aziende su progetti concreti e tirocini.",
+      "de": "Wir brauchten eine Plattform für die Zusammenarbeit von Wissenschaft und Wirtschaft. Heute nutzen wir sie, um Studierende, Forschende und Unternehmen in konkreten Projekten und Praktika zusammenzubringen."
+    },
+    "name": "Damir Medved",
+    "role": {
+      "hr": "koordinator projekta",
+      "en": "Project coordinator",
+      "it": "coordinatore del progetto",
+      "de": "Projektkoordinator"
+    },
+    "company": "YUFE Rimap",
+    "project": "yufe-details.html",
+    "confirmed": "2026-12-29"
+  },
+  {
+    "quote": {
+      "hr": "Željeli smo stranicu koja partnerima jasno pokazuje čime se bavimo. Od objave dobivamo više konkretnih upita, a komunikacija s novim klijentima je puno jednostavnija.",
+      "en": "We wanted a website that clearly shows our partners what we do. Since it went live we have been getting more specific enquiries, and communication with new clients is much easier.",
+      "it": "Volevamo un sito che mostrasse chiaramente ai partner di cosa ci occupiamo. Dalla pubblicazione riceviamo più richieste concrete e la comunicazione con i nuovi clienti è molto più semplice.",
+      "de": "Wir wollten eine Website, die unseren Partnern klar zeigt, was wir tun. Seit der Veröffentlichung erhalten wir mehr konkrete Anfragen, und die Kommunikation mit neuen Kunden ist viel einfacher."
+    },
+    "name": "Žarko Galjanić",
+    "role": {
+      "hr": "suvlasnik",
+      "en": "Co-owner",
+      "it": "comproprietario",
+      "de": "Miteigentümer"
+    },
+    "company": "Petro&Bulk Solutions",
+    "project": "petro-bulk-details.html",
+    "confirmed": "2026-12-29"
+  },
+  {
+    "quote": {
+      "hr": "Program i ulaznice trebali su biti na jednom mjestu. Posjetitelji su se lakše snalazili u rasporedu, a prodaja karata prošla je bez zastoja.",
+      "en": "The programme and tickets had to be in one place. Visitors found their way around the schedule more easily, and ticket sales went smoothly.",
+      "it": "Programma e biglietti dovevano essere in un unico posto. I visitatori si sono orientati più facilmente nel programma e la vendita dei biglietti si è svolta senza intoppi.",
+      "de": "Programm und Tickets sollten an einem Ort sein. Die Besucher fanden sich im Zeitplan leichter zurecht, und der Ticketverkauf lief reibungslos."
+    },
+    "name": "Sara Hušidić",
+    "role": {
+      "hr": "koordinatorica",
+      "en": "Coordinator",
+      "it": "coordinatrice",
+      "de": "Koordinatorin"
+    },
+    "company": "Snow Festival Sljeme",
+    "project": "snow-festival-details.html",
+    "confirmed": "2026-12-29"
+  }
+]
