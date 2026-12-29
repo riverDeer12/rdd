@@ -82,3 +82,30 @@ Best regards,
 Milan Trbojević
 RDD Software
 info@rdd.software · https://rdd.software
+
+---
+
+## Objava potvrđene izjave
+
+Odjeljak „Što kažu klijenti” na početnoj stranici čita `src/testimonials.json`.
+Dok je popis prazan (`[]`), odjeljka nema ni na stranici ni u njezinu kodu.
+
+Repozitorij je javan: u datoteku ide samo izjava koju je klijent pisano
+potvrdio, uz pristanak za objavu. E-mail s potvrdom čuvajte kod sebe, ne ovdje.
+
+```json
+[
+  {
+    "quote": {"hr": "…", "en": "…", "it": "…", "de": "…"},
+    "name": "Ime i prezime",
+    "role": {"hr": "…", "en": "…", "it": "…", "de": "…"},
+    "company": "Naziv tvrtke",
+    "project": "apex-performance-details.html",
+    "confirmed": "GGGG-MM-DD"
+  }
+]
+```
+
+`confirmed` je datum klijentove potvrde. `project` nije obavezan. Ako nešto
+nedostaje, `tools/build.py` prekida izradu i ispisuje što. Kad klijent povuče
+pristanak, obrišite njegov zapis.

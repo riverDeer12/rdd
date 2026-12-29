@@ -56,6 +56,7 @@ Glavna podjela repozitorija:
 | Putanja | Uloga | Uređuje se ručno? |
 | --- | --- | --- |
 | `src/*.html` | izvori svih stranica, svi jezici jedan uz drugi | da |
+| `src/testimonials.json` | potvrđene izjave klijenata za početnu stranicu; prazan popis = odjeljka nema (vidi `docs/testimonial-request.md`) | da |
 | `*.html` u korijenu (osim `404.html` i `googlea…html`) | hrvatske stranice | ne, generira `tools/build.py` |
 | `en/`, `it/`, `de/` | stranice na ostalim jezicima + `feed.xml` | ne, generira `tools/build.py` |
 | `sitemap.xml`, `feed.xml` | mapa stranice i RSS bloga | ne, generira `tools/build.py` |
