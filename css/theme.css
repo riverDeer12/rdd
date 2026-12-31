@@ -455,6 +455,54 @@ html[data-theme="light"] {
 }
 
 /* --------------------------------------------------------------------
+ * home page: the hero rings are drawn once when the page opens, one
+ * stroke from 12 o'clock down the visible left half to 6 o'clock, then
+ * they keep turning. A conic mask on the ring box does the drawing (the
+ * right half, off screen, is never masked). Only the first visit in a
+ * session (inline script in index.html sets html.circles-drawn after
+ * that), paused while the page is still hidden for language detection,
+ * none with reduced motion. Content is never hidden by it.
+ * -------------------------------------------------------------------- */
+@property --circle-sweep {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 180deg;
+}
+
+.s-pagewrap .circles--draw {
+    -webkit-mask-image: conic-gradient(from 180deg, transparent calc(180deg - var(--circle-sweep)), #000 0);
+    mask-image: conic-gradient(from 180deg, transparent calc(180deg - var(--circle-sweep)), #000 0);
+    animation: rdd-circle-draw .9s cubic-bezier(.65, 0, .35, 1) .15s both;
+}
+
+@keyframes rdd-circle-draw {
+    from {
+        --circle-sweep: 0deg;
+    }
+    to {
+        --circle-sweep: 180deg;
+    }
+}
+
+html.i18n-pending .s-pagewrap .circles--draw {
+    animation-play-state: paused;
+}
+
+html.circles-drawn .s-pagewrap .circles--draw {
+    animation: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .s-pagewrap .circles--draw {
+        animation: none;
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+}
+
+/* --------------------------------------------------------------------
  * footer circles: the hero circles mirrored on the left of the footer,
  * so the page opens and closes with the same motif. Centre on the left
  * edge (only the right half shows), sized by the footer's height, turning
