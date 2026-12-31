@@ -48,11 +48,15 @@ function contactPage(lang, options) {
         documentElement: h.htmlElement(lang),
         getElementById: (id) => ({ 'contact-form': form, 'cf-status': status })[id] || null,
     });
+    const timers = [];
     h.run('contact.js', { document: document, sessionStorage: session, fetch: fetch,
+        setTimeout: (fn, ms) => timers.push({ fn: fn, ms: ms }),
         rddTrack: (name, params) => tracked.push([name, params]) });
     return {
         fields, select, budget, status, submit, requests, tracked, session,
         resets: () => resets,
+        runTimers() { timers.splice(0).forEach((t) => t.fn()); },
+        timers,
         submitForm() { return form.dispatch('submit'); },
     };
 }
@@ -143,6 +147,11 @@ test('a valid enquiry is sent with Croatian field names and the visitor language
     assert.equal(p.resets(), 1);
     assert.equal(p.status.textContent, 'Vielen Dank! Ihre Anfrage wurde gesendet, wir melden uns in Kürze.');
     assert.ok(!p.status.classList.contains('is-error'));
+    // the button confirms for a moment, then is ready for another enquiry
+    assert.equal(p.submit.textContent, 'Gesendet');
+    assert.equal(p.submit.disabled, true);
+    assert.deepEqual(p.timers.map((t) => t.ms), [2500]);
+    p.runTimers();
     assert.equal(p.submit.disabled, false);
     assert.equal(p.submit.innerHTML, '<span>Send</span>');
     assert.deepEqual(JSON.parse(JSON.stringify(p.tracked)),
@@ -168,6 +177,8 @@ test('a refused or failed sending shows the error and keeps the form filled', as
         assert.match(p.status.textContent, /^Upit nije poslan zbog tehničke greške/);
         assert.ok(p.status.classList.contains('is-error'));
         assert.equal(p.submit.disabled, false);
+        assert.equal(p.submit.innerHTML, '<span>Send</span>');
+        assert.deepEqual(p.timers, []);
         assert.deepEqual(p.tracked, []);
     }
 });

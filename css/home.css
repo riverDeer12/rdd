@@ -470,6 +470,89 @@
     cursor: wait;
 }
 
+/* sending: a turning ring before "Sending…"; sent: a check that draws
+ * itself before "Sent" (js/contact.js), then the button is ready again */
+.contact-form .contact-form__submit.is-sending::before,
+.contact-form .contact-form__submit.is-sent::before {
+    content: "";
+    flex: none;
+    box-sizing: border-box;
+}
+
+.contact-form .contact-form__submit.is-sending::before {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, .35);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: cf-spin .7s linear infinite;
+}
+
+.contact-form .contact-form__submit.is-sent {
+    opacity: 1;
+    cursor: default;
+}
+
+.contact-form .contact-form__submit.is-sent::before {
+    width: 7px;
+    height: 13px;
+    margin: -4px 2px 0;
+    border: solid #ffffff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    animation: cf-check .3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes cf-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* the check is drawn from its short stroke up the long one */
+@keyframes cf-check {
+    from {
+        clip-path: inset(100% 0 0 0);
+    }
+    to {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+/* the message under the form arrives instead of popping in */
+.contact-form__status:not([hidden]) {
+    animation: cf-status .25s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes cf-status {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .contact-form .contact-form__submit.is-sending::before {
+        animation: none;
+        border-color: #ffffff;
+        opacity: .7;
+    }
+
+    .contact-form .contact-form__submit.is-sent::before {
+        animation: none;
+    }
+
+    .contact-form__status:not([hidden]) {
+        animation-name: cf-status-fade;
+    }
+
+    @keyframes cf-status-fade {
+        from {
+            opacity: 0;
+        }
+    }
+}
+
 @media screen and (max-width: 1000px) {
     .contact-main__grid {
         grid-template-columns: minmax(0, 1fr);

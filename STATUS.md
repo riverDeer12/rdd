@@ -6,15 +6,15 @@
 - **Klijent:** Vlastita stranica (RDD Software)
 - **Status:** Aktivan
 - **Verzija:** master (d2325b4), GitHub Pages
-- **Zadnje ažurirano:** 2026-12-29
+- **Zadnje ažurirano:** 2026-12-31
 
 ## Zadnje isporučeno
+- 2026-12-31 Animacije: cijena u brzoj procjeni broji do novog iznosa, glatki prijelaz između stranica, kontakt obrazac pokazuje „Šaljem…” i „Poslano” (uz smanjeno kretanje bez pokreta)
 - 2026-12-29 Izjave pet klijenata na početnoj stranici, na sva četiri jezika
 - 2026-12-29 Kontakt obrazac: neobavezno pitanje „Kako ste nas našli?”, na sva četiri jezika; dopunjena Izjava o privatnosti
 - 2026-12-29 Topple: ispravljen broj razina (120) i vrsta blokova (9) u značajkama, na sva četiri jezika
 - 2026-12-29 Pripremljeno 8 tjedana objava za LinkedIn i Google, sa slikama (`docs/social/2027-q1/`); objava 4. 2. otvara se izjavom Apexa
 - 2026-12-18 Mobitel: manje praznog prostora ispod velikog naslova; gumb „Pomoć” više ne prekriva podnožje stranica projekata
-- 2026-12-18 Dizajnerski audit (Impeccable): kontrast napomene uz rezervaciju u svijetloj temi; Topple bez tvrdnje da je Android na Google Playu
 
 ## Čeka
 - Na vlasniku: Metricool brand i zakazivanje objava od 5. 1. do 26. 2. 2027.
