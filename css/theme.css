@@ -529,3 +529,29 @@ html[data-theme="light"] {
         animation: none;
     }
 }
+
+/* --------------------------------------------------------------------
+ * page transitions: moving to another page of the site (a project, the
+ * blog, another language) cross-fades instead of flashing an empty page.
+ * Browsers without cross-document view transitions simply change page;
+ * with reduced motion there is no transition.
+ * -------------------------------------------------------------------- */
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: .25s;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+::view-transition-old(root) {
+    animation-duration: .18s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    @view-transition {
+        navigation: none;
+    }
+}

@@ -109,9 +109,67 @@
         };
     }
 
+    function range(low, high) {
+        return money(low) + ' – ' + money(high);
+    }
+
+    /* the price counts from the old range to the new one, so the visitor
+     * sees that the choice changed it and by how much. Instant with reduced
+     * motion or without requestAnimationFrame; a new choice mid-count
+     * continues from the figures on screen. aria-busy keeps screen readers
+     * from announcing the figures in between. */
+    const DURATION = 400;
+    const reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    const resultEl = priceEl.closest ? priceEl.closest('.estimate__result') : null;
+    let shown = null;       // figures on screen: { low, high }
+    let frame = 0;
+
+    function easeOut(t) {
+        return t >= 1 ? 1 : 1 - Math.pow(2, -10 * t);
+    }
+
+    function busy(on) {
+        if (resultEl) resultEl.setAttribute('aria-busy', on ? 'true' : 'false');
+    }
+
+    function showPrice(low, high) {
+        const from = shown;
+        if (frame) {
+            window.cancelAnimationFrame(frame);
+            frame = 0;
+        }
+
+        const animate = from && window.requestAnimationFrame && !(reduceMotion && reduceMotion.matches) &&
+            (from.low !== low || from.high !== high);
+        if (!animate) {
+            shown = { low: low, high: high };
+            priceEl.textContent = range(low, high);
+            busy(false);
+            return;
+        }
+
+        busy(true);
+        let start = 0;
+        function step(now) {
+            if (!start) start = now;
+            const k = easeOut((now - start) / DURATION);
+            shown = { low: from.low + (low - from.low) * k, high: from.high + (high - from.high) * k };
+            if (k < 1) {
+                priceEl.textContent = range(Math.round(shown.low / 10) * 10, Math.round(shown.high / 10) * 10);
+                frame = window.requestAnimationFrame(step);
+            } else {
+                frame = 0;
+                shown = { low: low, high: high };
+                priceEl.textContent = range(low, high);
+                busy(false);
+            }
+        }
+        frame = window.requestAnimationFrame(step);
+    }
+
     function render() {
         const e = estimate();
-        priceEl.textContent = money(e.low) + ' – ' + money(e.high);
+        showPrice(e.low, e.high);
 
         let meta = text.timeline + ': ' + text[e.project.timeline];
         if (e.longer) meta += ' ' + text.longer;
@@ -129,7 +187,7 @@
             sessionStorage.setItem('rdd-estimate', JSON.stringify({
                 type: e.project.contact,
                 budget: budget,
-                summary: text.summary + ': ' + e.labels.join(', ') + ' (' + priceEl.textContent + ').'
+                summary: text.summary + ': ' + e.labels.join(', ') + ' (' + range(e.low, e.high) + ').'
             }));
         } catch (err) {
             // storage unavailable - the visitor still lands on the form

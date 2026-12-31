@@ -188,3 +188,53 @@ test('the page without the estimate form is left alone', () => {
         document: { documentElement: h.htmlElement('hr'), getElementById: () => null },
     }));
 });
+
+test('the price counts to the new range, ends on the exact figures and keeps screen readers waiting meanwhile', () => {
+    const frames = [];
+    const result = h.element('div', { class: 'estimate__result' });
+    let p;
+    const attrs = {};
+    result.setAttribute = (k, v) => { attrs[k] = v; };
+    const extra = {
+        requestAnimationFrame: (fn) => frames.push(fn),
+        cancelAnimationFrame: () => {},
+        matchMedia: () => ({ matches: false }),
+    };
+    // estimate-price lives inside the result box
+    const origRun = h.run;
+    h.run = (file, globals) => {
+        const price = globals.document.getElementById('estimate-price');
+        price.closest = (sel) => (sel === '.estimate__result' ? result : null);
+        return origRun(file, globals);
+    };
+    try {
+        p = estimatePage('hr', extra);
+    } finally {
+        h.run = origRun;
+    }
+    assert.equal(p.price(), '1.000 € – 1.300 €', 'first render is instant');
+    assert.equal(frames.length, 0);
+
+    p.choose('type', 'shop');
+    assert.equal(attrs['aria-busy'], 'true');
+    frames.shift()(1000);
+    frames.shift()(1100);
+    assert.notEqual(p.price(), '2.000 € – 2.600 €', 'still counting');
+    frames.shift()(1500);
+    assert.equal(p.price(), '2.000 € – 2.600 €');
+    assert.equal(attrs['aria-busy'], 'false');
+    assert.equal(frames.length, 0);
+    assert.match(h.plain(p.send().summary), /\(2\.000 € – 2\.600 €\)\.$/);
+});
+
+test('with reduced motion the price changes at once', () => {
+    const frames = [];
+    const p = estimatePage('hr', {
+        requestAnimationFrame: (fn) => frames.push(fn),
+        cancelAnimationFrame: () => {},
+        matchMedia: () => ({ matches: true }),
+    });
+    p.choose('type', 'shop');
+    assert.equal(frames.length, 0);
+    assert.equal(p.price(), '2.000 € – 2.600 €');
+});

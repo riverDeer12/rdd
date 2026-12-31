@@ -23,6 +23,7 @@
     const TEXT = {
         hr: {
             sending: 'Šaljem…',
+            sent: 'Poslano',
             success: 'Hvala! Upit je poslan, javit ćemo vam se što prije.',
             error: 'Upit nije poslan zbog tehničke greške. Pokušajte ponovno ili nam pišite na info@rdd.software.',
             required: 'Ispunite ime, ispravnu e-mail adresu i poruku.',
@@ -30,6 +31,7 @@
         },
         en: {
             sending: 'Sending…',
+            sent: 'Sent',
             success: 'Thank you! Your enquiry has been sent and we will get back to you soon.',
             error: 'Your enquiry could not be sent because of a technical error. Please try again or write to info@rdd.software.',
             required: 'Please fill in your name, a valid email address and a message.',
@@ -37,6 +39,7 @@
         },
         it: {
             sending: 'Invio in corso…',
+            sent: 'Inviata',
             success: 'Grazie! La richiesta è stata inviata, ti risponderemo al più presto.',
             error: 'Non è stato possibile inviare la richiesta per un errore tecnico. Riprova o scrivi a info@rdd.software.',
             required: 'Inserisci nome, un indirizzo e-mail valido e un messaggio.',
@@ -44,6 +47,7 @@
         },
         de: {
             sending: 'Wird gesendet…',
+            sent: 'Gesendet',
             success: 'Vielen Dank! Ihre Anfrage wurde gesendet, wir melden uns in Kürze.',
             error: 'Die Anfrage konnte wegen eines technischen Fehlers nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie an info@rdd.software.',
             required: 'Bitte geben Sie Ihren Namen, eine gültige E-Mail-Adresse und eine Nachricht ein.',
@@ -78,6 +82,25 @@
         status.textContent = message;
         status.classList.toggle('is-error', !!isError);
         status.hidden = false;
+    }
+
+    /* button states drawn in css/home.css: a spinner while sending, then a
+     * check and "Sent" for a moment before the button is ready again */
+    const SENT_FOR = 2500;
+    const label = submit.innerHTML;
+
+    function buttonState(state) {
+        if (submit.classList) {
+            submit.classList.toggle('is-sending', state === 'sending');
+            submit.classList.toggle('is-sent', state === 'sent');
+        }
+        if (state === 'sending' || state === 'sent') {
+            submit.disabled = true;
+            submit.textContent = t(state);
+        } else {
+            submit.disabled = false;
+            submit.innerHTML = label;
+        }
     }
 
     form.addEventListener('submit', function (event) {
@@ -117,9 +140,7 @@
             'Jezik posjetitelja': lang().toUpperCase()
         };
 
-        submit.disabled = true;
-        const label = submit.innerHTML;
-        submit.textContent = t('sending');
+        buttonState('sending');
 
         fetch(ENDPOINT, {
             method: 'POST',
@@ -134,6 +155,8 @@
             .then(function () {
                 form.reset();
                 showStatus(t('success'), false);
+                buttonState('sent');
+                setTimeout(function () { buttonState('ready'); }, SENT_FOR);
                 if (window.rddTrack) {
                     window.rddTrack('generate_lead', {
                         method: 'contact_form',
@@ -144,10 +167,7 @@
             })
             .catch(function () {
                 showStatus(t('error'), true);
-            })
-            .finally(function () {
-                submit.disabled = false;
-                submit.innerHTML = label;
+                buttonState('ready');
             });
     });
 
