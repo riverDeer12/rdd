@@ -318,6 +318,8 @@
     <script src="js/i18n.js?v=3"></script>
     <!-- light / dark theme - runs before render so the page does not flash -->
     <script src="js/theme.js?v=2"></script>
+    <!-- hero rings are drawn only on the first price list visit of a session (css/theme.css) -->
+    <script>try{if(sessionStorage.getItem('rdd-circles-drawn-pricing'))document.documentElement.classList.add('circles-drawn');else sessionStorage.setItem('rdd-circles-drawn-pricing','1')}catch(e){}</script>
 
     <!-- favicons
     ================================================== -->
@@ -337,7 +339,7 @@
 ================================================== -->
 <div class="s-pagewrap">
 
-    <div class="circles">
+    <div class="circles circles--draw">
         <span></span>
         <span></span>
         <span></span>
@@ -825,7 +827,7 @@
 
         <div class="row">
             <div class="column ss-copyright">
-                <span>© Copyright RDD 2026.</span>
+                <span>© Copyright RDD 2027.</span>
                 <span><a href="privacy.html" data-lang="hr">Izjava o privatnosti</a></span>
                 <span><a href="terms.html" data-lang="hr">Opći uvjeti poslovanja</a></span>
                 <span><a href="#0" data-consent-open data-lang="hr">Postavke kolačića</a></span>

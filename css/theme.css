@@ -455,11 +455,12 @@ html[data-theme="light"] {
 }
 
 /* --------------------------------------------------------------------
- * home page: the hero rings are drawn once when the page opens, one
+ * home page and price list: the hero rings are drawn once when the page opens, one
  * stroke from 12 o'clock down the visible left half to 6 o'clock, then
  * they keep turning. A conic mask on the ring box does the drawing (the
  * right half, off screen, is never masked). Only the first visit in a
- * session (inline script in index.html sets html.circles-drawn after
+ * session (an inline script in index.html and pricing.html, one
+ * sessionStorage key per page, sets html.circles-drawn after
  * that), paused while the page is still hidden for language detection,
  * none with reduced motion. Content is never hidden by it.
  * -------------------------------------------------------------------- */
